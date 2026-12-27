@@ -12,9 +12,9 @@ use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * A page of the messages of a Contact, newest first, with the exact totals of the Contact's messages (ADR 0342)
+ * A page of Messages, newest first, with the exact totals of the list (ADR 0342)
 */
-class ContactMessagePage implements AdditionalDataHolder, BackedModel, Parsable 
+class MessagePage implements AdditionalDataHolder, BackedModel, Parsable 
 {
     /**
      * @var BackingStore $backingStore Stores model information.
@@ -22,7 +22,7 @@ class ContactMessagePage implements AdditionalDataHolder, BackedModel, Parsable
     private BackingStore $backingStore;
     
     /**
-     * Instantiates a new ContactMessagePage and sets the default values.
+     * Instantiates a new MessagePage and sets the default values.
     */
     public function __construct() {
         $this->backingStore = BackingStoreFactorySingleton::getInstance()->createBackingStore();
@@ -32,10 +32,10 @@ class ContactMessagePage implements AdditionalDataHolder, BackedModel, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return ContactMessagePage
+     * @return MessagePage
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): ContactMessagePage {
-        return new ContactMessagePage();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): MessagePage {
+        return new MessagePage();
     }
 
     /**

@@ -52,7 +52,7 @@ class EventsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/events{?action,automationId,broadcastId,contactId,includeMachine,page,pageSize}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/events{?action,automationId,broadcastId,contactId,createdAfter,createdBefore,includeMachine,page,pageSize}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
@@ -76,7 +76,7 @@ class EventsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
      * @param RecordEventsInput $body Request body for recording events
      * @param EventsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<RecordEventsResult|null>
@@ -113,7 +113,7 @@ class EventsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
      * @param RecordEventsInput $body Request body for recording events
      * @param EventsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

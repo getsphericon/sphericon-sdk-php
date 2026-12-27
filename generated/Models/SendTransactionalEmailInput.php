@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Send a single transactional email by rendering a referenced template.
@@ -37,11 +38,53 @@ class SendTransactionalEmailInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the attachments property value. Files sent with the email. They are not kept: the Message does not name them
+     * @return array<EmailAttachmentInput>|null
+    */
+    public function getAttachments(): ?array {
+        $val = $this->getBackingStore()->get('attachments');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, EmailAttachmentInput::class);
+            /** @var array<EmailAttachmentInput>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'attachments'");
+    }
+
+    /**
      * Gets the BackingStore property value. Stores model information.
      * @return BackingStore
     */
     public function getBackingStore(): BackingStore {
         return $this->backingStore;
+    }
+
+    /**
+     * Gets the bcc property value. Addresses that get a copy no other recipient sees, under the rules of `cc`
+     * @return array<string>|null
+    */
+    public function getBcc(): ?array {
+        $val = $this->getBackingStore()->get('bcc');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, 'string');
+            /** @var array<string>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'bcc'");
+    }
+
+    /**
+     * Gets the cc property value. Addresses that get a copy and that every recipient sees. The Message is the destination'salone and names no copy. A copy to an address in Suppression is left out and the rest goes; asuppressed `destination` sends nothing to anyone. Copies cannot go with `track`, which could nottell who opened the email.
+     * @return array<string>|null
+    */
+    public function getCc(): ?array {
+        $val = $this->getBackingStore()->get('cc');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, 'string');
+            /** @var array<string>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'cc'");
     }
 
     /**
@@ -63,11 +106,41 @@ class SendTransactionalEmailInput implements BackedModel, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'attachments' => fn(ParseNode $n) => $o->setAttachments($n->getCollectionOfObjectValues([EmailAttachmentInput::class, 'createFromDiscriminatorValue'])),
+            'bcc' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setBcc($val);
+            },
+            'cc' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setCc($val);
+            },
             'destination' => fn(ParseNode $n) => $o->setDestination($n->getStringValue()),
+            'replyTo' => fn(ParseNode $n) => $o->setReplyTo($n->getStringValue()),
             'templateId' => fn(ParseNode $n) => $o->setTemplateId($n->getStringValue()),
             'track' => fn(ParseNode $n) => $o->setTrack($n->getBooleanValue()),
             'variables' => fn(ParseNode $n) => $o->setVariables($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the replyTo property value. Where a reply goes; left out, the Sending domain's default Reply-To
+     * @return string|null
+    */
+    public function getReplyTo(): ?string {
+        $val = $this->getBackingStore()->get('replyTo');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'replyTo'");
     }
 
     /**
@@ -111,10 +184,22 @@ class SendTransactionalEmailInput implements BackedModel, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeCollectionOfObjectValues('attachments', $this->getAttachments());
+        $writer->writeCollectionOfPrimitiveValues('bcc', $this->getBcc());
+        $writer->writeCollectionOfPrimitiveValues('cc', $this->getCc());
         $writer->writeStringValue('destination', $this->getDestination());
+        $writer->writeStringValue('replyTo', $this->getReplyTo());
         $writer->writeStringValue('templateId', $this->getTemplateId());
         $writer->writeBooleanValue('track', $this->getTrack());
         $writer->writeObjectValue('variables', $this->getVariables());
+    }
+
+    /**
+     * Sets the attachments property value. Files sent with the email. They are not kept: the Message does not name them
+     * @param array<EmailAttachmentInput>|null $value Value to set for the attachments property.
+    */
+    public function setAttachments(?array $value): void {
+        $this->getBackingStore()->set('attachments', $value);
     }
 
     /**
@@ -126,11 +211,35 @@ class SendTransactionalEmailInput implements BackedModel, Parsable
     }
 
     /**
+     * Sets the bcc property value. Addresses that get a copy no other recipient sees, under the rules of `cc`
+     * @param array<string>|null $value Value to set for the bcc property.
+    */
+    public function setBcc(?array $value): void {
+        $this->getBackingStore()->set('bcc', $value);
+    }
+
+    /**
+     * Sets the cc property value. Addresses that get a copy and that every recipient sees. The Message is the destination'salone and names no copy. A copy to an address in Suppression is left out and the rest goes; asuppressed `destination` sends nothing to anyone. Copies cannot go with `track`, which could nottell who opened the email.
+     * @param array<string>|null $value Value to set for the cc property.
+    */
+    public function setCc(?array $value): void {
+        $this->getBackingStore()->set('cc', $value);
+    }
+
+    /**
      * Sets the destination property value. The destination email address
      * @param string|null $value Value to set for the destination property.
     */
     public function setDestination(?string $value): void {
         $this->getBackingStore()->set('destination', $value);
+    }
+
+    /**
+     * Sets the replyTo property value. Where a reply goes; left out, the Sending domain's default Reply-To
+     * @param string|null $value Value to set for the replyTo property.
+    */
+    public function setReplyTo(?string $value): void {
+        $this->getBackingStore()->set('replyTo', $value);
     }
 
     /**

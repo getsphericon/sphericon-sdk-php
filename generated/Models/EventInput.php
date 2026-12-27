@@ -68,7 +68,7 @@ class EventInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the email property value. Email address associated with the event
+     * Gets the email property value. Email address of the person
      * @return EmailAddress|null
     */
     public function getEmail(): ?EmailAddress {
@@ -92,7 +92,7 @@ class EventInput implements BackedModel, Parsable
             'occurredAt' => fn(ParseNode $n) => $o->setOccurredAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([EventInput_phone::class, 'createFromDiscriminatorValue'])),
             'properties' => fn(ParseNode $n) => $o->setProperties($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
-            'subjectId' => fn(ParseNode $n) => $o->setSubjectId($n->getStringValue()),
+            'subjectId' => fn(ParseNode $n) => $o->setSubjectId($n->getObjectValue([EventInput_subjectId::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -109,7 +109,7 @@ class EventInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the phone property value. Phone number associated with the event
+     * Gets the phone property value. Phone number of the person, in the international form: `+14155550100`
      * @return EventInput_phone|null
     */
     public function getPhone(): ?EventInput_phone {
@@ -133,12 +133,12 @@ class EventInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the subjectId property value. Canonical subject identifier
-     * @return string|null
+     * Gets the subjectId property value. Your own id of the person. An Event names its Contact by `subjectId`, `email` or `phone`, atleast one of them; with several, the first that names a Contact wins, in that order
+     * @return EventInput_subjectId|null
     */
-    public function getSubjectId(): ?string {
+    public function getSubjectId(): ?EventInput_subjectId {
         $val = $this->getBackingStore()->get('subjectId');
-        if (is_null($val) || is_string($val)) {
+        if (is_null($val) || $val instanceof EventInput_subjectId) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'subjectId'");
@@ -155,7 +155,7 @@ class EventInput implements BackedModel, Parsable
         $writer->writeObjectValue('occurredAt', $this->getOccurredAt());
         $writer->writeObjectValue('phone', $this->getPhone());
         $writer->writeObjectValue('properties', $this->getProperties());
-        $writer->writeStringValue('subjectId', $this->getSubjectId());
+        $writer->writeObjectValue('subjectId', $this->getSubjectId());
     }
 
     /**
@@ -183,7 +183,7 @@ class EventInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the email property value. Email address associated with the event
+     * Sets the email property value. Email address of the person
      * @param EmailAddress|null $value Value to set for the email property.
     */
     public function setEmail(?EmailAddress $value): void {
@@ -199,7 +199,7 @@ class EventInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the phone property value. Phone number associated with the event
+     * Sets the phone property value. Phone number of the person, in the international form: `+14155550100`
      * @param EventInput_phone|null $value Value to set for the phone property.
     */
     public function setPhone(?EventInput_phone $value): void {
@@ -215,10 +215,10 @@ class EventInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the subjectId property value. Canonical subject identifier
-     * @param string|null $value Value to set for the subjectId property.
+     * Sets the subjectId property value. Your own id of the person. An Event names its Contact by `subjectId`, `email` or `phone`, atleast one of them; with several, the first that names a Contact wins, in that order
+     * @param EventInput_subjectId|null $value Value to set for the subjectId property.
     */
-    public function setSubjectId(?string $value): void {
+    public function setSubjectId(?EventInput_subjectId $value): void {
         $this->getBackingStore()->set('subjectId', $value);
     }
 

@@ -51,6 +51,7 @@ class AuditAction extends Enum {
     public const WORKSPACE_CONTROL_GROUP_CHANGE = "workspace.control_group_change";
     public const CONTACT_IMPORT = "contact.import";
     public const SEGMENT_ERASURE = "segment.erasure";
+    public const CONTACT_ERASURE = "contact.erasure";
     public const CONTACT_EXPORT = "contact.export";
     public const UNSUBSCRIBE_LIFT = "unsubscribe.lift";
     public const AUDIT_LOG_EXPORT = "audit_log.export";

@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * Where a segment is used (ADR 0316): the scheduled and sending broadcasts and the published on-site forms, each with the version it pinned. A sent broadcast and an unpublished form are not listed. Ordered by kind, then id.
+ * Where a segment is used (ADR 0316): the scheduled and sending broadcasts, the published on-site forms and the ad audiences, each with the version it pinned. A sent broadcast and an unpublished form are not listed. Ordered by kind, then id.
 */
 class SegmentUseList implements AdditionalDataHolder, BackedModel, Parsable 
 {

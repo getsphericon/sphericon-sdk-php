@@ -12,4 +12,5 @@ class UsedByKind extends Enum {
     public const RULE = "rule";
     public const ENROLLMENT = "enrollment";
     public const ONSITE_FORM = "onsiteForm";
+    public const AD_AUDIENCE = "adAudience";
 }

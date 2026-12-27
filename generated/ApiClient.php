@@ -36,6 +36,7 @@ use Sphericon\Generated\EngagementTrackingRefusals\EngagementTrackingRefusalsReq
 use Sphericon\Generated\Enrollments\EnrollmentsRequestBuilder;
 use Sphericon\Generated\Events\EventsRequestBuilder;
 use Sphericon\Generated\HttpStepPreviews\HttpStepPreviewsRequestBuilder;
+use Sphericon\Generated\Images\ImagesRequestBuilder;
 use Sphericon\Generated\InitialTokens\InitialTokensRequestBuilder;
 use Sphericon\Generated\Integrations\IntegrationsRequestBuilder;
 use Sphericon\Generated\Me\MeRequestBuilder;
@@ -219,6 +220,13 @@ class ApiClient extends BaseRequestBuilder
     */
     public function httpStepPreviews(): HttpStepPreviewsRequestBuilder {
         return new HttpStepPreviewsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The images property
+    */
+    public function images(): ImagesRequestBuilder {
+        return new ImagesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

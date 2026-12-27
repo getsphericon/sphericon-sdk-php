@@ -129,7 +129,7 @@ class UpsertContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the engagementTracking property value. The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-consents` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
+     * Gets the engagementTracking property value. The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
      * @return ContactEngagementTrackingInput|null
     */
     public function getEngagementTracking(): ?ContactEngagementTrackingInput {
@@ -359,7 +359,7 @@ class UpsertContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the engagementTracking property value. The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-consents` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
+     * Sets the engagementTracking property value. The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
      * @param ContactEngagementTrackingInput|null $value Value to set for the engagementTracking property.
     */
     public function setEngagementTracking(?ContactEngagementTrackingInput $value): void {

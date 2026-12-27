@@ -98,7 +98,7 @@ class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the kind property value. What kind of use this is: a scheduled or sending `broadcast` or a published `onsiteForm` whose audience is in or outside the segment. No other kind is a use
+     * Gets the kind property value. What kind of use this is: a scheduled or sending `broadcast`, a published `onsiteForm` whose audience is in or outside the segment, or an `adAudience` that keeps its people at an ad platform. No other kind is a use
      * @return UsedByKind|null
     */
     public function getKind(): ?UsedByKind {
@@ -110,7 +110,7 @@ class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the name property value. The name of the broadcast or on-site form
+     * Gets the name property value. The name of the broadcast or on-site form; for an ad audience, the name of its connection
      * @return string|null
     */
     public function getName(): ?string {
@@ -179,7 +179,7 @@ class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the kind property value. What kind of use this is: a scheduled or sending `broadcast` or a published `onsiteForm` whose audience is in or outside the segment. No other kind is a use
+     * Sets the kind property value. What kind of use this is: a scheduled or sending `broadcast`, a published `onsiteForm` whose audience is in or outside the segment, or an `adAudience` that keeps its people at an ad platform. No other kind is a use
      * @param UsedByKind|null $value Value to set for the kind property.
     */
     public function setKind(?UsedByKind $value): void {
@@ -187,7 +187,7 @@ class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the name property value. The name of the broadcast or on-site form
+     * Sets the name property value. The name of the broadcast or on-site form; for an ad audience, the name of its connection
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {

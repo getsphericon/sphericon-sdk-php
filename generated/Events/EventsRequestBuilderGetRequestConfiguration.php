@@ -2,6 +2,7 @@
 
 namespace Sphericon\Generated\Events;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\BaseRequestConfiguration;
 use Microsoft\Kiota\Abstractions\RequestOption;
 
@@ -32,13 +33,15 @@ class EventsRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
      * @param string|null $automationId Only the Events about this Automation: its Enrollments and its messages
      * @param string|null $broadcastId Only the Events about a message of this Broadcast
      * @param string|null $contactId Only the Events linked to this Contact
+     * @param DateTime|null $createdAfter Only the Events recorded at or after this time (`createdAt`, not when they happened)
+     * @param DateTime|null $createdBefore Only the Events recorded strictly before this time (`createdAt`, not when they happened)
      * @param bool|null $includeMachine true lists the opens and clicks made by software too; the default leaves them out
      * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
      * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
      * @return EventsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $action = null, ?string $automationId = null, ?string $broadcastId = null, ?string $contactId = null, ?bool $includeMachine = null, ?int $page = null, ?int $pageSize = null): EventsRequestBuilderGetQueryParameters {
-        return new EventsRequestBuilderGetQueryParameters($action, $automationId, $broadcastId, $contactId, $includeMachine, $page, $pageSize);
+    public static function createQueryParameters(?string $action = null, ?string $automationId = null, ?string $broadcastId = null, ?string $contactId = null, ?DateTime $createdAfter = null, ?DateTime $createdBefore = null, ?bool $includeMachine = null, ?int $page = null, ?int $pageSize = null): EventsRequestBuilderGetQueryParameters {
+        return new EventsRequestBuilderGetQueryParameters($action, $automationId, $broadcastId, $contactId, $createdAfter, $createdBefore, $includeMachine, $page, $pageSize);
     }
 
 }
