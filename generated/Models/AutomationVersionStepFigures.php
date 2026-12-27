@@ -60,12 +60,25 @@ class AutomationVersionStepFigures implements AdditionalDataHolder, BackedModel,
     }
 
     /**
+     * Gets the clicked property value. Tracked messages a person clicked, each once; over `revenuePerRecipient.trackedMessages` itis the Step's click rate
+     * @return int|null
+    */
+    public function getClicked(): ?int {
+        $val = $this->getBackingStore()->get('clicked');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'clicked'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'clicked' => fn(ParseNode $n) => $o->setClicked($n->getIntegerValue()),
             'figures' => fn(ParseNode $n) => $o->setFigures($n->getObjectValue([AutomationChannelFigures::class, 'createFromDiscriminatorValue'])),
             'revenuePerRecipient' => fn(ParseNode $n) => $o->setRevenuePerRecipient($n->getObjectValue([RevenuePerRecipient::class, 'createFromDiscriminatorValue'])),
             'sent' => fn(ParseNode $n) => $o->setSent($n->getIntegerValue()),
@@ -76,6 +89,7 @@ class AutomationVersionStepFigures implements AdditionalDataHolder, BackedModel,
             'unconfirmed' => fn(ParseNode $n) => $o->setUnconfirmed($n->getIntegerValue()),
             'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
             'waitingByCause' => fn(ParseNode $n) => $o->setWaitingByCause($n->getCollectionOfObjectValues([DeferralCauseCount::class, 'createFromDiscriminatorValue'])),
+            'workspaceResults' => fn(ParseNode $n) => $o->setWorkspaceResults($n->getCollectionOfObjectValues([WorkspaceResultNamedFigure::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -204,10 +218,25 @@ class AutomationVersionStepFigures implements AdditionalDataHolder, BackedModel,
     }
 
     /**
+     * Gets the workspaceResults property value. Each Result after a click of these messages (ADR 0404): its rate is over the same trackedmessages as the click rate
+     * @return array<WorkspaceResultNamedFigure>|null
+    */
+    public function getWorkspaceResults(): ?array {
+        $val = $this->getBackingStore()->get('workspaceResults');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, WorkspaceResultNamedFigure::class);
+            /** @var array<WorkspaceResultNamedFigure>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'workspaceResults'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeIntegerValue('clicked', $this->getClicked());
         $writer->writeObjectValue('figures', $this->getFigures());
         $writer->writeObjectValue('revenuePerRecipient', $this->getRevenuePerRecipient());
         $writer->writeIntegerValue('sent', $this->getSent());
@@ -218,6 +247,7 @@ class AutomationVersionStepFigures implements AdditionalDataHolder, BackedModel,
         $writer->writeIntegerValue('unconfirmed', $this->getUnconfirmed());
         $writer->writeIntegerValue('version', $this->getVersion());
         $writer->writeCollectionOfObjectValues('waitingByCause', $this->getWaitingByCause());
+        $writer->writeCollectionOfObjectValues('workspaceResults', $this->getWorkspaceResults());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -235,6 +265,14 @@ class AutomationVersionStepFigures implements AdditionalDataHolder, BackedModel,
     */
     public function setBackingStore(BackingStore $value): void {
         $this->backingStore = $value;
+    }
+
+    /**
+     * Sets the clicked property value. Tracked messages a person clicked, each once; over `revenuePerRecipient.trackedMessages` itis the Step's click rate
+     * @param int|null $value Value to set for the clicked property.
+    */
+    public function setClicked(?int $value): void {
+        $this->getBackingStore()->set('clicked', $value);
     }
 
     /**
@@ -315,6 +353,14 @@ class AutomationVersionStepFigures implements AdditionalDataHolder, BackedModel,
     */
     public function setWaitingByCause(?array $value): void {
         $this->getBackingStore()->set('waitingByCause', $value);
+    }
+
+    /**
+     * Sets the workspaceResults property value. Each Result after a click of these messages (ADR 0404): its rate is over the same trackedmessages as the click rate
+     * @param array<WorkspaceResultNamedFigure>|null $value Value to set for the workspaceResults property.
+    */
+    public function setWorkspaceResults(?array $value): void {
+        $this->getBackingStore()->set('workspaceResults', $value);
     }
 
 }

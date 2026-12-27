@@ -38,6 +38,18 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the accountCallback property value. The Callback setup of the Connection's own address, where the Provider also posts to it; absent elsewhere.
+     * @return AccountCallback|null
+    */
+    public function getAccountCallback(): ?AccountCallback {
+        $val = $this->getBackingStore()->get('accountCallback');
+        if (is_null($val) || $val instanceof AccountCallback) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'accountCallback'");
+    }
+
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return array<string, mixed>|null
     */
@@ -71,7 +83,7 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the callbackSetup property value. How an SMS sender's callbacks reach the Integration's hook; absent for a sender of another Channel.
+     * Gets the callbackSetup property value. How an SMS or a WhatsApp sender's callbacks reach the Integration's hook; absent for a sender ofanother Channel.
      * @return CallbackSetup|null
     */
     public function getCallbackSetup(): ?CallbackSetup {
@@ -113,6 +125,7 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'accountCallback' => fn(ParseNode $n) => $o->setAccountCallback($n->getObjectValue([AccountCallback::class, 'createFromDiscriminatorValue'])),
             'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
             'callbackSetup' => fn(ParseNode $n) => $o->setCallbackSetup($n->getEnumValue(CallbackSetup::class)),
             'channel' => fn(ParseNode $n) => $o->setChannel($n->getEnumValue(IntegrationChannel::class)),
@@ -120,6 +133,7 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(IntegrationConfig_kind::class)),
             'providerId' => fn(ParseNode $n) => $o->setProviderId($n->getStringValue()),
             'values' => fn(ParseNode $n) => $o->setValues($n->getObjectValue([SenderValues::class, 'createFromDiscriminatorValue'])),
+            'verifyToken' => fn(ParseNode $n) => $o->setVerifyToken($n->getStringValue()),
         ];
     }
 
@@ -160,10 +174,23 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the verifyToken property value. The token to paste into the Provider beside `hookUrl`, where the Provider asks for one; presentonly while `callbackSetup` is `manual`.
+     * @return string|null
+    */
+    public function getVerifyToken(): ?string {
+        $val = $this->getBackingStore()->get('verifyToken');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'verifyToken'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('accountCallback', $this->getAccountCallback());
         $writer->writeStringValue('address', $this->getAddress());
         $writer->writeEnumValue('callbackSetup', $this->getCallbackSetup());
         $writer->writeEnumValue('channel', $this->getChannel());
@@ -171,7 +198,16 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeStringValue('providerId', $this->getProviderId());
         $writer->writeObjectValue('values', $this->getValues());
+        $writer->writeStringValue('verifyToken', $this->getVerifyToken());
         $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the accountCallback property value. The Callback setup of the Connection's own address, where the Provider also posts to it; absent elsewhere.
+     * @param AccountCallback|null $value Value to set for the accountCallback property.
+    */
+    public function setAccountCallback(?AccountCallback $value): void {
+        $this->getBackingStore()->set('accountCallback', $value);
     }
 
     /**
@@ -199,7 +235,7 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the callbackSetup property value. How an SMS sender's callbacks reach the Integration's hook; absent for a sender of another Channel.
+     * Sets the callbackSetup property value. How an SMS or a WhatsApp sender's callbacks reach the Integration's hook; absent for a sender ofanother Channel.
      * @param CallbackSetup|null $value Value to set for the callbackSetup property.
     */
     public function setCallbackSetup(?CallbackSetup $value): void {
@@ -244,6 +280,14 @@ class IntegrationConfig implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setValues(?SenderValues $value): void {
         $this->getBackingStore()->set('values', $value);
+    }
+
+    /**
+     * Sets the verifyToken property value. The token to paste into the Provider beside `hookUrl`, where the Provider asks for one; presentonly while `callbackSetup` is `manual`.
+     * @param string|null $value Value to set for the verifyToken property.
+    */
+    public function setVerifyToken(?string $value): void {
+        $this->getBackingStore()->set('verifyToken', $value);
     }
 
 }

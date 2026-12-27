@@ -118,7 +118,7 @@ class TelegramUnsubscribedWebhookData implements AdditionalDataHolder, BackedMod
             'contactId' => fn(ParseNode $n) => $o->setContactId($n->getStringValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([TelegramUnsubscribedWebhookData_email::class, 'createFromDiscriminatorValue'])),
             'integrationId' => fn(ParseNode $n) => $o->setIntegrationId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
-            'scope' => fn(ParseNode $n) => $o->setScope($n->getObjectValue([TelegramOptOutWebhookScope::class, 'createFromDiscriminatorValue'])),
+            'scope' => fn(ParseNode $n) => $o->setScope($n->getObjectValue([OptOutWebhookScope::class, 'createFromDiscriminatorValue'])),
             'via' => fn(ParseNode $n) => $o->setVia($n->getEnumValue(OptOutVia::class)),
         ];
     }
@@ -137,11 +137,11 @@ class TelegramUnsubscribedWebhookData implements AdditionalDataHolder, BackedMod
 
     /**
      * Gets the scope property value. The Sending source the Telegram user left. Chat and provider stops cover everything.
-     * @return TelegramOptOutWebhookScope|null
+     * @return OptOutWebhookScope|null
     */
-    public function getScope(): ?TelegramOptOutWebhookScope {
+    public function getScope(): ?OptOutWebhookScope {
         $val = $this->getBackingStore()->get('scope');
-        if (is_null($val) || $val instanceof TelegramOptOutWebhookScope) {
+        if (is_null($val) || $val instanceof OptOutWebhookScope) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'scope'");
@@ -232,9 +232,9 @@ class TelegramUnsubscribedWebhookData implements AdditionalDataHolder, BackedMod
 
     /**
      * Sets the scope property value. The Sending source the Telegram user left. Chat and provider stops cover everything.
-     * @param TelegramOptOutWebhookScope|null $value Value to set for the scope property.
+     * @param OptOutWebhookScope|null $value Value to set for the scope property.
     */
-    public function setScope(?TelegramOptOutWebhookScope $value): void {
+    public function setScope(?OptOutWebhookScope $value): void {
         $this->getBackingStore()->set('scope', $value);
     }
 

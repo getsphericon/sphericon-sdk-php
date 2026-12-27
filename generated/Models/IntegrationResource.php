@@ -160,6 +160,8 @@ class IntegrationResource implements AdditionalDataHolder, BackedModel, Parsable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'provider' => fn(ParseNode $n) => $o->setProvider($n->getStringValue()),
             'revision' => fn(ParseNode $n) => $o->setRevision($n->getIntegerValue()),
+            'senderHold' => fn(ParseNode $n) => $o->setSenderHold($n->getEnumValue(HoldReason::class)),
+            'throughputPerSecond' => fn(ParseNode $n) => $o->setThroughputPerSecond($n->getObjectValue([IntegrationResource_throughputPerSecond::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfObjectValues([SenderWarning::class, 'createFromDiscriminatorValue'])),
         ];
@@ -264,6 +266,30 @@ class IntegrationResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the senderHold property value. Why the Provider holds this sender alone (ADR 0403): `provider_refused` for a blocked number or account of it, its payment, or a number not connected, until the Integration is saved again; null when nothing does. A refusal of the whole account is `connectionHold`.
+     * @return HoldReason|null
+    */
+    public function getSenderHold(): ?HoldReason {
+        $val = $this->getBackingStore()->get('senderHold');
+        if (is_null($val) || $val instanceof HoldReason) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'senderHold'");
+    }
+
+    /**
+     * Gets the throughputPerSecond property value. The messages a second the Provider takes through this sender, its own Provider limit under its Connection's (ADR 0403), as the Provider reports it; null when it reports none. Nobody sets it by hand.
+     * @return IntegrationResource_throughputPerSecond|null
+    */
+    public function getThroughputPerSecond(): ?IntegrationResource_throughputPerSecond {
+        $val = $this->getBackingStore()->get('throughputPerSecond');
+        if (is_null($val) || $val instanceof IntegrationResource_throughputPerSecond) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'throughputPerSecond'");
+    }
+
+    /**
      * Gets the updatedAt property value. Last update timestamp
      * @return DateTime|null
     */
@@ -308,6 +334,8 @@ class IntegrationResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('provider', $this->getProvider());
         $writer->writeIntegerValue('revision', $this->getRevision());
+        $writer->writeEnumValue('senderHold', $this->getSenderHold());
+        $writer->writeObjectValue('throughputPerSecond', $this->getThroughputPerSecond());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeCollectionOfObjectValues('warnings', $this->getWarnings());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -439,6 +467,22 @@ class IntegrationResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setRevision(?int $value): void {
         $this->getBackingStore()->set('revision', $value);
+    }
+
+    /**
+     * Sets the senderHold property value. Why the Provider holds this sender alone (ADR 0403): `provider_refused` for a blocked number or account of it, its payment, or a number not connected, until the Integration is saved again; null when nothing does. A refusal of the whole account is `connectionHold`.
+     * @param HoldReason|null $value Value to set for the senderHold property.
+    */
+    public function setSenderHold(?HoldReason $value): void {
+        $this->getBackingStore()->set('senderHold', $value);
+    }
+
+    /**
+     * Sets the throughputPerSecond property value. The messages a second the Provider takes through this sender, its own Provider limit under its Connection's (ADR 0403), as the Provider reports it; null when it reports none. Nobody sets it by hand.
+     * @param IntegrationResource_throughputPerSecond|null $value Value to set for the throughputPerSecond property.
+    */
+    public function setThroughputPerSecond(?IntegrationResource_throughputPerSecond $value): void {
+        $this->getBackingStore()->set('throughputPerSecond', $value);
     }
 
     /**

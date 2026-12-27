@@ -110,6 +110,7 @@ class AnalyticsOverviewResource implements AdditionalDataHolder, BackedModel, Pa
             'contacts' => fn(ParseNode $n) => $o->setContacts($n->getObjectValue([AnalyticsContacts::class, 'createFromDiscriminatorValue'])),
             'period' => fn(ParseNode $n) => $o->setPeriod($n->getObjectValue([AnalyticsDays::class, 'createFromDiscriminatorValue'])),
             'previousPeriod' => fn(ParseNode $n) => $o->setPreviousPeriod($n->getObjectValue([AnalyticsDays::class, 'createFromDiscriminatorValue'])),
+            'result' => fn(ParseNode $n) => $o->setResult($n->getObjectValue([AnalyticsResult::class, 'createFromDiscriminatorValue'])),
             'revenue' => fn(ParseNode $n) => $o->setRevenue($n->getObjectValue([AnalyticsRevenue::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -139,6 +140,18 @@ class AnalyticsOverviewResource implements AdditionalDataHolder, BackedModel, Pa
     }
 
     /**
+     * Gets the result property value. The Result asked for by `resultId`, else the first of the list; null while the list is empty
+     * @return AnalyticsResult|null
+    */
+    public function getResult(): ?AnalyticsResult {
+        $val = $this->getBackingStore()->get('result');
+        if (is_null($val) || $val instanceof AnalyticsResult) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'result'");
+    }
+
+    /**
      * Gets the revenue property value. Revenue of the whole Workspace
      * @return AnalyticsRevenue|null
     */
@@ -160,6 +173,7 @@ class AnalyticsOverviewResource implements AdditionalDataHolder, BackedModel, Pa
         $writer->writeObjectValue('contacts', $this->getContacts());
         $writer->writeObjectValue('period', $this->getPeriod());
         $writer->writeObjectValue('previousPeriod', $this->getPreviousPeriod());
+        $writer->writeObjectValue('result', $this->getResult());
         $writer->writeObjectValue('revenue', $this->getRevenue());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -218,6 +232,14 @@ class AnalyticsOverviewResource implements AdditionalDataHolder, BackedModel, Pa
     */
     public function setPreviousPeriod(?AnalyticsDays $value): void {
         $this->getBackingStore()->set('previousPeriod', $value);
+    }
+
+    /**
+     * Sets the result property value. The Result asked for by `resultId`, else the first of the list; null while the list is empty
+     * @param AnalyticsResult|null $value Value to set for the result property.
+    */
+    public function setResult(?AnalyticsResult $value): void {
+        $this->getBackingStore()->set('result', $value);
     }
 
     /**

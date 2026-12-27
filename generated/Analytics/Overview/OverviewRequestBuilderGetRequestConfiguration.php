@@ -32,11 +32,12 @@ class OverviewRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * Instantiates a new OverviewRequestBuilderGetQueryParameters.
      * @param Date|null $from The first Report day, a date in the Workspace time zone. Without it, the 30 days that end on `to`.
      * @param AnalyticsInterval|null $interval Adds `series`, the same figures by day (a period of at most 92 days), week or month. The first and the last may be cut by the period.
+     * @param string|null $resultId The Result `result` is of. Without it, the first of the list.
      * @param Date|null $to The last Report day, included, at most 366 days from `from`. Not after today, and today without it.
      * @return OverviewRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?Date $from = null, ?AnalyticsInterval $interval = null, ?Date $to = null): OverviewRequestBuilderGetQueryParameters {
-        return new OverviewRequestBuilderGetQueryParameters($from, $interval, $to);
+    public static function createQueryParameters(?Date $from = null, ?AnalyticsInterval $interval = null, ?string $resultId = null, ?Date $to = null): OverviewRequestBuilderGetQueryParameters {
+        return new OverviewRequestBuilderGetQueryParameters($from, $interval, $resultId, $to);
     }
 
 }

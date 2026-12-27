@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes AnalyticsEmailRow, AnalyticsSmsRow, AnalyticsTelegramRow
+ * Composed type wrapper for classes AnalyticsEmailRow, AnalyticsSmsRow, AnalyticsTelegramRow, AnalyticsWhatsAppRow
 */
 class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -43,6 +43,8 @@ class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable
                 $result->setAnalyticsSmsRow(new AnalyticsSmsRow());
             } else if ('telegram' === $mappingValue) {
                 $result->setAnalyticsTelegramRow(new AnalyticsTelegramRow());
+            } else if ('whatsapp' === $mappingValue) {
+                $result->setAnalyticsWhatsAppRow(new AnalyticsWhatsAppRow());
             }
         }
         return $result;
@@ -85,6 +87,18 @@ class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable
     }
 
     /**
+     * Gets the AnalyticsWhatsAppRow property value. Composed type representation for type AnalyticsWhatsAppRow
+     * @return AnalyticsWhatsAppRow|null
+    */
+    public function getAnalyticsWhatsAppRow(): ?AnalyticsWhatsAppRow {
+        $val = $this->getBackingStore()->get('analyticsWhatsAppRow');
+        if (is_null($val) || $val instanceof AnalyticsWhatsAppRow) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'analyticsWhatsAppRow'");
+    }
+
+    /**
      * Gets the BackingStore property value. Stores model information.
      * @return BackingStore
     */
@@ -103,6 +117,8 @@ class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable
             return $this->getAnalyticsSmsRow()->getFieldDeserializers();
         } else if ($this->getAnalyticsTelegramRow() !== null) {
             return $this->getAnalyticsTelegramRow()->getFieldDeserializers();
+        } else if ($this->getAnalyticsWhatsAppRow() !== null) {
+            return $this->getAnalyticsWhatsAppRow()->getFieldDeserializers();
         }
         return [];
     }
@@ -118,6 +134,8 @@ class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable
             $writer->writeObjectValue(null, $this->getAnalyticsSmsRow());
         } else if ($this->getAnalyticsTelegramRow() !== null) {
             $writer->writeObjectValue(null, $this->getAnalyticsTelegramRow());
+        } else if ($this->getAnalyticsWhatsAppRow() !== null) {
+            $writer->writeObjectValue(null, $this->getAnalyticsWhatsAppRow());
         }
     }
 
@@ -143,6 +161,14 @@ class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable
     */
     public function setAnalyticsTelegramRow(?AnalyticsTelegramRow $value): void {
         $this->getBackingStore()->set('analyticsTelegramRow', $value);
+    }
+
+    /**
+     * Sets the AnalyticsWhatsAppRow property value. Composed type representation for type AnalyticsWhatsAppRow
+     * @param AnalyticsWhatsAppRow|null $value Value to set for the AnalyticsWhatsAppRow property.
+    */
+    public function setAnalyticsWhatsAppRow(?AnalyticsWhatsAppRow $value): void {
+        $this->getBackingStore()->set('analyticsWhatsAppRow', $value);
     }
 
     /**

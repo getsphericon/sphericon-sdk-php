@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+ * The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
 */
 class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Parsable 
 {
@@ -64,11 +64,11 @@ class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Pars
 
     /**
      * Gets the attributedRevenue property value. The part of `revenue` from Orders credited to a click of a Broadcast's or an Automation's message
-     * @return int|null
+     * @return string|null
     */
-    public function getAttributedRevenue(): ?int {
+    public function getAttributedRevenue(): ?string {
         $val = $this->getBackingStore()->get('attributedRevenue');
-        if (is_null($val) || is_int($val)) {
+        if (is_null($val) || is_string($val)) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'attributedRevenue'");
@@ -90,10 +90,10 @@ class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Pars
         $o = $this;
         return  [
             'attributedOrders' => fn(ParseNode $n) => $o->setAttributedOrders($n->getIntegerValue()),
-            'attributedRevenue' => fn(ParseNode $n) => $o->setAttributedRevenue($n->getIntegerValue()),
+            'attributedRevenue' => fn(ParseNode $n) => $o->setAttributedRevenue($n->getStringValue()),
             'from' => fn(ParseNode $n) => $o->setFrom($n->getStringValue()),
             'orders' => fn(ParseNode $n) => $o->setOrders($n->getIntegerValue()),
-            'revenue' => fn(ParseNode $n) => $o->setRevenue($n->getIntegerValue()),
+            'revenue' => fn(ParseNode $n) => $o->setRevenue($n->getStringValue()),
             'to' => fn(ParseNode $n) => $o->setTo($n->getStringValue()),
         ];
     }
@@ -124,11 +124,11 @@ class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Pars
 
     /**
      * Gets the revenue property value. Net revenue of every Order, whether or not a message led to it
-     * @return int|null
+     * @return string|null
     */
-    public function getRevenue(): ?int {
+    public function getRevenue(): ?string {
         $val = $this->getBackingStore()->get('revenue');
-        if (is_null($val) || is_int($val)) {
+        if (is_null($val) || is_string($val)) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'revenue'");
@@ -152,10 +152,10 @@ class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Pars
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeIntegerValue('attributedOrders', $this->getAttributedOrders());
-        $writer->writeIntegerValue('attributedRevenue', $this->getAttributedRevenue());
+        $writer->writeStringValue('attributedRevenue', $this->getAttributedRevenue());
         $writer->writeStringValue('from', $this->getFrom());
         $writer->writeIntegerValue('orders', $this->getOrders());
-        $writer->writeIntegerValue('revenue', $this->getRevenue());
+        $writer->writeStringValue('revenue', $this->getRevenue());
         $writer->writeStringValue('to', $this->getTo());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -178,9 +178,9 @@ class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Pars
 
     /**
      * Sets the attributedRevenue property value. The part of `revenue` from Orders credited to a click of a Broadcast's or an Automation's message
-     * @param int|null $value Value to set for the attributedRevenue property.
+     * @param string|null $value Value to set for the attributedRevenue property.
     */
-    public function setAttributedRevenue(?int $value): void {
+    public function setAttributedRevenue(?string $value): void {
         $this->getBackingStore()->set('attributedRevenue', $value);
     }
 
@@ -210,9 +210,9 @@ class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Pars
 
     /**
      * Sets the revenue property value. Net revenue of every Order, whether or not a message led to it
-     * @param int|null $value Value to set for the revenue property.
+     * @param string|null $value Value to set for the revenue property.
     */
-    public function setRevenue(?int $value): void {
+    public function setRevenue(?string $value): void {
         $this->getBackingStore()->set('revenue', $value);
     }
 

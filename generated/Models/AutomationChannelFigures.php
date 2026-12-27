@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes AutomationEmailFigures, AutomationSmsFigures, AutomationTelegramFigures
+ * Composed type wrapper for classes AutomationEmailFigures, AutomationSmsFigures, AutomationTelegramFigures, AutomationWhatsAppFigures
 */
 class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -43,6 +43,8 @@ class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Pars
                 $result->setAutomationSmsFigures(new AutomationSmsFigures());
             } else if ('telegram' === $mappingValue) {
                 $result->setAutomationTelegramFigures(new AutomationTelegramFigures());
+            } else if ('whatsapp' === $mappingValue) {
+                $result->setAutomationWhatsAppFigures(new AutomationWhatsAppFigures());
             }
         }
         return $result;
@@ -85,6 +87,18 @@ class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Pars
     }
 
     /**
+     * Gets the AutomationWhatsAppFigures property value. Composed type representation for type AutomationWhatsAppFigures
+     * @return AutomationWhatsAppFigures|null
+    */
+    public function getAutomationWhatsAppFigures(): ?AutomationWhatsAppFigures {
+        $val = $this->getBackingStore()->get('automationWhatsAppFigures');
+        if (is_null($val) || $val instanceof AutomationWhatsAppFigures) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'automationWhatsAppFigures'");
+    }
+
+    /**
      * Gets the BackingStore property value. Stores model information.
      * @return BackingStore
     */
@@ -103,6 +117,8 @@ class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Pars
             return $this->getAutomationSmsFigures()->getFieldDeserializers();
         } else if ($this->getAutomationTelegramFigures() !== null) {
             return $this->getAutomationTelegramFigures()->getFieldDeserializers();
+        } else if ($this->getAutomationWhatsAppFigures() !== null) {
+            return $this->getAutomationWhatsAppFigures()->getFieldDeserializers();
         }
         return [];
     }
@@ -118,6 +134,8 @@ class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Pars
             $writer->writeObjectValue(null, $this->getAutomationSmsFigures());
         } else if ($this->getAutomationTelegramFigures() !== null) {
             $writer->writeObjectValue(null, $this->getAutomationTelegramFigures());
+        } else if ($this->getAutomationWhatsAppFigures() !== null) {
+            $writer->writeObjectValue(null, $this->getAutomationWhatsAppFigures());
         }
     }
 
@@ -143,6 +161,14 @@ class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Pars
     */
     public function setAutomationTelegramFigures(?AutomationTelegramFigures $value): void {
         $this->getBackingStore()->set('automationTelegramFigures', $value);
+    }
+
+    /**
+     * Sets the AutomationWhatsAppFigures property value. Composed type representation for type AutomationWhatsAppFigures
+     * @param AutomationWhatsAppFigures|null $value Value to set for the AutomationWhatsAppFigures property.
+    */
+    public function setAutomationWhatsAppFigures(?AutomationWhatsAppFigures $value): void {
+        $this->getBackingStore()->set('automationWhatsAppFigures', $value);
     }
 
     /**

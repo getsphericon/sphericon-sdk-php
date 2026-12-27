@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes ApplyTagStepInput, BranchStepInput, EmailStepInput, EndStepInput, EnrollStepInput, HttpStepInput, NotifyStepInput, RecordOptOutStepInput, RemoveTagStepInput, SetFieldStepInput, SmsStepInput, SplitStepInput, TelegramStepInput, WaitForEventStepInput, WaitStepInput, WaitUntilStepInput
+ * Composed type wrapper for classes ApplyTagStepInput, BranchStepInput, EmailStepInput, EndStepInput, EnrollStepInput, HttpStepInput, NotifyStepInput, RecordOptOutStepInput, RemoveTagStepInput, SetFieldStepInput, SmsStepInput, SplitStepInput, TelegramStepInput, WaitForEventStepInput, WaitStepInput, WaitUntilStepInput, WhatsAppStepInput
 */
 class AutomationStepInput implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -69,6 +69,8 @@ class AutomationStepInput implements BackedModel, ComposedTypeWrapper, Parsable
                 $result->setWaitStepInput(new WaitStepInput());
             } else if ('wait_until' === $mappingValue) {
                 $result->setWaitUntilStepInput(new WaitUntilStepInput());
+            } else if ('whatsapp' === $mappingValue) {
+                $result->setWhatsAppStepInput(new WhatsAppStepInput());
             }
         }
         return $result;
@@ -179,6 +181,8 @@ class AutomationStepInput implements BackedModel, ComposedTypeWrapper, Parsable
             return $this->getWaitStepInput()->getFieldDeserializers();
         } else if ($this->getWaitUntilStepInput() !== null) {
             return $this->getWaitUntilStepInput()->getFieldDeserializers();
+        } else if ($this->getWhatsAppStepInput() !== null) {
+            return $this->getWhatsAppStepInput()->getFieldDeserializers();
         }
         return [];
     }
@@ -316,6 +320,18 @@ class AutomationStepInput implements BackedModel, ComposedTypeWrapper, Parsable
     }
 
     /**
+     * Gets the WhatsAppStepInput property value. Composed type representation for type WhatsAppStepInput
+     * @return WhatsAppStepInput|null
+    */
+    public function getWhatsAppStepInput(): ?WhatsAppStepInput {
+        $val = $this->getBackingStore()->get('whatsAppStepInput');
+        if (is_null($val) || $val instanceof WhatsAppStepInput) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'whatsAppStepInput'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -352,6 +368,8 @@ class AutomationStepInput implements BackedModel, ComposedTypeWrapper, Parsable
             $writer->writeObjectValue(null, $this->getWaitStepInput());
         } else if ($this->getWaitUntilStepInput() !== null) {
             $writer->writeObjectValue(null, $this->getWaitUntilStepInput());
+        } else if ($this->getWhatsAppStepInput() !== null) {
+            $writer->writeObjectValue(null, $this->getWhatsAppStepInput());
         }
     }
 
@@ -489,6 +507,14 @@ class AutomationStepInput implements BackedModel, ComposedTypeWrapper, Parsable
     */
     public function setWaitUntilStepInput(?WaitUntilStepInput $value): void {
         $this->getBackingStore()->set('waitUntilStepInput', $value);
+    }
+
+    /**
+     * Sets the WhatsAppStepInput property value. Composed type representation for type WhatsAppStepInput
+     * @param WhatsAppStepInput|null $value Value to set for the WhatsAppStepInput property.
+    */
+    public function setWhatsAppStepInput(?WhatsAppStepInput $value): void {
+        $this->getBackingStore()->set('whatsAppStepInput', $value);
     }
 
 }

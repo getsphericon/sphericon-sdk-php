@@ -10,4 +10,5 @@ class ProviderCapability extends Enum {
     public const HOOK_SETUP = "hookSetup";
     public const TELEGRAM_BOT = "telegramBot";
     public const EMAIL_SEND = "emailSend";
+    public const WHATSAPP_SEND = "whatsappSend";
 }

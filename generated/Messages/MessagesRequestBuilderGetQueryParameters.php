@@ -42,12 +42,12 @@ class MessagesRequestBuilderGetQueryParameters
     public ?MessageKind $kind = null;
     
     /**
-     * @var int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
+     * @var int|null $page From 1; a page past the last one is empty
     */
     public ?int $page = null;
     
     /**
-     * @var int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @var int|null $pageSize Most items on the page
     */
     public ?int $pageSize = null;
     
@@ -59,8 +59,8 @@ class MessagesRequestBuilderGetQueryParameters
      * @param DateTime|null $createdBefore Only the messages whose send was decided strictly before this time (`createdAt`)
      * @param MessageDeliveryState|null $deliveryState Only the messages in this delivery state now
      * @param MessageKind|null $kind Only the messages this asked for
-     * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
-     * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @param int|null $page From 1; a page past the last one is empty
+     * @param int|null $pageSize Most items on the page
     */
     public function __construct(?string $automationId = null, ?string $broadcastId = null, ?DateTime $createdAfter = null, ?DateTime $createdBefore = null, ?MessageDeliveryState $deliveryState = null, ?MessageKind $kind = null, ?int $page = null, ?int $pageSize = null) {
         $this->automationId = $automationId;

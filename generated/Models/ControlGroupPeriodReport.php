@@ -151,7 +151,7 @@ class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the revenuePerContact property value. Net revenue per Contact of the Orders' Movements in the period, in the minor unit of theReporting currency (cents for USD); Orders in another currency count nowhere
+     * Gets the revenuePerContact property value. Net revenue per Contact of the Orders' Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
      * @return ControlGroupComparison|null
     */
     public function getRevenuePerContact(): ?ControlGroupComparison {
@@ -268,7 +268,7 @@ class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the revenuePerContact property value. Net revenue per Contact of the Orders' Movements in the period, in the minor unit of theReporting currency (cents for USD); Orders in another currency count nowhere
+     * Sets the revenuePerContact property value. Net revenue per Contact of the Orders' Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
      * @param ControlGroupComparison|null $value Value to set for the revenuePerContact property.
     */
     public function setRevenuePerContact(?ControlGroupComparison $value): void {

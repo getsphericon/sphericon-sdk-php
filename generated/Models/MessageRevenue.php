@@ -51,12 +51,12 @@ class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the amount property value. Net revenue of those Orders, in the minor unit of the Reporting currency (cents for USD)
-     * @return int|null
+     * Gets the amount property value. Net revenue of those Orders
+     * @return string|null
     */
-    public function getAmount(): ?int {
+    public function getAmount(): ?string {
         $val = $this->getBackingStore()->get('amount');
-        if (is_null($val) || is_int($val)) {
+        if (is_null($val) || is_string($val)) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'amount'");
@@ -77,7 +77,7 @@ class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'amount' => fn(ParseNode $n) => $o->setAmount($n->getIntegerValue()),
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getStringValue()),
             'orders' => fn(ParseNode $n) => $o->setOrders($n->getIntegerValue()),
             'reportingCurrency' => fn(ParseNode $n) => $o->setReportingCurrency($n->getObjectValue([CurrencyCode::class, 'createFromDiscriminatorValue'])),
         ];
@@ -112,7 +112,7 @@ class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeIntegerValue('amount', $this->getAmount());
+        $writer->writeStringValue('amount', $this->getAmount());
         $writer->writeIntegerValue('orders', $this->getOrders());
         $writer->writeObjectValue('reportingCurrency', $this->getReportingCurrency());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -127,10 +127,10 @@ class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the amount property value. Net revenue of those Orders, in the minor unit of the Reporting currency (cents for USD)
-     * @param int|null $value Value to set for the amount property.
+     * Sets the amount property value. Net revenue of those Orders
+     * @param string|null $value Value to set for the amount property.
     */
-    public function setAmount(?int $value): void {
+    public function setAmount(?string $value): void {
         $this->getBackingStore()->set('amount', $value);
     }
 

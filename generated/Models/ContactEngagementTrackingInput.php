@@ -64,6 +64,7 @@ class ContactEngagementTrackingInput implements BackedModel, Parsable
         return  [
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([EngagementTrackingObservationInput::class, 'createFromDiscriminatorValue'])),
             'sms' => fn(ParseNode $n) => $o->setSms($n->getObjectValue([EngagementTrackingObservationInput::class, 'createFromDiscriminatorValue'])),
+            'whatsapp' => fn(ParseNode $n) => $o->setWhatsapp($n->getObjectValue([EngagementTrackingObservationInput::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -80,12 +81,25 @@ class ContactEngagementTrackingInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the whatsapp property value. The consent of the contact's phone on WhatsApp: the item's, else the one the contact has
+     * @return EngagementTrackingObservationInput|null
+    */
+    public function getWhatsapp(): ?EngagementTrackingObservationInput {
+        $val = $this->getBackingStore()->get('whatsapp');
+        if (is_null($val) || $val instanceof EngagementTrackingObservationInput) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'whatsapp'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeObjectValue('sms', $this->getSms());
+        $writer->writeObjectValue('whatsapp', $this->getWhatsapp());
     }
 
     /**
@@ -110,6 +124,14 @@ class ContactEngagementTrackingInput implements BackedModel, Parsable
     */
     public function setSms(?EngagementTrackingObservationInput $value): void {
         $this->getBackingStore()->set('sms', $value);
+    }
+
+    /**
+     * Sets the whatsapp property value. The consent of the contact's phone on WhatsApp: the item's, else the one the contact has
+     * @param EngagementTrackingObservationInput|null $value Value to set for the whatsapp property.
+    */
+    public function setWhatsapp(?EngagementTrackingObservationInput $value): void {
+        $this->getBackingStore()->set('whatsapp', $value);
     }
 
 }

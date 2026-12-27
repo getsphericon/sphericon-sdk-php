@@ -60,7 +60,7 @@ class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Gets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @return AnalyticsRevenueFigures|null
     */
     public function getCurrent(): ?AnalyticsRevenueFigures {
@@ -86,7 +86,7 @@ class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Gets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @return AnalyticsRevenueFigures|null
     */
     public function getPrevious(): ?AnalyticsRevenueFigures {
@@ -152,7 +152,7 @@ class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Sets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @param AnalyticsRevenueFigures|null $value Value to set for the current property.
     */
     public function setCurrent(?AnalyticsRevenueFigures $value): void {
@@ -160,7 +160,7 @@ class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Sets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @param AnalyticsRevenueFigures|null $value Value to set for the previous property.
     */
     public function setPrevious(?AnalyticsRevenueFigures $value): void {

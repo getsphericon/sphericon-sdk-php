@@ -61,7 +61,9 @@ use Sphericon\Generated\Unsubscribes\UnsubscribesRequestBuilder;
 use Sphericon\Generated\Visitors\VisitorsRequestBuilder;
 use Sphericon\Generated\WebhookAttempts\WebhookAttemptsRequestBuilder;
 use Sphericon\Generated\Webhooks\WebhooksRequestBuilder;
+use Sphericon\Generated\WhatsappBroadcasts\WhatsappBroadcastsRequestBuilder;
 use Sphericon\Generated\Workspace\WorkspaceRequestBuilder;
+use Sphericon\Generated\WorkspaceResults\WorkspaceResultsRequestBuilder;
 
 /**
  * The main entry point of the SDK, exposes the configuration and the fluent API.
@@ -398,10 +400,24 @@ class ApiClient extends BaseRequestBuilder
     }
     
     /**
+     * The whatsappBroadcasts property
+    */
+    public function whatsappBroadcasts(): WhatsappBroadcastsRequestBuilder {
+        return new WhatsappBroadcastsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
      * The workspace property
     */
     public function workspace(): WorkspaceRequestBuilder {
         return new WorkspaceRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The workspaceResults property
+    */
+    public function workspaceResults(): WorkspaceResultsRequestBuilder {
+        return new WorkspaceResultsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

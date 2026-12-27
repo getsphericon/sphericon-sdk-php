@@ -51,12 +51,12 @@ class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the amount property value. The bound in the minor unit of `currency` (cents for USD, whole yen for JPY): zero or more
-     * @return int|null
+     * Gets the amount property value. The bound, a decimal string in the main unit of `currency`, such as `50.00` or `50` for USD: zero ormore, and refused with more decimal places than ISO 4217 gives the currency
+     * @return string|null
     */
-    public function getAmount(): ?int {
+    public function getAmount(): ?string {
         $val = $this->getBackingStore()->get('amount');
-        if (is_null($val) || is_int($val)) {
+        if (is_null($val) || is_string($val)) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'amount'");
@@ -89,7 +89,7 @@ class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'amount' => fn(ParseNode $n) => $o->setAmount($n->getIntegerValue()),
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getStringValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
             'line' => fn(ParseNode $n) => $o->setLine($n->getObjectValue([LineFilter::class, 'createFromDiscriminatorValue'])),
             'measure' => fn(ParseNode $n) => $o->setMeasure($n->getEnumValue(OrderRevenueTest_measure::class)),
@@ -151,7 +151,7 @@ class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeIntegerValue('amount', $this->getAmount());
+        $writer->writeStringValue('amount', $this->getAmount());
         $writer->writeStringValue('currency', $this->getCurrency());
         $writer->writeObjectValue('line', $this->getLine());
         $writer->writeEnumValue('measure', $this->getMeasure());
@@ -169,10 +169,10 @@ class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the amount property value. The bound in the minor unit of `currency` (cents for USD, whole yen for JPY): zero or more
-     * @param int|null $value Value to set for the amount property.
+     * Sets the amount property value. The bound, a decimal string in the main unit of `currency`, such as `50.00` or `50` for USD: zero ormore, and refused with more decimal places than ISO 4217 gives the currency
+     * @param string|null $value Value to set for the amount property.
     */
-    public function setAmount(?int $value): void {
+    public function setAmount(?string $value): void {
         $this->getBackingStore()->set('amount', $value);
     }
 

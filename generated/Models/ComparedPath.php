@@ -109,7 +109,7 @@ class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the value property value. The figure's value over the samples: a rate in [0,1], or revenue per message in the minor unit of the Reporting currency
+     * Gets the value property value. The figure's value over the samples: a rate in [0,1], or revenue per message in the main unit of the Reporting currency (dollars for USD)
      * @return float|null
     */
     public function getValue(): ?float {
@@ -173,7 +173,7 @@ class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the value property value. The figure's value over the samples: a rate in [0,1], or revenue per message in the minor unit of the Reporting currency
+     * Sets the value property value. The figure's value over the samples: a rate in [0,1], or revenue per message in the main unit of the Reporting currency (dollars for USD)
      * @param float|null $value Value to set for the value property.
     */
     public function setValue(?float $value): void {

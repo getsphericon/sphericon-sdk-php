@@ -40,7 +40,7 @@ class BusinessEventDeliveryResource implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Gets the acknowledgedAt property value. When a Member acknowledged this Conflict; only a conflicting delivery has it.
+     * Gets the acknowledgedAt property value. When a Member acknowledged this Conflict or the deletion of its Connection settled it; only a conflicting delivery has it.
      * @return DateTime|null
     */
     public function getAcknowledgedAt(): ?DateTime {
@@ -179,7 +179,7 @@ class BusinessEventDeliveryResource implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Sets the acknowledgedAt property value. When a Member acknowledged this Conflict; only a conflicting delivery has it.
+     * Sets the acknowledgedAt property value. When a Member acknowledged this Conflict or the deletion of its Connection settled it; only a conflicting delivery has it.
      * @param DateTime|null $value Value to set for the acknowledgedAt property.
     */
     public function setAcknowledgedAt(?DateTime $value): void {

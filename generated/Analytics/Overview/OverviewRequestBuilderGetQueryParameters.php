@@ -21,6 +21,11 @@ class OverviewRequestBuilderGetQueryParameters
     public ?AnalyticsInterval $interval = null;
     
     /**
+     * @var string|null $resultId The Result `result` is of. Without it, the first of the list.
+    */
+    public ?string $resultId = null;
+    
+    /**
      * @var Date|null $to The last Report day, included, at most 366 days from `from`. Not after today, and today without it.
     */
     public ?Date $to = null;
@@ -29,11 +34,13 @@ class OverviewRequestBuilderGetQueryParameters
      * Instantiates a new OverviewRequestBuilderGetQueryParameters and sets the default values.
      * @param Date|null $from The first Report day, a date in the Workspace time zone. Without it, the 30 days that end on `to`.
      * @param AnalyticsInterval|null $interval Adds `series`, the same figures by day (a period of at most 92 days), week or month. The first and the last may be cut by the period.
+     * @param string|null $resultId The Result `result` is of. Without it, the first of the list.
      * @param Date|null $to The last Report day, included, at most 366 days from `from`. Not after today, and today without it.
     */
-    public function __construct(?Date $from = null, ?AnalyticsInterval $interval = null, ?Date $to = null) {
+    public function __construct(?Date $from = null, ?AnalyticsInterval $interval = null, ?string $resultId = null, ?Date $to = null) {
         $this->from = $from;
         $this->interval = $interval;
+        $this->resultId = $resultId;
         $this->to = $to;
     }
 

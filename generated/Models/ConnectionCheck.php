@@ -109,6 +109,7 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
             'features' => fn(ParseNode $n) => $o->setFeatures($n->getCollectionOfObjectValues([ConnectionFeatureCheck::class, 'createFromDiscriminatorValue'])),
             'issue' => fn(ParseNode $n) => $o->setIssue($n->getEnumValue(ConnectionCheckIssue::class)),
             'permissions' => fn(ParseNode $n) => $o->setPermissions($n->getCollectionOfObjectValues([ConnectionPermissionCheck::class, 'createFromDiscriminatorValue'])),
+            'senders' => fn(ParseNode $n) => $o->setSenders($n->getCollectionOfObjectValues([ConnectionSenderCheck::class, 'createFromDiscriminatorValue'])),
             'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfObjectValues([SenderWarning::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -140,6 +141,20 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the senders property value. What the Provider says of each sender of the account that it is asked about on its own, such as a WhatsApp business phone number (ADR 0403); absent where it asks about none. The check stores what it reads, as the hourly read does.
+     * @return array<ConnectionSenderCheck>|null
+    */
+    public function getSenders(): ?array {
+        $val = $this->getBackingStore()->get('senders');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ConnectionSenderCheck::class);
+            /** @var array<ConnectionSenderCheck>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'senders'");
+    }
+
+    /**
      * Gets the warnings property value. What the check found wrong with a setting, by code and property.
      * @return array<SenderWarning>|null
     */
@@ -163,6 +178,7 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeCollectionOfObjectValues('features', $this->getFeatures());
         $writer->writeEnumValue('issue', $this->getIssue());
         $writer->writeCollectionOfObjectValues('permissions', $this->getPermissions());
+        $writer->writeCollectionOfObjectValues('senders', $this->getSenders());
         $writer->writeCollectionOfObjectValues('warnings', $this->getWarnings());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -221,6 +237,14 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setPermissions(?array $value): void {
         $this->getBackingStore()->set('permissions', $value);
+    }
+
+    /**
+     * Sets the senders property value. What the Provider says of each sender of the account that it is asked about on its own, such as a WhatsApp business phone number (ADR 0403); absent where it asks about none. The check stores what it reads, as the hourly read does.
+     * @param array<ConnectionSenderCheck>|null $value Value to set for the senders property.
+    */
+    public function setSenders(?array $value): void {
+        $this->getBackingStore()->set('senders', $value);
     }
 
     /**

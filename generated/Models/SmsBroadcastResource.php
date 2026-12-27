@@ -10,6 +10,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * An SMS broadcast
@@ -84,18 +85,6 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the content property value. What the broadcast says, in the shape of its Channel
-     * @return SmsBroadcastContent|null
-    */
-    public function getContent(): ?SmsBroadcastContent {
-        $val = $this->getBackingStore()->get('content');
-        if (is_null($val) || $val instanceof SmsBroadcastContent) {
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'content'");
-    }
-
-    /**
      * Gets the createdAt property value. Creation timestamp
      * @return DateTime|null
     */
@@ -128,7 +117,6 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
         return  [
             'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'channel' => fn(ParseNode $n) => $o->setChannel($n->getEnumValue(SmsBroadcastResource_channel::class)),
-            'content' => fn(ParseNode $n) => $o->setContent($n->getObjectValue([SmsBroadcastContent::class, 'createFromDiscriminatorValue'])),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'failedAt' => fn(ParseNode $n) => $o->setFailedAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -141,6 +129,7 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
+            'variants' => fn(ParseNode $n) => $o->setVariants($n->getCollectionOfObjectValues([SmsBroadcastVariant::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -265,13 +254,26 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+     * @return array<SmsBroadcastVariant>|null
+    */
+    public function getVariants(): ?array {
+        $val = $this->getBackingStore()->get('variants');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, SmsBroadcastVariant::class);
+            /** @var array<SmsBroadcastVariant>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'variants'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('archivedAt', $this->getArchivedAt());
         $writer->writeEnumValue('channel', $this->getChannel());
-        $writer->writeObjectValue('content', $this->getContent());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeObjectValue('failedAt', $this->getFailedAt());
         $writer->writeStringValue('id', $this->getId());
@@ -284,6 +286,7 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
         $writer->writeObjectValue('sentAt', $this->getSentAt());
         $writer->writeObjectValue('topicId', $this->getTopicId());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeCollectionOfObjectValues('variants', $this->getVariants());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -317,14 +320,6 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function setChannel(?SmsBroadcastResource_channel $value): void {
         $this->getBackingStore()->set('channel', $value);
-    }
-
-    /**
-     * Sets the content property value. What the broadcast says, in the shape of its Channel
-     * @param SmsBroadcastContent|null $value Value to set for the content property.
-    */
-    public function setContent(?SmsBroadcastContent $value): void {
-        $this->getBackingStore()->set('content', $value);
     }
 
     /**
@@ -421,6 +416,14 @@ class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function setUpdatedAt(?DateTime $value): void {
         $this->getBackingStore()->set('updatedAt', $value);
+    }
+
+    /**
+     * Sets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+     * @param array<SmsBroadcastVariant>|null $value Value to set for the variants property.
+    */
+    public function setVariants(?array $value): void {
+        $this->getBackingStore()->set('variants', $value);
     }
 
 }

@@ -96,6 +96,7 @@ class AutomationReport implements AdditionalDataHolder, BackedModel, Parsable
         return  [
             'channels' => fn(ParseNode $n) => $o->setChannels($n->getCollectionOfObjectValues([AutomationChannelFigures::class, 'createFromDiscriminatorValue'])),
             'enrollSteps' => fn(ParseNode $n) => $o->setEnrollSteps($n->getCollectionOfObjectValues([AutomationEnrollFigures::class, 'createFromDiscriminatorValue'])),
+            'goalResultId' => fn(ParseNode $n) => $o->setGoalResultId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'links' => fn(ParseNode $n) => $o->setLinks($n->getCollectionOfObjectValues([LinkClicks::class, 'createFromDiscriminatorValue'])),
             'notifySteps' => fn(ParseNode $n) => $o->setNotifySteps($n->getCollectionOfObjectValues([AutomationNotifyFigures::class, 'createFromDiscriminatorValue'])),
             'optOutSteps' => fn(ParseNode $n) => $o->setOptOutSteps($n->getCollectionOfObjectValues([AutomationOptOutFigures::class, 'createFromDiscriminatorValue'])),
@@ -108,7 +109,20 @@ class AutomationReport implements AdditionalDataHolder, BackedModel, Parsable
             'steps' => fn(ParseNode $n) => $o->setSteps($n->getCollectionOfObjectValues([AutomationStepFigures::class, 'createFromDiscriminatorValue'])),
             'versionSteps' => fn(ParseNode $n) => $o->setVersionSteps($n->getCollectionOfObjectValues([AutomationVersionStepFigures::class, 'createFromDiscriminatorValue'])),
             'waitUntilSteps' => fn(ParseNode $n) => $o->setWaitUntilSteps($n->getCollectionOfObjectValues([AutomationWaitUntilFigures::class, 'createFromDiscriminatorValue'])),
+            'workspaceResults' => fn(ParseNode $n) => $o->setWorkspaceResults($n->getCollectionOfObjectValues([AutomationWorkspaceResult::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the goalResultId property value. The Result whose matcher is that of the goal of the live version, else of the draft, filterincluded; null when the goal is no Result
+     * @return EntityId|null
+    */
+    public function getGoalResultId(): ?EntityId {
+        $val = $this->getBackingStore()->get('goalResultId');
+        if (is_null($val) || $val instanceof EntityId) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'goalResultId'");
     }
 
     /**
@@ -274,12 +288,27 @@ class AutomationReport implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the workspaceResults property value. Each Result after a click of any of the Automation's messages, over its whole historywhatever the period (ADR 0404), in the list's order; empty while the list is
+     * @return array<AutomationWorkspaceResult>|null
+    */
+    public function getWorkspaceResults(): ?array {
+        $val = $this->getBackingStore()->get('workspaceResults');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, AutomationWorkspaceResult::class);
+            /** @var array<AutomationWorkspaceResult>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'workspaceResults'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('channels', $this->getChannels());
         $writer->writeCollectionOfObjectValues('enrollSteps', $this->getEnrollSteps());
+        $writer->writeObjectValue('goalResultId', $this->getGoalResultId());
         $writer->writeCollectionOfObjectValues('links', $this->getLinks());
         $writer->writeCollectionOfObjectValues('notifySteps', $this->getNotifySteps());
         $writer->writeCollectionOfObjectValues('optOutSteps', $this->getOptOutSteps());
@@ -292,6 +321,7 @@ class AutomationReport implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeCollectionOfObjectValues('steps', $this->getSteps());
         $writer->writeCollectionOfObjectValues('versionSteps', $this->getVersionSteps());
         $writer->writeCollectionOfObjectValues('waitUntilSteps', $this->getWaitUntilSteps());
+        $writer->writeCollectionOfObjectValues('workspaceResults', $this->getWorkspaceResults());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -325,6 +355,14 @@ class AutomationReport implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setEnrollSteps(?array $value): void {
         $this->getBackingStore()->set('enrollSteps', $value);
+    }
+
+    /**
+     * Sets the goalResultId property value. The Result whose matcher is that of the goal of the live version, else of the draft, filterincluded; null when the goal is no Result
+     * @param EntityId|null $value Value to set for the goalResultId property.
+    */
+    public function setGoalResultId(?EntityId $value): void {
+        $this->getBackingStore()->set('goalResultId', $value);
     }
 
     /**
@@ -421,6 +459,14 @@ class AutomationReport implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setWaitUntilSteps(?array $value): void {
         $this->getBackingStore()->set('waitUntilSteps', $value);
+    }
+
+    /**
+     * Sets the workspaceResults property value. Each Result after a click of any of the Automation's messages, over its whole historywhatever the period (ADR 0404), in the list's order; empty while the list is
+     * @param array<AutomationWorkspaceResult>|null $value Value to set for the workspaceResults property.
+    */
+    public function setWorkspaceResults(?array $value): void {
+        $this->getBackingStore()->set('workspaceResults', $value);
     }
 
 }

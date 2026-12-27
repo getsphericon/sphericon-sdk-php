@@ -126,7 +126,7 @@ class OptOutsCarriedWebhookData implements AdditionalDataHolder, BackedModel, Pa
     }
 
     /**
-     * Gets the phone property value. The Contact's new number, on sms
+     * Gets the phone property value. The Contact's new number, on sms and whatsapp
      * @return OptOutsCarriedWebhookData_phone|null
     */
     public function getPhone(): ?OptOutsCarriedWebhookData_phone {
@@ -227,7 +227,7 @@ class OptOutsCarriedWebhookData implements AdditionalDataHolder, BackedModel, Pa
     }
 
     /**
-     * Sets the phone property value. The Contact's new number, on sms
+     * Sets the phone property value. The Contact's new number, on sms and whatsapp
      * @param OptOutsCarriedWebhookData_phone|null $value Value to set for the phone property.
     */
     public function setPhone(?OptOutsCarriedWebhookData_phone $value): void {

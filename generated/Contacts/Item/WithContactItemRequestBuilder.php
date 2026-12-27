@@ -14,6 +14,7 @@ use Sphericon\Generated\Contacts\Item\DataExports\DataExportsRequestBuilder;
 use Sphericon\Generated\Contacts\Item\Messages\MessagesRequestBuilder;
 use Sphericon\Generated\Contacts\Item\Tags\TagsRequestBuilder;
 use Sphericon\Generated\Contacts\Item\TelegramStartLinks\TelegramStartLinksRequestBuilder;
+use Sphericon\Generated\Contacts\Item\WhatsappStartLinks\WhatsappStartLinksRequestBuilder;
 use Sphericon\Generated\Models\ContactResource;
 use Sphericon\Generated\Models\ProblemDetails;
 use Sphericon\Generated\Models\UpdateContactInput;
@@ -63,6 +64,13 @@ class WithContactItemRequestBuilder extends BaseRequestBuilder
     */
     public function telegramStartLinks(): TelegramStartLinksRequestBuilder {
         return new TelegramStartLinksRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The whatsappStartLinks property
+    */
+    public function whatsappStartLinks(): WhatsappStartLinksRequestBuilder {
+        return new WhatsappStartLinksRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

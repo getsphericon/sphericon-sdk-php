@@ -51,12 +51,12 @@ class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included, in the minor unit of the Reporting currency
-     * @return int|null
+     * Gets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included
+     * @return string|null
     */
-    public function getAmount(): ?int {
+    public function getAmount(): ?string {
         $val = $this->getBackingStore()->get('amount');
-        if (is_null($val) || is_int($val)) {
+        if (is_null($val) || is_string($val)) {
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'amount'");
@@ -89,7 +89,7 @@ class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'amount' => fn(ParseNode $n) => $o->setAmount($n->getIntegerValue()),
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getStringValue()),
             'creditClosesAt' => fn(ParseNode $n) => $o->setCreditClosesAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'reportingCurrency' => fn(ParseNode $n) => $o->setReportingCurrency($n->getObjectValue([CurrencyCode::class, 'createFromDiscriminatorValue'])),
             'trackedMessages' => fn(ParseNode $n) => $o->setTrackedMessages($n->getIntegerValue()),
@@ -122,7 +122,7 @@ class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the value property value. `amount` over `trackedMessages`, in the minor unit of the Reporting currency, unrounded; null with no Reporting currency or no tracked message
+     * Gets the value property value. `amount` over `trackedMessages`, in the main unit of the Reporting currency (dollars for USD), unrounded; null with no Reporting currency or no tracked message
      * @return RevenuePerRecipient_value|null
     */
     public function getValue(): ?RevenuePerRecipient_value {
@@ -138,7 +138,7 @@ class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeIntegerValue('amount', $this->getAmount());
+        $writer->writeStringValue('amount', $this->getAmount());
         $writer->writeObjectValue('creditClosesAt', $this->getCreditClosesAt());
         $writer->writeObjectValue('reportingCurrency', $this->getReportingCurrency());
         $writer->writeIntegerValue('trackedMessages', $this->getTrackedMessages());
@@ -155,10 +155,10 @@ class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included, in the minor unit of the Reporting currency
-     * @param int|null $value Value to set for the amount property.
+     * Sets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included
+     * @param string|null $value Value to set for the amount property.
     */
-    public function setAmount(?int $value): void {
+    public function setAmount(?string $value): void {
         $this->getBackingStore()->set('amount', $value);
     }
 
@@ -195,7 +195,7 @@ class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the value property value. `amount` over `trackedMessages`, in the minor unit of the Reporting currency, unrounded; null with no Reporting currency or no tracked message
+     * Sets the value property value. `amount` over `trackedMessages`, in the main unit of the Reporting currency (dollars for USD), unrounded; null with no Reporting currency or no tracked message
      * @param RevenuePerRecipient_value|null $value Value to set for the value property.
     */
     public function setValue(?RevenuePerRecipient_value $value): void {

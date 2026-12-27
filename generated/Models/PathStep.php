@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes ApplyTagStep, BranchStep, EmailStep, EndStep, EnrollStep, HttpStep, NotifyStep, RecordOptOutStep, RemoveTagStep, SetFieldStep, SmsStep, SplitStep, TelegramStep, WaitForEventStep, WaitStep, WaitUntilStep
+ * Composed type wrapper for classes ApplyTagStep, BranchStep, EmailStep, EndStep, EnrollStep, HttpStep, NotifyStep, RecordOptOutStep, RemoveTagStep, SetFieldStep, SmsStep, SplitStep, TelegramStep, WaitForEventStep, WaitStep, WaitUntilStep, WhatsAppStep
 */
 class PathStep implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -69,6 +69,8 @@ class PathStep implements BackedModel, ComposedTypeWrapper, Parsable
                 $result->setWaitStep(new WaitStep());
             } else if ('wait_until' === $mappingValue) {
                 $result->setWaitUntilStep(new WaitUntilStep());
+            } else if ('whatsapp' === $mappingValue) {
+                $result->setWhatsAppStep(new WhatsAppStep());
             }
         }
         return $result;
@@ -179,6 +181,8 @@ class PathStep implements BackedModel, ComposedTypeWrapper, Parsable
             return $this->getWaitStep()->getFieldDeserializers();
         } else if ($this->getWaitUntilStep() !== null) {
             return $this->getWaitUntilStep()->getFieldDeserializers();
+        } else if ($this->getWhatsAppStep() !== null) {
+            return $this->getWhatsAppStep()->getFieldDeserializers();
         }
         return [];
     }
@@ -316,6 +320,18 @@ class PathStep implements BackedModel, ComposedTypeWrapper, Parsable
     }
 
     /**
+     * Gets the WhatsAppStep property value. Composed type representation for type WhatsAppStep
+     * @return WhatsAppStep|null
+    */
+    public function getWhatsAppStep(): ?WhatsAppStep {
+        $val = $this->getBackingStore()->get('whatsAppStep');
+        if (is_null($val) || $val instanceof WhatsAppStep) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'whatsAppStep'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -352,6 +368,8 @@ class PathStep implements BackedModel, ComposedTypeWrapper, Parsable
             $writer->writeObjectValue(null, $this->getWaitStep());
         } else if ($this->getWaitUntilStep() !== null) {
             $writer->writeObjectValue(null, $this->getWaitUntilStep());
+        } else if ($this->getWhatsAppStep() !== null) {
+            $writer->writeObjectValue(null, $this->getWhatsAppStep());
         }
     }
 
@@ -489,6 +507,14 @@ class PathStep implements BackedModel, ComposedTypeWrapper, Parsable
     */
     public function setWaitUntilStep(?WaitUntilStep $value): void {
         $this->getBackingStore()->set('waitUntilStep', $value);
+    }
+
+    /**
+     * Sets the WhatsAppStep property value. Composed type representation for type WhatsAppStep
+     * @param WhatsAppStep|null $value Value to set for the WhatsAppStep property.
+    */
+    public function setWhatsAppStep(?WhatsAppStep $value): void {
+        $this->getBackingStore()->set('whatsAppStep', $value);
     }
 
 }

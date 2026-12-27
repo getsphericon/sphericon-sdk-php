@@ -9,6 +9,7 @@ class AttentionKind extends Enum {
     public const SENDING_DOMAIN_ENVELOPE_BROKEN = "sendingDomainEnvelopeBroken";
     public const CONNECTION_PROVIDER_STOPPED = "connectionProviderStopped";
     public const CONNECTION_PROVIDER_REFUSED = "connectionProviderRefused";
+    public const INTEGRATION_PROVIDER_REFUSED = "integrationProviderRefused";
     public const CONNECTION_SETTINGS_UNUSABLE = "connectionSettingsUnusable";
     public const CONNECTION_IMPORT_STREAM_NOT_OFFERED = "connectionImportStreamNotOffered";
     public const CONNECTION_TOPIC_NOT_OFFERED = "connectionTopicNotOffered";
@@ -26,6 +27,7 @@ class AttentionKind extends Enum {
     public const SENDING_DOMAIN_NOT_BULK_READY = "sendingDomainNotBulkReady";
     public const INTEGRATION_NO_INBOUND_ADAPTER = "integrationNoInboundAdapter";
     public const INTEGRATION_SILENT_INGEST_HOOK = "integrationSilentIngestHook";
+    public const INTEGRATION_NUMBERLESS_MESSAGES = "integrationNumberlessMessages";
     public const POSTAL_ADDRESS_MISSING = "postalAddressMissing";
     public const CONSENT_STATEMENT_MISSING = "consentStatementMissing";
     public const NOTIFY_CAP_REACHED = "notifyCapReached";

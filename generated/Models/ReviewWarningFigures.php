@@ -87,7 +87,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the finishesAt property value. When the send cap would have let the broadcast out in full (`send_cap`)
+     * Gets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
      * @return DateTime|null
     */
     public function getFinishesAt(): ?DateTime {
@@ -99,7 +99,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the perDay property value. The messages per 24 hours the send cap lets out (`send_cap`)
+     * Gets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
      * @return int|null
     */
     public function getPerDay(): ?int {
@@ -172,7 +172,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the finishesAt property value. When the send cap would have let the broadcast out in full (`send_cap`)
+     * Sets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
      * @param DateTime|null $value Value to set for the finishesAt property.
     */
     public function setFinishesAt(?DateTime $value): void {
@@ -180,7 +180,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the perDay property value. The messages per 24 hours the send cap lets out (`send_cap`)
+     * Sets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
      * @param int|null $value Value to set for the perDay property.
     */
     public function setPerDay(?int $value): void {

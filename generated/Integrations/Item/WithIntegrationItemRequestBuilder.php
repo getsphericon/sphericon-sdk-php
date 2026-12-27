@@ -9,6 +9,8 @@ use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Sphericon\Generated\Integrations\Item\KeyRotations\KeyRotationsRequestBuilder;
+use Sphericon\Generated\Integrations\Item\WhatsappTemplates\WhatsappTemplatesRequestBuilder;
+use Sphericon\Generated\Integrations\Item\WhatsappTestSend\WhatsappTestSendRequestBuilder;
 use Sphericon\Generated\Models\IntegrationResource;
 use Sphericon\Generated\Models\ProblemDetails;
 use Sphericon\Generated\Models\UpdateIntegrationInput;
@@ -23,6 +25,20 @@ class WithIntegrationItemRequestBuilder extends BaseRequestBuilder
     */
     public function keyRotations(): KeyRotationsRequestBuilder {
         return new KeyRotationsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The whatsappTemplates property
+    */
+    public function whatsappTemplates(): WhatsappTemplatesRequestBuilder {
+        return new WhatsappTemplatesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The whatsappTestSend property
+    */
+    public function whatsappTestSend(): WhatsappTestSendRequestBuilder {
+        return new WhatsappTestSendRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

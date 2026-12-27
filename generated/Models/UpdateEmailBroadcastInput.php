@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Request body for updating a draft email broadcast
@@ -44,30 +45,31 @@ class UpdateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the content property value. What the broadcast says; an omitted field of it keeps its value. Omitted keeps the content.
-     * @return EmailBroadcastContentInput|null
-    */
-    public function getContent(): ?EmailBroadcastContentInput {
-        $val = $this->getBackingStore()->get('content');
-        if (is_null($val) || $val instanceof EmailBroadcastContentInput) {
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'content'");
-    }
-
-    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'content' => fn(ParseNode $n) => $o->setContent($n->getObjectValue([EmailBroadcastContentInput::class, 'createFromDiscriminatorValue'])),
+            'fromEmail' => fn(ParseNode $n) => $o->setFromEmail($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
             'integrationId' => fn(ParseNode $n) => $o->setIntegrationId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'segmentId' => fn(ParseNode $n) => $o->setSegmentId($n->getStringValue()),
             'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
+            'variants' => fn(ParseNode $n) => $o->setVariants($n->getCollectionOfObjectValues([UpdateEmailBroadcastVariantInput::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the fromEmail property value. Sender email address: a new value must be on a verified Sending domain of the workspace, or the write is a 400. An unchanged one is not re-checked, so a draft whose domain lost verification stays editable. Null goes back to the integration's default, omitted keeps it.
+     * @return EmailAddress|null
+    */
+    public function getFromEmail(): ?EmailAddress {
+        $val = $this->getBackingStore()->get('fromEmail');
+        if (is_null($val) || $val instanceof EmailAddress) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'fromEmail'");
     }
 
     /**
@@ -119,15 +121,30 @@ class UpdateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the variants property value. What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+     * @return array<UpdateEmailBroadcastVariantInput>|null
+    */
+    public function getVariants(): ?array {
+        $val = $this->getBackingStore()->get('variants');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, UpdateEmailBroadcastVariantInput::class);
+            /** @var array<UpdateEmailBroadcastVariantInput>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'variants'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('content', $this->getContent());
+        $writer->writeObjectValue('fromEmail', $this->getFromEmail());
         $writer->writeObjectValue('integrationId', $this->getIntegrationId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('segmentId', $this->getSegmentId());
         $writer->writeObjectValue('topicId', $this->getTopicId());
+        $writer->writeCollectionOfObjectValues('variants', $this->getVariants());
     }
 
     /**
@@ -139,11 +156,11 @@ class UpdateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the content property value. What the broadcast says; an omitted field of it keeps its value. Omitted keeps the content.
-     * @param EmailBroadcastContentInput|null $value Value to set for the content property.
+     * Sets the fromEmail property value. Sender email address: a new value must be on a verified Sending domain of the workspace, or the write is a 400. An unchanged one is not re-checked, so a draft whose domain lost verification stays editable. Null goes back to the integration's default, omitted keeps it.
+     * @param EmailAddress|null $value Value to set for the fromEmail property.
     */
-    public function setContent(?EmailBroadcastContentInput $value): void {
-        $this->getBackingStore()->set('content', $value);
+    public function setFromEmail(?EmailAddress $value): void {
+        $this->getBackingStore()->set('fromEmail', $value);
     }
 
     /**
@@ -176,6 +193,14 @@ class UpdateEmailBroadcastInput implements BackedModel, Parsable
     */
     public function setTopicId(?EntityId $value): void {
         $this->getBackingStore()->set('topicId', $value);
+    }
+
+    /**
+     * Sets the variants property value. What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+     * @param array<UpdateEmailBroadcastVariantInput>|null $value Value to set for the variants property.
+    */
+    public function setVariants(?array $value): void {
+        $this->getBackingStore()->set('variants', $value);
     }
 
 }

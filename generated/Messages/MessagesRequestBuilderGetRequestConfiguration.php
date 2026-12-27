@@ -37,8 +37,8 @@ class MessagesRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param DateTime|null $createdBefore Only the messages whose send was decided strictly before this time (`createdAt`)
      * @param MessageDeliveryState|null $deliveryState Only the messages in this delivery state now
      * @param MessageKind|null $kind Only the messages this asked for
-     * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
-     * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @param int|null $page From 1; a page past the last one is empty
+     * @param int|null $pageSize Most items on the page
      * @return MessagesRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?string $automationId = null, ?string $broadcastId = null, ?DateTime $createdAfter = null, ?DateTime $createdBefore = null, ?MessageDeliveryState $deliveryState = null, ?MessageKind $kind = null, ?int $page = null, ?int $pageSize = null): MessagesRequestBuilderGetQueryParameters {

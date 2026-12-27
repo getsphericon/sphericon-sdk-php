@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Request body for creating an SMS broadcast: an omitted field takes its default. A Workspace with no SMS integration is refused with 400.
@@ -44,29 +45,17 @@ class CreateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the content property value. What the broadcast says; omitted is an empty text with link tracking on
-     * @return SmsBroadcastContentInput|null
-    */
-    public function getContent(): ?SmsBroadcastContentInput {
-        $val = $this->getBackingStore()->get('content');
-        if (is_null($val) || $val instanceof SmsBroadcastContentInput) {
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'content'");
-    }
-
-    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'content' => fn(ParseNode $n) => $o->setContent($n->getObjectValue([SmsBroadcastContentInput::class, 'createFromDiscriminatorValue'])),
             'integrationId' => fn(ParseNode $n) => $o->setIntegrationId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'segmentId' => fn(ParseNode $n) => $o->setSegmentId($n->getStringValue()),
             'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
+            'variants' => fn(ParseNode $n) => $o->setVariants($n->getCollectionOfObjectValues([SmsBroadcastVariantInput::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -119,15 +108,29 @@ class CreateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the variants property value. What the broadcast says, one Variant for now; omitted is an empty text with link tracking on
+     * @return array<SmsBroadcastVariantInput>|null
+    */
+    public function getVariants(): ?array {
+        $val = $this->getBackingStore()->get('variants');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, SmsBroadcastVariantInput::class);
+            /** @var array<SmsBroadcastVariantInput>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'variants'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('content', $this->getContent());
         $writer->writeObjectValue('integrationId', $this->getIntegrationId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('segmentId', $this->getSegmentId());
         $writer->writeObjectValue('topicId', $this->getTopicId());
+        $writer->writeCollectionOfObjectValues('variants', $this->getVariants());
     }
 
     /**
@@ -136,14 +139,6 @@ class CreateSmsBroadcastInput implements BackedModel, Parsable
     */
     public function setBackingStore(BackingStore $value): void {
         $this->backingStore = $value;
-    }
-
-    /**
-     * Sets the content property value. What the broadcast says; omitted is an empty text with link tracking on
-     * @param SmsBroadcastContentInput|null $value Value to set for the content property.
-    */
-    public function setContent(?SmsBroadcastContentInput $value): void {
-        $this->getBackingStore()->set('content', $value);
     }
 
     /**
@@ -176,6 +171,14 @@ class CreateSmsBroadcastInput implements BackedModel, Parsable
     */
     public function setTopicId(?EntityId $value): void {
         $this->getBackingStore()->set('topicId', $value);
+    }
+
+    /**
+     * Sets the variants property value. What the broadcast says, one Variant for now; omitted is an empty text with link tracking on
+     * @param array<SmsBroadcastVariantInput>|null $value Value to set for the variants property.
+    */
+    public function setVariants(?array $value): void {
+        $this->getBackingStore()->set('variants', $value);
     }
 
 }

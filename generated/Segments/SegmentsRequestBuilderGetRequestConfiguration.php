@@ -29,8 +29,8 @@ class SegmentsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
     /**
      * Instantiates a new SegmentsRequestBuilderGetQueryParameters.
      * @param bool|null $archived true lists the archived resources instead of the kept ones; the default hides them
-     * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
-     * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @param int|null $page From 1; a page past the last one is empty
+     * @param int|null $pageSize Most items on the page
      * @return SegmentsRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?bool $archived = null, ?int $page = null, ?int $pageSize = null): SegmentsRequestBuilderGetQueryParameters {

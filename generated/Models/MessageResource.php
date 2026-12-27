@@ -238,6 +238,7 @@ class MessageResource implements AdditionalDataHolder, BackedModel, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(MessageKind::class)),
             'openedAt' => fn(ParseNode $n) => $o->setOpenedAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
+            'readAt' => fn(ParseNode $n) => $o->setReadAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'skippedReason' => fn(ParseNode $n) => $o->setSkippedReason($n->getEnumValue(SkippedReason::class)),
             'subject' => fn(ParseNode $n) => $o->setSubject($n->getObjectValue([MessageResource_subject::class, 'createFromDiscriminatorValue'])),
@@ -283,6 +284,18 @@ class MessageResource implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'openedAt'");
+    }
+
+    /**
+     * Gets the readAt property value. When the person read the message (WhatsApp); it is no open
+     * @return Timestamp|null
+    */
+    public function getReadAt(): ?Timestamp {
+        $val = $this->getBackingStore()->get('readAt');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'readAt'");
     }
 
     /**
@@ -346,7 +359,7 @@ class MessageResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the undeliveredAt property value. When the provider reported the message undelivered (SMS)
+     * Gets the undeliveredAt property value. When the provider reported the message undelivered (SMS, WhatsApp)
      * @return Timestamp|null
     */
     public function getUndeliveredAt(): ?Timestamp {
@@ -402,6 +415,7 @@ class MessageResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeObjectValue('openedAt', $this->getOpenedAt());
+        $writer->writeObjectValue('readAt', $this->getReadAt());
         $writer->writeObjectValue('sentAt', $this->getSentAt());
         $writer->writeEnumValue('skippedReason', $this->getSkippedReason());
         $writer->writeObjectValue('subject', $this->getSubject());
@@ -558,6 +572,14 @@ class MessageResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Sets the readAt property value. When the person read the message (WhatsApp); it is no open
+     * @param Timestamp|null $value Value to set for the readAt property.
+    */
+    public function setReadAt(?Timestamp $value): void {
+        $this->getBackingStore()->set('readAt', $value);
+    }
+
+    /**
      * Sets the sentAt property value. When the provider accepted the message
      * @param Timestamp|null $value Value to set for the sentAt property.
     */
@@ -598,7 +620,7 @@ class MessageResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the undeliveredAt property value. When the provider reported the message undelivered (SMS)
+     * Sets the undeliveredAt property value. When the provider reported the message undelivered (SMS, WhatsApp)
      * @param Timestamp|null $value Value to set for the undeliveredAt property.
     */
     public function setUndeliveredAt(?Timestamp $value): void {

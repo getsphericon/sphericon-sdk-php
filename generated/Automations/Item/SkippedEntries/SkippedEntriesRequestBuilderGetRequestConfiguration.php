@@ -29,8 +29,8 @@ class SkippedEntriesRequestBuilderGetRequestConfiguration extends BaseRequestCon
     /**
      * Instantiates a new SkippedEntriesRequestBuilderGetQueryParameters.
      * @param string|null $contactId Only the skipped entries of this contact
-     * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
-     * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @param int|null $page From 1; a page past the last one is empty
+     * @param int|null $pageSize Most items on the page
      * @return SkippedEntriesRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?string $contactId = null, ?int $page = null, ?int $pageSize = null): SkippedEntriesRequestBuilderGetQueryParameters {

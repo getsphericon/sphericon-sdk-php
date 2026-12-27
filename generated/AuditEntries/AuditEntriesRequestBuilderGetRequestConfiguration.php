@@ -36,8 +36,8 @@ class AuditEntriesRequestBuilderGetRequestConfiguration extends BaseRequestConfi
      * @param AuditActorKind|null $actorKind Only entries by this kind of actor
      * @param DateTime|null $from Only entries at or after this time
      * @param string|null $ip Only entries from this client address
-     * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
-     * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @param int|null $page From 1; a page past the last one is empty
+     * @param int|null $pageSize Most items on the page
      * @param string|null $requestId Only entries made under this request id
      * @param string|null $targetId Only entries about the target with this id
      * @param string|null $targetType Only entries about this target type, e.g. integration

@@ -15,6 +15,7 @@ class AutomationStepKind extends Enum {
     public const EMAIL = "email";
     public const TELEGRAM = "telegram";
     public const SMS = "sms";
+    public const WHATSAPP = "whatsapp";
     public const WAIT = "wait";
     public const WAIT_UNTIL = "wait_until";
     public const END = "end";

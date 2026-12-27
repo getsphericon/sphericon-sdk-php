@@ -170,6 +170,7 @@ class UpsertContactInput implements BackedModel, Parsable
                 $this->setTags($val);
             },
             'timeZone' => fn(ParseNode $n) => $o->setTimeZone($n->getObjectValue([TimeZoneName::class, 'createFromDiscriminatorValue'])),
+            'whatsappConsent' => fn(ParseNode $n) => $o->setWhatsappConsent($n->getObjectValue([ImportedConsentEvidence::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -272,6 +273,18 @@ class UpsertContactInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the whatsappConsent property value. The evidence of the WhatsApp consent the contact's phone gave outside sphericon: records an`imported` WhatsApp confirmation for the phone, as `POST /confirmations` does. Without it aphone stays unreachable on WhatsApp. An item with it and no phone fails
+     * @return ImportedConsentEvidence|null
+    */
+    public function getWhatsappConsent(): ?ImportedConsentEvidence {
+        $val = $this->getBackingStore()->get('whatsappConsent');
+        if (is_null($val) || $val instanceof ImportedConsentEvidence) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'whatsappConsent'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -292,6 +305,7 @@ class UpsertContactInput implements BackedModel, Parsable
         $writer->writeObjectValue('subjectId', $this->getSubjectId());
         $writer->writeCollectionOfPrimitiveValues('tags', $this->getTags());
         $writer->writeObjectValue('timeZone', $this->getTimeZone());
+        $writer->writeObjectValue('whatsappConsent', $this->getWhatsappConsent());
     }
 
     /**
@@ -428,6 +442,14 @@ class UpsertContactInput implements BackedModel, Parsable
     */
     public function setTimeZone(?TimeZoneName $value): void {
         $this->getBackingStore()->set('timeZone', $value);
+    }
+
+    /**
+     * Sets the whatsappConsent property value. The evidence of the WhatsApp consent the contact's phone gave outside sphericon: records an`imported` WhatsApp confirmation for the phone, as `POST /confirmations` does. Without it aphone stays unreachable on WhatsApp. An item with it and no phone fails
+     * @param ImportedConsentEvidence|null $value Value to set for the whatsappConsent property.
+    */
+    public function setWhatsappConsent(?ImportedConsentEvidence $value): void {
+        $this->getBackingStore()->set('whatsappConsent', $value);
     }
 
 }

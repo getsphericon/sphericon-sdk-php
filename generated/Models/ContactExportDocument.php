@@ -129,6 +129,7 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
             'tags' => fn(ParseNode $n) => $o->setTags($n->getCollectionOfObjectValues([ContactExportTag::class, 'createFromDiscriminatorValue'])),
             'unsubscribes' => fn(ParseNode $n) => $o->setUnsubscribes($n->getCollectionOfObjectValues([ContactExportUnsubscribe::class, 'createFromDiscriminatorValue'])),
             'visitors' => fn(ParseNode $n) => $o->setVisitors($n->getCollectionOfObjectValues([ContactExportVisitor::class, 'createFromDiscriminatorValue'])),
+            'whatsappUserIds' => fn(ParseNode $n) => $o->setWhatsappUserIds($n->getCollectionOfObjectValues([ContactExportWhatsappUserId::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -203,6 +204,20 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
     }
 
     /**
+     * Gets the whatsappUserIds property value. WhatsApp user ids of the contact's number
+     * @return array<ContactExportWhatsappUserId>|null
+    */
+    public function getWhatsappUserIds(): ?array {
+        $val = $this->getBackingStore()->get('whatsappUserIds');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ContactExportWhatsappUserId::class);
+            /** @var array<ContactExportWhatsappUserId>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'whatsappUserIds'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -216,6 +231,7 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
         $writer->writeCollectionOfObjectValues('tags', $this->getTags());
         $writer->writeCollectionOfObjectValues('unsubscribes', $this->getUnsubscribes());
         $writer->writeCollectionOfObjectValues('visitors', $this->getVisitors());
+        $writer->writeCollectionOfObjectValues('whatsappUserIds', $this->getWhatsappUserIds());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -305,6 +321,14 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
     */
     public function setVisitors(?array $value): void {
         $this->getBackingStore()->set('visitors', $value);
+    }
+
+    /**
+     * Sets the whatsappUserIds property value. WhatsApp user ids of the contact's number
+     * @param array<ContactExportWhatsappUserId>|null $value Value to set for the whatsappUserIds property.
+    */
+    public function setWhatsappUserIds(?array $value): void {
+        $this->getBackingStore()->set('whatsappUserIds', $value);
     }
 
 }

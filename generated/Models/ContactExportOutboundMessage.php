@@ -278,6 +278,7 @@ class ContactExportOutboundMessage implements AdditionalDataHolder, BackedModel,
             'kind' => fn(ParseNode $n) => $o->setKind($n->getStringValue()),
             'openedAt' => fn(ParseNode $n) => $o->setOpenedAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'providerMessageId' => fn(ParseNode $n) => $o->setProviderMessageId($n->getObjectValue([ContactExportOutboundMessage_providerMessageId::class, 'createFromDiscriminatorValue'])),
+            'readAt' => fn(ParseNode $n) => $o->setReadAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'sendingDomain' => fn(ParseNode $n) => $o->setSendingDomain($n->getObjectValue([ContactExportOutboundMessage_sendingDomain::class, 'createFromDiscriminatorValue'])),
             'sendingSource' => fn(ParseNode $n) => $o->setSendingSource($n->getObjectValue([SendingSource::class, 'createFromDiscriminatorValue'])),
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
@@ -338,6 +339,18 @@ class ContactExportOutboundMessage implements AdditionalDataHolder, BackedModel,
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'providerMessageId'");
+    }
+
+    /**
+     * Gets the readAt property value. When the person read the message (WhatsApp)
+     * @return Timestamp|null
+    */
+    public function getReadAt(): ?Timestamp {
+        $val = $this->getBackingStore()->get('readAt');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'readAt'");
     }
 
     /**
@@ -497,6 +510,7 @@ class ContactExportOutboundMessage implements AdditionalDataHolder, BackedModel,
         $writer->writeStringValue('kind', $this->getKind());
         $writer->writeObjectValue('openedAt', $this->getOpenedAt());
         $writer->writeObjectValue('providerMessageId', $this->getProviderMessageId());
+        $writer->writeObjectValue('readAt', $this->getReadAt());
         $writer->writeObjectValue('sendingDomain', $this->getSendingDomain());
         $writer->writeObjectValue('sendingSource', $this->getSendingSource());
         $writer->writeObjectValue('sentAt', $this->getSentAt());
@@ -685,6 +699,14 @@ class ContactExportOutboundMessage implements AdditionalDataHolder, BackedModel,
     */
     public function setProviderMessageId(?ContactExportOutboundMessage_providerMessageId $value): void {
         $this->getBackingStore()->set('providerMessageId', $value);
+    }
+
+    /**
+     * Sets the readAt property value. When the person read the message (WhatsApp)
+     * @param Timestamp|null $value Value to set for the readAt property.
+    */
+    public function setReadAt(?Timestamp $value): void {
+        $this->getBackingStore()->set('readAt', $value);
     }
 
     /**

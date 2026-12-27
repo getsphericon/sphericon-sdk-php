@@ -67,7 +67,7 @@ class CreateApiTokenInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the name property value. At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)
+     * Gets the name property value. Surrounding spaces are trimmed; a name empty then is refused (400)
      * @return string|null
     */
     public function getName(): ?string {
@@ -119,7 +119,7 @@ class CreateApiTokenInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the name property value. At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)
+     * Sets the name property value. Surrounding spaces are trimmed; a name empty then is refused (400)
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {

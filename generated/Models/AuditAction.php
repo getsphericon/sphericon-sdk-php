@@ -149,4 +149,7 @@ class AuditAction extends Enum {
     public const WEBHOOK_ENDPOINT_CREATE = "webhook_endpoint.create";
     public const WEBHOOK_ENDPOINT_UPDATE = "webhook_endpoint.update";
     public const WEBHOOK_ENDPOINT_DELETE = "webhook_endpoint.delete";
+    public const WORKSPACE_RESULT_CREATE = "workspace_result.create";
+    public const WORKSPACE_RESULT_UPDATE = "workspace_result.update";
+    public const WORKSPACE_RESULT_DELETE = "workspace_result.delete";
 }

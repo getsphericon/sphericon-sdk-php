@@ -94,6 +94,7 @@ class ContactBatchItemResult implements AdditionalDataHolder, BackedModel, Parsa
             'error' => fn(ParseNode $n) => $o->setError($n->getObjectValue([ProblemDetails::class, 'createFromDiscriminatorValue'])),
             'index' => fn(ParseNode $n) => $o->setIndex($n->getIntegerValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(ContactBatchStatus::class)),
+            'suggestedEmail' => fn(ParseNode $n) => $o->setSuggestedEmail($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
             'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfEnumValues(ContactBatchWarning::class)),
         ];
     }
@@ -123,6 +124,18 @@ class ContactBatchItemResult implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
+     * Gets the suggestedEmail property value. The address the item likely meant, set with the `email_typo` warning; null otherwise and whenthe item failed. The suggestion is never written to the contact
+     * @return EmailAddress|null
+    */
+    public function getSuggestedEmail(): ?EmailAddress {
+        $val = $this->getBackingStore()->get('suggestedEmail');
+        if (is_null($val) || $val instanceof EmailAddress) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'suggestedEmail'");
+    }
+
+    /**
      * Gets the warnings property value. Traits of the item worth a look; absent when there are none or the item failed
      * @return array<ContactBatchWarning>|null
     */
@@ -145,6 +158,7 @@ class ContactBatchItemResult implements AdditionalDataHolder, BackedModel, Parsa
         $writer->writeObjectValue('error', $this->getError());
         $writer->writeIntegerValue('index', $this->getIndex());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeObjectValue('suggestedEmail', $this->getSuggestedEmail());
         $writer->writeCollectionOfEnumValues('warnings', $this->getWarnings());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -195,6 +209,14 @@ class ContactBatchItemResult implements AdditionalDataHolder, BackedModel, Parsa
     */
     public function setStatus(?ContactBatchStatus $value): void {
         $this->getBackingStore()->set('status', $value);
+    }
+
+    /**
+     * Sets the suggestedEmail property value. The address the item likely meant, set with the `email_typo` warning; null otherwise and whenthe item failed. The suggestion is never written to the contact
+     * @param EmailAddress|null $value Value to set for the suggestedEmail property.
+    */
+    public function setSuggestedEmail(?EmailAddress $value): void {
+        $this->getBackingStore()->set('suggestedEmail', $value);
     }
 
     /**

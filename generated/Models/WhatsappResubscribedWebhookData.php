@@ -1,0 +1,206 @@
+<?php
+
+namespace Sphericon\Generated\Models;
+
+use DateTime;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Store\BackedModel;
+use Microsoft\Kiota\Abstractions\Store\BackingStore;
+use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+
+/**
+ * The data of `whatsapp.resubscribed`
+*/
+class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedModel, Parsable 
+{
+    /**
+     * @var BackingStore $backingStore Stores model information.
+    */
+    private BackingStore $backingStore;
+    
+    /**
+     * Instantiates a new WhatsappResubscribedWebhookData and sets the default values.
+    */
+    public function __construct() {
+        $this->backingStore = BackingStoreFactorySingleton::getInstance()->createBackingStore();
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return WhatsappResubscribedWebhookData
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): WhatsappResubscribedWebhookData {
+        return new WhatsappResubscribedWebhookData();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        $val = $this->getBackingStore()->get('additionalData');
+        if (is_null($val) || is_array($val)) {
+            /** @var array<string, mixed>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'additionalData'");
+    }
+
+    /**
+     * Gets the BackingStore property value. Stores model information.
+     * @return BackingStore
+    */
+    public function getBackingStore(): BackingStore {
+        return $this->backingStore;
+    }
+
+    /**
+     * Gets the contactId property value. An id: a decimal string
+     * @return string|null
+    */
+    public function getContactId(): ?string {
+        $val = $this->getBackingStore()->get('contactId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'contactId'");
+    }
+
+    /**
+     * Gets the email property value. The email property
+     * @return WhatsappResubscribedWebhookData_email|null
+    */
+    public function getEmail(): ?WhatsappResubscribedWebhookData_email {
+        $val = $this->getBackingStore()->get('email');
+        if (is_null($val) || $val instanceof WhatsappResubscribedWebhookData_email) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'email'");
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'contactId' => fn(ParseNode $n) => $o->setContactId($n->getStringValue()),
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([WhatsappResubscribedWebhookData_email::class, 'createFromDiscriminatorValue'])),
+            'observedAt' => fn(ParseNode $n) => $o->setObservedAt($n->getDateTimeValue()),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
+            'via' => fn(ParseNode $n) => $o->setVia($n->getStringValue()),
+        ];
+    }
+
+    /**
+     * Gets the observedAt property value. The observedAt property
+     * @return DateTime|null
+    */
+    public function getObservedAt(): ?DateTime {
+        $val = $this->getBackingStore()->get('observedAt');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'observedAt'");
+    }
+
+    /**
+     * Gets the phone property value. The number that returned, in E.164
+     * @return string|null
+    */
+    public function getPhone(): ?string {
+        $val = $this->getBackingStore()->get('phone');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'phone'");
+    }
+
+    /**
+     * Gets the via property value. How the person returned
+     * @return string|null
+    */
+    public function getVia(): ?string {
+        $val = $this->getBackingStore()->get('via');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'via'");
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('contactId', $this->getContactId());
+        $writer->writeObjectValue('email', $this->getEmail());
+        $writer->writeDateTimeValue('observedAt', $this->getObservedAt());
+        $writer->writeStringValue('phone', $this->getPhone());
+        $writer->writeStringValue('via', $this->getVia());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->getBackingStore()->set('additionalData', $value);
+    }
+
+    /**
+     * Sets the BackingStore property value. Stores model information.
+     * @param BackingStore $value Value to set for the BackingStore property.
+    */
+    public function setBackingStore(BackingStore $value): void {
+        $this->backingStore = $value;
+    }
+
+    /**
+     * Sets the contactId property value. An id: a decimal string
+     * @param string|null $value Value to set for the contactId property.
+    */
+    public function setContactId(?string $value): void {
+        $this->getBackingStore()->set('contactId', $value);
+    }
+
+    /**
+     * Sets the email property value. The email property
+     * @param WhatsappResubscribedWebhookData_email|null $value Value to set for the email property.
+    */
+    public function setEmail(?WhatsappResubscribedWebhookData_email $value): void {
+        $this->getBackingStore()->set('email', $value);
+    }
+
+    /**
+     * Sets the observedAt property value. The observedAt property
+     * @param DateTime|null $value Value to set for the observedAt property.
+    */
+    public function setObservedAt(?DateTime $value): void {
+        $this->getBackingStore()->set('observedAt', $value);
+    }
+
+    /**
+     * Sets the phone property value. The number that returned, in E.164
+     * @param string|null $value Value to set for the phone property.
+    */
+    public function setPhone(?string $value): void {
+        $this->getBackingStore()->set('phone', $value);
+    }
+
+    /**
+     * Sets the via property value. How the person returned
+     * @param string|null $value Value to set for the via property.
+    */
+    public function setVia(?string $value): void {
+        $this->getBackingStore()->set('via', $value);
+    }
+
+}

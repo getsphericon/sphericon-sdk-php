@@ -28,8 +28,8 @@ class SendingDomainsRequestBuilderGetRequestConfiguration extends BaseRequestCon
 
     /**
      * Instantiates a new SendingDomainsRequestBuilderGetQueryParameters.
-     * @param int|null $page The number of the page, from 1: 1 when absent. A page past the last one is empty
-     * @param int|null $pageSize Most items on the page: 25 when absent, at most 100; a larger size is refused
+     * @param int|null $page From 1; a page past the last one is empty
+     * @param int|null $pageSize Most items on the page
      * @return SendingDomainsRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?int $page = null, ?int $pageSize = null): SendingDomainsRequestBuilderGetQueryParameters {

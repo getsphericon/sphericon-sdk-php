@@ -28,6 +28,14 @@ class RuleTriggerAction extends Enum {
     public const SMS_RECEIVED = "sms.received";
     public const SMS_CONFIRMED = "sms.confirmed";
     public const SMS_UNSUBSCRIBED = "sms.unsubscribed";
+    public const WHATSAPP_RECEIVED = "whatsapp.received";
+    public const WHATSAPP_READ = "whatsapp.read";
+    public const WHATSAPP_CONFIRMED = "whatsapp.confirmed";
+    public const WHATSAPP_UNSUBSCRIBED = "whatsapp.unsubscribed";
+    public const WHATSAPP_RESUBSCRIBED = "whatsapp.resubscribed";
+    public const WHATSAPP_NUMBER_CHANGED = "whatsapp.number_changed";
+    public const WHATSAPP_ENGAGEMENT_TRACKING_GRANTED = "whatsapp.engagement_tracking_granted";
+    public const WHATSAPP_ENGAGEMENT_TRACKING_DENIED = "whatsapp.engagement_tracking_denied";
     public const EMAIL_ENGAGEMENT_TRACKING_GRANTED = "email.engagement_tracking_granted";
     public const EMAIL_ENGAGEMENT_TRACKING_DENIED = "email.engagement_tracking_denied";
     public const SMS_ENGAGEMENT_TRACKING_GRANTED = "sms.engagement_tracking_granted";

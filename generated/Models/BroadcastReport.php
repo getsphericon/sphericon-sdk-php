@@ -179,7 +179,10 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
             'openedCount' => fn(ParseNode $n) => $o->setOpenedCount($n->getObjectValue([OpenCount::class, 'createFromDiscriminatorValue'])),
             'openRate' => fn(ParseNode $n) => $o->setOpenRate($n->getObjectValue([OpenRate::class, 'createFromDiscriminatorValue'])),
             'pendingCount' => fn(ParseNode $n) => $o->setPendingCount($n->getIntegerValue()),
+            'readCount' => fn(ParseNode $n) => $o->setReadCount($n->getObjectValue([BroadcastReport_readCount::class, 'createFromDiscriminatorValue'])),
             'recipientsTotal' => fn(ParseNode $n) => $o->setRecipientsTotal($n->getIntegerValue()),
+            'results' => fn(ParseNode $n) => $o->setResults($n->getCollectionOfObjectValues([WorkspaceResultNamedFigure::class, 'createFromDiscriminatorValue'])),
+            'resumesAt' => fn(ParseNode $n) => $o->setResumesAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'revenue' => fn(ParseNode $n) => $o->setRevenue($n->getObjectValue([MessageRevenue::class, 'createFromDiscriminatorValue'])),
             'revenuePerRecipient' => fn(ParseNode $n) => $o->setRevenuePerRecipient($n->getObjectValue([RevenuePerRecipient::class, 'createFromDiscriminatorValue'])),
             'sendState' => fn(ParseNode $n) => $o->setSendState($n->getEnumValue(BroadcastSendState::class)),
@@ -306,6 +309,18 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the readCount property value. Messages the person read; null off WhatsApp. Read receipts can be off, so no read does not mean unread. It is no open.
+     * @return BroadcastReport_readCount|null
+    */
+    public function getReadCount(): ?BroadcastReport_readCount {
+        $val = $this->getBackingStore()->get('readCount');
+        if (is_null($val) || $val instanceof BroadcastReport_readCount) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'readCount'");
+    }
+
+    /**
      * Gets the recipientsTotal property value. Recipients the broadcast targets
      * @return int|null
     */
@@ -315,6 +330,32 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'recipientsTotal'");
+    }
+
+    /**
+     * Gets the results property value. Each Result after a click (ADR 0404)
+     * @return array<WorkspaceResultNamedFigure>|null
+    */
+    public function getResults(): ?array {
+        $val = $this->getBackingStore()->get('results');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, WorkspaceResultNamedFigure::class);
+            /** @var array<WorkspaceResultNamedFigure>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'results'");
+    }
+
+    /**
+     * Gets the resumesAt property value. About when sending goes on, while broadcasts have used their part of a maximum per 24 hours (ADR 0406), the workspace's send cap or the provider limit; null while the broadcast waits for neither
+     * @return Timestamp|null
+    */
+    public function getResumesAt(): ?Timestamp {
+        $val = $this->getBackingStore()->get('resumesAt');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'resumesAt'");
     }
 
     /**
@@ -487,7 +528,10 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeObjectValue('openedCount', $this->getOpenedCount());
         $writer->writeObjectValue('openRate', $this->getOpenRate());
         $writer->writeIntegerValue('pendingCount', $this->getPendingCount());
+        $writer->writeObjectValue('readCount', $this->getReadCount());
         $writer->writeIntegerValue('recipientsTotal', $this->getRecipientsTotal());
+        $writer->writeCollectionOfObjectValues('results', $this->getResults());
+        $writer->writeObjectValue('resumesAt', $this->getResumesAt());
         $writer->writeObjectValue('revenue', $this->getRevenue());
         $writer->writeObjectValue('revenuePerRecipient', $this->getRevenuePerRecipient());
         $writer->writeEnumValue('sendState', $this->getSendState());
@@ -656,11 +700,35 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Sets the readCount property value. Messages the person read; null off WhatsApp. Read receipts can be off, so no read does not mean unread. It is no open.
+     * @param BroadcastReport_readCount|null $value Value to set for the readCount property.
+    */
+    public function setReadCount(?BroadcastReport_readCount $value): void {
+        $this->getBackingStore()->set('readCount', $value);
+    }
+
+    /**
      * Sets the recipientsTotal property value. Recipients the broadcast targets
      * @param int|null $value Value to set for the recipientsTotal property.
     */
     public function setRecipientsTotal(?int $value): void {
         $this->getBackingStore()->set('recipientsTotal', $value);
+    }
+
+    /**
+     * Sets the results property value. Each Result after a click (ADR 0404)
+     * @param array<WorkspaceResultNamedFigure>|null $value Value to set for the results property.
+    */
+    public function setResults(?array $value): void {
+        $this->getBackingStore()->set('results', $value);
+    }
+
+    /**
+     * Sets the resumesAt property value. About when sending goes on, while broadcasts have used their part of a maximum per 24 hours (ADR 0406), the workspace's send cap or the provider limit; null while the broadcast waits for neither
+     * @param Timestamp|null $value Value to set for the resumesAt property.
+    */
+    public function setResumesAt(?Timestamp $value): void {
+        $this->getBackingStore()->set('resumesAt', $value);
     }
 
     /**
