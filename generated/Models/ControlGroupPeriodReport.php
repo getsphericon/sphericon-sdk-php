@@ -10,9 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side and their Orders over the period, read from the OrderMovements and never stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
+ * One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side, their Orders over the period, read from the OrderMovements, and their Results, read from the Events; nothing of it is stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
 */
 class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Parsable 
 {
@@ -96,6 +97,7 @@ class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Par
             'ordersPerContact' => fn(ParseNode $n) => $o->setOrdersPerContact($n->getObjectValue([ControlGroupComparison::class, 'createFromDiscriminatorValue'])),
             'reportingCurrency' => fn(ParseNode $n) => $o->setReportingCurrency($n->getObjectValue([CurrencyCode::class, 'createFromDiscriminatorValue'])),
             'restContacts' => fn(ParseNode $n) => $o->setRestContacts($n->getIntegerValue()),
+            'results' => fn(ParseNode $n) => $o->setResults($n->getCollectionOfObjectValues([ControlGroupResultComparison::class, 'createFromDiscriminatorValue'])),
             'revenuePerContact' => fn(ParseNode $n) => $o->setRevenuePerContact($n->getObjectValue([ControlGroupComparison::class, 'createFromDiscriminatorValue'])),
             'share' => fn(ParseNode $n) => $o->setShare($n->getIntegerValue()),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getDateTimeValue()),
@@ -151,6 +153,20 @@ class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
+     * Gets the results property value. Every Result of the Workspace's Results list, in the list's order; empty while the list is
+     * @return array<ControlGroupResultComparison>|null
+    */
+    public function getResults(): ?array {
+        $val = $this->getBackingStore()->get('results');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ControlGroupResultComparison::class);
+            /** @var array<ControlGroupResultComparison>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'results'");
+    }
+
+    /**
      * Gets the revenuePerContact property value. Net revenue per Contact of the Orders' Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
      * @return ControlGroupComparison|null
     */
@@ -197,6 +213,7 @@ class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Par
         $writer->writeObjectValue('ordersPerContact', $this->getOrdersPerContact());
         $writer->writeObjectValue('reportingCurrency', $this->getReportingCurrency());
         $writer->writeIntegerValue('restContacts', $this->getRestContacts());
+        $writer->writeCollectionOfObjectValues('results', $this->getResults());
         $writer->writeObjectValue('revenuePerContact', $this->getRevenuePerContact());
         $writer->writeIntegerValue('share', $this->getShare());
         $writer->writeDateTimeValue('startedAt', $this->getStartedAt());
@@ -265,6 +282,14 @@ class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Par
     */
     public function setRestContacts(?int $value): void {
         $this->getBackingStore()->set('restContacts', $value);
+    }
+
+    /**
+     * Sets the results property value. Every Result of the Workspace's Results list, in the list's order; empty while the list is
+     * @param array<ControlGroupResultComparison>|null $value Value to set for the results property.
+    */
+    public function setResults(?array $value): void {
+        $this->getBackingStore()->set('results', $value);
     }
 
     /**

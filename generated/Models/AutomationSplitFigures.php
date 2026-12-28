@@ -112,6 +112,7 @@ class AutomationSplitFigures implements AdditionalDataHolder, BackedModel, Parsa
             'paths' => fn(ParseNode $n) => $o->setPaths($n->getCollectionOfObjectValues([AutomationSplitPathFigures::class, 'createFromDiscriminatorValue'])),
             'stepId' => fn(ParseNode $n) => $o->setStepId($n->getStringValue()),
             'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
+            'workspaceResults' => fn(ParseNode $n) => $o->setWorkspaceResults($n->getCollectionOfObjectValues([AutomationSplitWorkspaceResult::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -154,6 +155,20 @@ class AutomationSplitFigures implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
+     * Gets the workspaceResults property value. Every Result of the Workspace's list over the Split's paths, in the list's order; empty whilethe list is
+     * @return array<AutomationSplitWorkspaceResult>|null
+    */
+    public function getWorkspaceResults(): ?array {
+        $val = $this->getBackingStore()->get('workspaceResults');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, AutomationSplitWorkspaceResult::class);
+            /** @var array<AutomationSplitWorkspaceResult>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'workspaceResults'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -164,6 +179,7 @@ class AutomationSplitFigures implements AdditionalDataHolder, BackedModel, Parsa
         $writer->writeCollectionOfObjectValues('paths', $this->getPaths());
         $writer->writeStringValue('stepId', $this->getStepId());
         $writer->writeIntegerValue('version', $this->getVersion());
+        $writer->writeCollectionOfObjectValues('workspaceResults', $this->getWorkspaceResults());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -229,6 +245,14 @@ class AutomationSplitFigures implements AdditionalDataHolder, BackedModel, Parsa
     */
     public function setVersion(?int $value): void {
         $this->getBackingStore()->set('version', $value);
+    }
+
+    /**
+     * Sets the workspaceResults property value. Every Result of the Workspace's list over the Split's paths, in the list's order; empty whilethe list is
+     * @param array<AutomationSplitWorkspaceResult>|null $value Value to set for the workspaceResults property.
+    */
+    public function setWorkspaceResults(?array $value): void {
+        $this->getBackingStore()->set('workspaceResults', $value);
     }
 
 }

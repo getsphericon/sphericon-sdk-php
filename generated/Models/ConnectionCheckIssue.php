@@ -9,5 +9,6 @@ class ConnectionCheckIssue extends Enum {
     public const INVALID_CREDENTIALS = "invalidCredentials";
     public const PERMISSION_DENIED = "permissionDenied";
     public const SETUP_REQUIRED = "setupRequired";
+    public const REQUEST_REFUSED = "requestRefused";
     public const TEMPORARILY_UNAVAILABLE = "temporarilyUnavailable";
 }

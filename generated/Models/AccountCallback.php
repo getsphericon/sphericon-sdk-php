@@ -72,7 +72,7 @@ class AccountCallback implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the setup property value. How an SMS sender's callbacks reach the Integration's hook (ADR 0308).
+     * Gets the setup property value. How the callbacks of an SMS or a WhatsApp sender reach the Integration's hook (ADR 0308).
      * @return CallbackSetup|null
     */
     public function getSetup(): ?CallbackSetup {
@@ -135,7 +135,7 @@ class AccountCallback implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the setup property value. How an SMS sender's callbacks reach the Integration's hook (ADR 0308).
+     * Sets the setup property value. How the callbacks of an SMS or a WhatsApp sender reach the Integration's hook (ADR 0308).
      * @param CallbackSetup|null $value Value to set for the setup property.
     */
     public function setSetup(?CallbackSetup $value): void {

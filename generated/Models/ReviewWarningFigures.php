@@ -72,6 +72,18 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the connection property value. The Connection whose Provider limit it is (`provider_limit`)
+     * @return ReviewWarningConnection|null
+    */
+    public function getConnection(): ?ReviewWarningConnection {
+        $val = $this->getBackingStore()->get('connection');
+        if (is_null($val) || $val instanceof ReviewWarningConnection) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'connection'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -79,6 +91,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
         $o = $this;
         return  [
             'busiestDay' => fn(ParseNode $n) => $o->setBusiestDay($n->getIntegerValue()),
+            'connection' => fn(ParseNode $n) => $o->setConnection($n->getObjectValue([ReviewWarningConnection::class, 'createFromDiscriminatorValue'])),
             'finishesAt' => fn(ParseNode $n) => $o->setFinishesAt($n->getDateTimeValue()),
             'perDay' => fn(ParseNode $n) => $o->setPerDay($n->getIntegerValue()),
             'recipients' => fn(ParseNode $n) => $o->setRecipients($n->getIntegerValue()),
@@ -87,7 +100,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
+     * Gets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`, `provider_limit`)
      * @return DateTime|null
     */
     public function getFinishesAt(): ?DateTime {
@@ -99,7 +112,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
+     * Gets the perDay property value. The messages per 24 hours the send cap or the Provider limit lets broadcasts send (`send_cap`, `provider_limit`)
      * @return int|null
     */
     public function getPerDay(): ?int {
@@ -111,7 +124,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `volume_jump`)
+     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
      * @return int|null
     */
     public function getRecipients(): ?int {
@@ -140,6 +153,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeIntegerValue('busiestDay', $this->getBusiestDay());
+        $writer->writeObjectValue('connection', $this->getConnection());
         $writer->writeDateTimeValue('finishesAt', $this->getFinishesAt());
         $writer->writeIntegerValue('perDay', $this->getPerDay());
         $writer->writeIntegerValue('recipients', $this->getRecipients());
@@ -172,7 +186,15 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
+     * Sets the connection property value. The Connection whose Provider limit it is (`provider_limit`)
+     * @param ReviewWarningConnection|null $value Value to set for the connection property.
+    */
+    public function setConnection(?ReviewWarningConnection $value): void {
+        $this->getBackingStore()->set('connection', $value);
+    }
+
+    /**
+     * Sets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`, `provider_limit`)
      * @param DateTime|null $value Value to set for the finishesAt property.
     */
     public function setFinishesAt(?DateTime $value): void {
@@ -180,7 +202,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
+     * Sets the perDay property value. The messages per 24 hours the send cap or the Provider limit lets broadcasts send (`send_cap`, `provider_limit`)
      * @param int|null $value Value to set for the perDay property.
     */
     public function setPerDay(?int $value): void {
@@ -188,7 +210,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `volume_jump`)
+     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
      * @param int|null $value Value to set for the recipients property.
     */
     public function setRecipients(?int $value): void {

@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * The data of `telegram.received`
+ * The data of `telegram.received`, a message from the person to the Workspace
 */
 class TelegramReceivedWebhookData implements AdditionalDataHolder, BackedModel, Parsable 
 {

@@ -12,4 +12,5 @@ class SyncRunErrorCode extends Enum {
     public const RECORDS_REJECTED = "records_rejected";
     public const STREAM_UNSUPPORTED = "stream_unsupported";
     public const SERVICE_UNAVAILABLE = "service_unavailable";
+    public const REQUEST_REFUSED = "request_refused";
 }

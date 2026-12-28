@@ -8,6 +8,7 @@ class DeferralCause extends Enum {
     public const PROVIDER_LIMIT = "provider_limit";
     public const SEND_CAP = "send_cap";
     public const PROVIDER = "provider";
+    public const PROVIDER_NOT_ANSWERING = "provider_not_answering";
     public const SENDING_WINDOW = "sending_window";
     public const FREQUENCY_CAP = "frequency_cap";
 }

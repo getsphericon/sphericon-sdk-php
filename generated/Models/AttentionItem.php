@@ -2,6 +2,7 @@
 
 namespace Sphericon\Generated\Models;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -110,7 +111,7 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
+     * Gets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` or `scheduledBroadcastOverProviderLimit` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
      * @return int|null
     */
     public function getCount(): ?int {
@@ -134,6 +135,18 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the estimatedCompletionAt property value. When the limits are expected to have let the Broadcast out, set on a `scheduledBroadcastOverSendCap` and a `scheduledBroadcastOverProviderLimit` item only: the same estimate as the Broadcast's progress once it is sending.
+     * @return DateTime|null
+    */
+    public function getEstimatedCompletionAt(): ?DateTime {
+        $val = $this->getBackingStore()->get('estimatedCompletionAt');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'estimatedCompletionAt'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -146,9 +159,11 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
             'contentRefusals' => fn(ParseNode $n) => $o->setContentRefusals($n->getObjectValue([AttentionContentRefusals::class, 'createFromDiscriminatorValue'])),
             'count' => fn(ParseNode $n) => $o->setCount($n->getIntegerValue()),
             'object' => fn(ParseNode $n) => $o->setEscapedObject($n->getObjectValue([AttentionObject::class, 'createFromDiscriminatorValue'])),
+            'estimatedCompletionAt' => fn(ParseNode $n) => $o->setEstimatedCompletionAt($n->getDateTimeValue()),
             'holdReason' => fn(ParseNode $n) => $o->setHoldReason($n->getEnumValue(HoldReason::class)),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(AttentionKind::class)),
             'mailboxProvider' => fn(ParseNode $n) => $o->setMailboxProvider($n->getEnumValue(MailboxProvider::class)),
+            'providerLimit' => fn(ParseNode $n) => $o->setProviderLimit($n->getObjectValue([AttentionProviderLimit::class, 'createFromDiscriminatorValue'])),
             'severity' => fn(ParseNode $n) => $o->setSeverity($n->getEnumValue(AttentionSeverity::class)),
             'since' => fn(ParseNode $n) => $o->setSince($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'statusCode' => fn(ParseNode $n) => $o->setStatusCode($n->getObjectValue([AttentionItem_statusCode::class, 'createFromDiscriminatorValue'])),
@@ -193,6 +208,18 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'mailboxProvider'");
+    }
+
+    /**
+     * Gets the providerLimit property value. The Connection and what its Provider limit lets out, set on a `scheduledBroadcastOverProviderLimit` item only.
+     * @return AttentionProviderLimit|null
+    */
+    public function getProviderLimit(): ?AttentionProviderLimit {
+        $val = $this->getBackingStore()->get('providerLimit');
+        if (is_null($val) || $val instanceof AttentionProviderLimit) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'providerLimit'");
     }
 
     /**
@@ -290,9 +317,11 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeObjectValue('contentRefusals', $this->getContentRefusals());
         $writer->writeIntegerValue('count', $this->getCount());
         $writer->writeObjectValue('object', $this->getEscapedObject());
+        $writer->writeDateTimeValue('estimatedCompletionAt', $this->getEstimatedCompletionAt());
         $writer->writeEnumValue('holdReason', $this->getHoldReason());
         $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeEnumValue('mailboxProvider', $this->getMailboxProvider());
+        $writer->writeObjectValue('providerLimit', $this->getProviderLimit());
         $writer->writeEnumValue('severity', $this->getSeverity());
         $writer->writeObjectValue('since', $this->getSince());
         $writer->writeObjectValue('statusCode', $this->getStatusCode());
@@ -352,7 +381,7 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
+     * Sets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` or `scheduledBroadcastOverProviderLimit` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
      * @param int|null $value Value to set for the count property.
     */
     public function setCount(?int $value): void {
@@ -365,6 +394,14 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setEscapedObject(?AttentionObject $value): void {
         $this->getBackingStore()->set('escapedObject', $value);
+    }
+
+    /**
+     * Sets the estimatedCompletionAt property value. When the limits are expected to have let the Broadcast out, set on a `scheduledBroadcastOverSendCap` and a `scheduledBroadcastOverProviderLimit` item only: the same estimate as the Broadcast's progress once it is sending.
+     * @param DateTime|null $value Value to set for the estimatedCompletionAt property.
+    */
+    public function setEstimatedCompletionAt(?DateTime $value): void {
+        $this->getBackingStore()->set('estimatedCompletionAt', $value);
     }
 
     /**
@@ -389,6 +426,14 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setMailboxProvider(?MailboxProvider $value): void {
         $this->getBackingStore()->set('mailboxProvider', $value);
+    }
+
+    /**
+     * Sets the providerLimit property value. The Connection and what its Provider limit lets out, set on a `scheduledBroadcastOverProviderLimit` item only.
+     * @param AttentionProviderLimit|null $value Value to set for the providerLimit property.
+    */
+    public function setProviderLimit(?AttentionProviderLimit $value): void {
+        $this->getBackingStore()->set('providerLimit', $value);
     }
 
     /**

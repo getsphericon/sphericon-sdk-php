@@ -19,6 +19,7 @@ class AttentionKind extends Enum {
     public const SEND_CAP_SPENT = "sendCapSpent";
     public const PROVIDER_LIMIT_SPENT = "providerLimitSpent";
     public const SCHEDULED_BROADCAST_OVER_SEND_CAP = "scheduledBroadcastOverSendCap";
+    public const SCHEDULED_BROADCAST_OVER_PROVIDER_LIMIT = "scheduledBroadcastOverProviderLimit";
     public const CONNECTION_PROVIDER_PROBATION = "connectionProviderProbation";
     public const CONNECTION_PROVIDER_SANDBOX = "connectionProviderSandbox";
     public const ENROLLMENTS_FAILED = "enrollmentsFailed";

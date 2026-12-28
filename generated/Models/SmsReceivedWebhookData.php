@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * The data of `sms.received`
+ * The data of `sms.received`, a message from the person to the Workspace
 */
 class SmsReceivedWebhookData implements AdditionalDataHolder, BackedModel, Parsable 
 {

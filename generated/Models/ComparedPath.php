@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure's value over them
+ * One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure's value over them. For a Result the samples are the counted enrollments and the successesthose with the Result
 */
 class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable 
 {
@@ -97,7 +97,7 @@ class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the successes property value. Samples that succeeded: conversions, clicked messages or credited orders
+     * Gets the successes property value. Samples that succeeded: conversions, enrollments with the Result, clicked messages or creditedorders
      * @return int|null
     */
     public function getSuccesses(): ?int {
@@ -165,7 +165,7 @@ class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the successes property value. Samples that succeeded: conversions, clicked messages or credited orders
+     * Sets the successes property value. Samples that succeeded: conversions, enrollments with the Result, clicked messages or creditedorders
      * @param int|null $value Value to set for the successes property.
     */
     public function setSuccesses(?int $value): void {

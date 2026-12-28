@@ -116,11 +116,12 @@ class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsable
             'subject' => fn(ParseNode $n) => $o->setSubject($n->getStringValue()),
             'text' => fn(ParseNode $n) => $o->setText($n->getStringValue()),
             'verdict' => fn(ParseNode $n) => $o->setVerdict($n->getEnumValue(PreviewSendVerdict::class)),
+            'whatsapp' => fn(ParseNode $n) => $o->setWhatsapp($n->getObjectValue([PathPreviewWhatsApp::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
     /**
-     * Gets the holdReason property value. Why the send would be held: its Sending setup is not ready.
+     * Gets the holdReason property value. Why the send would be held: its Sending setup is not ready, or its WhatsApp template cannot be sent.
      * @return HoldReason|null
     */
     public function getHoldReason(): ?HoldReason {
@@ -216,6 +217,18 @@ class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the whatsapp property value. The WhatsApp template message a send Step would send: the values rendered for the Contact. Meta keeps the template's text, which the Integration's template list reads.
+     * @return PathPreviewWhatsApp|null
+    */
+    public function getWhatsapp(): ?PathPreviewWhatsApp {
+        $val = $this->getBackingStore()->get('whatsapp');
+        if (is_null($val) || $val instanceof PathPreviewWhatsApp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'whatsapp'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -231,6 +244,7 @@ class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeStringValue('subject', $this->getSubject());
         $writer->writeStringValue('text', $this->getText());
         $writer->writeEnumValue('verdict', $this->getVerdict());
+        $writer->writeObjectValue('whatsapp', $this->getWhatsapp());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -275,7 +289,7 @@ class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the holdReason property value. Why the send would be held: its Sending setup is not ready.
+     * Sets the holdReason property value. Why the send would be held: its Sending setup is not ready, or its WhatsApp template cannot be sent.
      * @param HoldReason|null $value Value to set for the holdReason property.
     */
     public function setHoldReason(?HoldReason $value): void {
@@ -336,6 +350,14 @@ class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setVerdict(?PreviewSendVerdict $value): void {
         $this->getBackingStore()->set('verdict', $value);
+    }
+
+    /**
+     * Sets the whatsapp property value. The WhatsApp template message a send Step would send: the values rendered for the Contact. Meta keeps the template's text, which the Integration's template list reads.
+     * @param PathPreviewWhatsApp|null $value Value to set for the whatsapp property.
+    */
+    public function setWhatsapp(?PathPreviewWhatsApp $value): void {
+        $this->getBackingStore()->set('whatsapp', $value);
     }
 
 }
