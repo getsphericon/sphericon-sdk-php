@@ -41,6 +41,7 @@ use Sphericon\Generated\InitialTokens\InitialTokensRequestBuilder;
 use Sphericon\Generated\Integrations\IntegrationsRequestBuilder;
 use Sphericon\Generated\Me\MeRequestBuilder;
 use Sphericon\Generated\Messages\MessagesRequestBuilder;
+use Sphericon\Generated\Organizations\OrganizationsRequestBuilder;
 use Sphericon\Generated\PreferenceLinks\PreferenceLinksRequestBuilder;
 use Sphericon\Generated\PrivacyDataExports\PrivacyDataExportsRequestBuilder;
 use Sphericon\Generated\PrivacyErasures\PrivacyErasuresRequestBuilder;
@@ -257,6 +258,13 @@ class ApiClient extends BaseRequestBuilder
     */
     public function messages(): MessagesRequestBuilder {
         return new MessagesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The organizations property
+    */
+    public function organizations(): OrganizationsRequestBuilder {
+        return new OrganizationsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

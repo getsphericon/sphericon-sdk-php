@@ -37,7 +37,7 @@ class UpsertContactsInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Defaults to false.
+     * Gets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Send batches of history one after another,each when the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @return bool|null
     */
     public function getBackfill(): ?bool {
@@ -92,7 +92,7 @@ class UpsertContactsInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Defaults to false.
+     * Sets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Send batches of history one after another,each when the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @param bool|null $value Value to set for the backfill property.
     */
     public function setBackfill(?bool $value): void {

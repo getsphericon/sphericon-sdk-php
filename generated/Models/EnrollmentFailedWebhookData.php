@@ -116,7 +116,7 @@ class EnrollmentFailedWebhookData implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Gets the failureKind property value. Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step's body did not renderto valid JSON), `timeout` (no answer in time), `blocked_address` (the URL names an addressthis instance does not permit), `http_status` (a non-2xx answer, see `status`) and`network` (any other transport failure) and `execution` (another Step execution failure).
+     * Gets the failureKind property value. Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step's body did not renderto valid JSON), `execution` (another Step execution failure) and the kinds of a failed call,as WebhookErrorKind names them (`status` goes with `http_status`).
      * @return EnrollmentFailureKind|null
     */
     public function getFailureKind(): ?EnrollmentFailureKind {
@@ -228,7 +228,7 @@ class EnrollmentFailedWebhookData implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Sets the failureKind property value. Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step's body did not renderto valid JSON), `timeout` (no answer in time), `blocked_address` (the URL names an addressthis instance does not permit), `http_status` (a non-2xx answer, see `status`) and`network` (any other transport failure) and `execution` (another Step execution failure).
+     * Sets the failureKind property value. Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step's body did not renderto valid JSON), `execution` (another Step execution failure) and the kinds of a failed call,as WebhookErrorKind names them (`status` goes with `http_status`).
      * @param EnrollmentFailureKind|null $value Value to set for the failureKind property.
     */
     public function setFailureKind(?EnrollmentFailureKind $value): void {

@@ -9,6 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * What became of one Event of the request, in request order
@@ -80,6 +81,7 @@ class EventResult implements AdditionalDataHolder, BackedModel, Parsable
             'error' => fn(ParseNode $n) => $o->setError($n->getObjectValue([ProblemDetails::class, 'createFromDiscriminatorValue'])),
             'index' => fn(ParseNode $n) => $o->setIndex($n->getIntegerValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(EventResultStatus::class)),
+            'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfEnumValues(EventWarning::class)),
         ];
     }
 
@@ -108,6 +110,20 @@ class EventResult implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the warnings property value. Traits of the Event worth a look; absent when there are none or the Event failed
+     * @return array<EventWarning>|null
+    */
+    public function getWarnings(): ?array {
+        $val = $this->getBackingStore()->get('warnings');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, EventWarning::class);
+            /** @var array<EventWarning>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'warnings'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -115,6 +131,7 @@ class EventResult implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeObjectValue('error', $this->getError());
         $writer->writeIntegerValue('index', $this->getIndex());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeCollectionOfEnumValues('warnings', $this->getWarnings());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -156,6 +173,14 @@ class EventResult implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setStatus(?EventResultStatus $value): void {
         $this->getBackingStore()->set('status', $value);
+    }
+
+    /**
+     * Sets the warnings property value. Traits of the Event worth a look; absent when there are none or the Event failed
+     * @param array<EventWarning>|null $value Value to set for the warnings property.
+    */
+    public function setWarnings(?array $value): void {
+        $this->getBackingStore()->set('warnings', $value);
     }
 
 }

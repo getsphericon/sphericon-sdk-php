@@ -10,6 +10,8 @@ class ProblemCode extends Enum {
     public const UNAUTHORIZED = "unauthorized";
     public const LICENSE_REQUIRED = "license_required";
     public const FORBIDDEN = "forbidden";
+    public const ORGANIZATION_TOKEN_REQUIRED = "organization_token_required";
+    public const API_TOKEN_REQUIRED = "api_token_required";
     public const NOT_FOUND = "not_found";
     public const INVALID_STATE = "invalid_state";
     public const ALREADY_EXISTS = "already_exists";
@@ -19,8 +21,10 @@ class ProblemCode extends Enum {
     public const PAYLOAD_TOO_LARGE = "payload_too_large";
     public const INPUT_REQUIRED = "input_required";
     public const RATE_LIMITED = "rate_limited";
+    public const BACKFILL_IN_PROGRESS = "backfill_in_progress";
     public const INTERNAL_ERROR = "internal_error";
     public const UNAVAILABLE = "unavailable";
+    public const NOT_PROCESSED = "not_processed";
     public const REQUIRED = "required";
     public const INVALID_TYPE = "invalid_type";
     public const INVALID_VALUE = "invalid_value";
@@ -42,6 +46,7 @@ class ProblemCode extends Enum {
     public const CONSENT_STATEMENT_REQUIRED = "consent_statement_required";
     public const LOCAL_TIME_PASSED = "local_time_passed";
     public const UNVERIFIED_FROM = "unverified_from";
+    public const WORKSPACE_SUSPENDED_IN_ORGANIZATION = "workspace_suspended_in_organization";
     public const BOOTSTRAP_TOKEN_SPENT = "bootstrap_token_spent";
     public const CONFIRMATION_EMAIL_REQUIRED = "confirmation_email_required";
     public const UNSUBSCRIBE_NOT_LIFTABLE = "unsubscribe_not_liftable";

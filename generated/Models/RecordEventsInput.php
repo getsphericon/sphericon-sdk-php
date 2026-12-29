@@ -37,7 +37,7 @@ class RecordEventsInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Defaults to false.
+     * Gets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Each backfilled Event needs a `clientEventId`, whichmakes a repeated load record nothing twice. Send batches of history one after another, eachwhen the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @return bool|null
     */
     public function getBackfill(): ?bool {
@@ -92,7 +92,7 @@ class RecordEventsInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Defaults to false.
+     * Sets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Each backfilled Event needs a `clientEventId`, whichmakes a repeated load record nothing twice. Send batches of history one after another, eachwhen the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @param bool|null $value Value to set for the backfill property.
     */
     public function setBackfill(?bool $value): void {

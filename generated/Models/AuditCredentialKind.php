@@ -9,4 +9,5 @@ class AuditCredentialKind extends Enum {
     public const PERSONAL_TOKEN = "personal_token";
     public const AGENT_CONNECTION = "agent_connection";
     public const API_TOKEN = "api_token";
+    public const ORGANIZATION_TOKEN = "organization_token";
 }

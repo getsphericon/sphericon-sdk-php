@@ -36,6 +36,18 @@ class PathPreviewInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the awaitedSamples property value. Sample properties of the awaited Event by Wait for event name, read by the Steps after a wait onan Event assumed `arrived`, as an Event of the first action it awaits.
+     * @return PreviewAwaitedSamples|null
+    */
+    public function getAwaitedSamples(): ?PreviewAwaitedSamples {
+        $val = $this->getBackingStore()->get('awaitedSamples');
+        if (is_null($val) || $val instanceof PreviewAwaitedSamples) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'awaitedSamples'");
+    }
+
+    /**
      * Gets the BackingStore property value. Stores model information.
      * @return BackingStore
     */
@@ -74,6 +86,7 @@ class PathPreviewInput implements BackedModel, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'awaitedSamples' => fn(ParseNode $n) => $o->setAwaitedSamples($n->getObjectValue([PreviewAwaitedSamples::class, 'createFromDiscriminatorValue'])),
             'contactId' => fn(ParseNode $n) => $o->setContactId($n->getStringValue()),
             'eventProperties' => fn(ParseNode $n) => $o->setEventProperties($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
             'httpSamples' => fn(ParseNode $n) => $o->setHttpSamples($n->getObjectValue([PreviewHttpSamples::class, 'createFromDiscriminatorValue'])),
@@ -123,11 +136,20 @@ class PathPreviewInput implements BackedModel, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('awaitedSamples', $this->getAwaitedSamples());
         $writer->writeStringValue('contactId', $this->getContactId());
         $writer->writeObjectValue('eventProperties', $this->getEventProperties());
         $writer->writeObjectValue('httpSamples', $this->getHttpSamples());
         $writer->writeEnumValue('version', $this->getVersion());
         $writer->writeObjectValue('waitOutcomes', $this->getWaitOutcomes());
+    }
+
+    /**
+     * Sets the awaitedSamples property value. Sample properties of the awaited Event by Wait for event name, read by the Steps after a wait onan Event assumed `arrived`, as an Event of the first action it awaits.
+     * @param PreviewAwaitedSamples|null $value Value to set for the awaitedSamples property.
+    */
+    public function setAwaitedSamples(?PreviewAwaitedSamples $value): void {
+        $this->getBackingStore()->set('awaitedSamples', $value);
     }
 
     /**
