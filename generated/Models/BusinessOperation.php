@@ -10,6 +10,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Safe diagnostic for one operation, in the order received.
@@ -67,6 +68,7 @@ class BusinessOperation implements AdditionalDataHolder, BackedModel, Parsable
         $o = $this;
         return  [
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(BusinessOperationKind::class)),
+            'leftOut' => fn(ParseNode $n) => $o->setLeftOut($n->getCollectionOfEnumValues(BusinessOperationLeftOut::class)),
             'outcome' => fn(ParseNode $n) => $o->setOutcome($n->getEnumValue(BusinessOperationOutcome::class)),
             'propertiesAsOf' => fn(ParseNode $n) => $o->setPropertiesAsOf($n->getDateTimeValue()),
             'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
@@ -83,6 +85,20 @@ class BusinessOperation implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'kind'");
+    }
+
+    /**
+     * Gets the leftOut property value. The names of what the claim of a person left out, never their values; only an accepted operation that left something out has them.
+     * @return array<BusinessOperationLeftOut>|null
+    */
+    public function getLeftOut(): ?array {
+        $val = $this->getBackingStore()->get('leftOut');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, BusinessOperationLeftOut::class);
+            /** @var array<BusinessOperationLeftOut>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'leftOut'");
     }
 
     /**
@@ -127,6 +143,7 @@ class BusinessOperation implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('kind', $this->getKind());
+        $writer->writeCollectionOfEnumValues('leftOut', $this->getLeftOut());
         $writer->writeEnumValue('outcome', $this->getOutcome());
         $writer->writeDateTimeValue('propertiesAsOf', $this->getPropertiesAsOf());
         $writer->writeStringValue('reason', $this->getReason());
@@ -155,6 +172,14 @@ class BusinessOperation implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setKind(?BusinessOperationKind $value): void {
         $this->getBackingStore()->set('kind', $value);
+    }
+
+    /**
+     * Sets the leftOut property value. The names of what the claim of a person left out, never their values; only an accepted operation that left something out has them.
+     * @param array<BusinessOperationLeftOut>|null $value Value to set for the leftOut property.
+    */
+    public function setLeftOut(?array $value): void {
+        $this->getBackingStore()->set('leftOut', $value);
     }
 
     /**

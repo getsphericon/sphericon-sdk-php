@@ -135,6 +135,20 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty when it leaves nothing out. A revoked token stays in the list until it is taken out.
+     * @return array<string>|null
+    */
+    public function getExcludedApiTokenIds(): ?array {
+        $val = $this->getBackingStore()->get('excludedApiTokenIds');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, 'string');
+            /** @var array<string>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'excludedApiTokenIds'");
+    }
+
+    /**
      * Gets the failure property value. Present while deliveries are failing; cleared by the next 2xx
      * @return WebhookFailure|null
     */
@@ -159,11 +173,21 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
             'disabledReason' => fn(ParseNode $n) => $o->setDisabledReason($n->getEnumValue(WebhookDisabledReason::class)),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'eventTypes' => fn(ParseNode $n) => $o->setEventTypes($n->getCollectionOfObjectValues([WebhookEventSelection::class, 'createFromDiscriminatorValue'])),
+            'excludedApiTokenIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedApiTokenIds($val);
+            },
             'failure' => fn(ParseNode $n) => $o->setFailure($n->getObjectValue([WebhookFailure::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'pausedUntil' => fn(ParseNode $n) => $o->setPausedUntil($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'revision' => fn(ParseNode $n) => $o->setRevision($n->getIntegerValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
+            'waitingDeliveries' => fn(ParseNode $n) => $o->setWaitingDeliveries($n->getIntegerValue()),
         ];
     }
 
@@ -177,6 +201,18 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'id'");
+    }
+
+    /**
+     * Gets the pausedUntil property value. Until when the receiver is paused: it answered a delivery with `429`, or `503` with `Retry-After`, so queued deliveries wait until then. `null` with no pause, or once the time has passed. Disabling and enabling the endpoint, or changing its URL, ends the pause
+     * @return Timestamp|null
+    */
+    public function getPausedUntil(): ?Timestamp {
+        $val = $this->getBackingStore()->get('pausedUntil');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'pausedUntil'");
     }
 
     /**
@@ -216,6 +252,18 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the waitingDeliveries property value. How many deliveries wait: those that have not had their turn, and those a disabled endpointkeeps. A retry after a failure is not counted. Set where the endpoint is answered on its own,absent in a list (ADR 0418)
+     * @return int|null
+    */
+    public function getWaitingDeliveries(): ?int {
+        $val = $this->getBackingStore()->get('waitingDeliveries');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'waitingDeliveries'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -226,11 +274,14 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeEnumValue('disabledReason', $this->getDisabledReason());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeCollectionOfObjectValues('eventTypes', $this->getEventTypes());
+        $writer->writeCollectionOfPrimitiveValues('excludedApiTokenIds', $this->getExcludedApiTokenIds());
         $writer->writeObjectValue('failure', $this->getFailure());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeObjectValue('pausedUntil', $this->getPausedUntil());
         $writer->writeIntegerValue('revision', $this->getRevision());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('url', $this->getUrl());
+        $writer->writeIntegerValue('waitingDeliveries', $this->getWaitingDeliveries());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -299,6 +350,14 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Sets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty when it leaves nothing out. A revoked token stays in the list until it is taken out.
+     * @param array<string>|null $value Value to set for the excludedApiTokenIds property.
+    */
+    public function setExcludedApiTokenIds(?array $value): void {
+        $this->getBackingStore()->set('excludedApiTokenIds', $value);
+    }
+
+    /**
      * Sets the failure property value. Present while deliveries are failing; cleared by the next 2xx
      * @param WebhookFailure|null $value Value to set for the failure property.
     */
@@ -312,6 +371,14 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setId(?string $value): void {
         $this->getBackingStore()->set('id', $value);
+    }
+
+    /**
+     * Sets the pausedUntil property value. Until when the receiver is paused: it answered a delivery with `429`, or `503` with `Retry-After`, so queued deliveries wait until then. `null` with no pause, or once the time has passed. Disabling and enabling the endpoint, or changing its URL, ends the pause
+     * @param Timestamp|null $value Value to set for the pausedUntil property.
+    */
+    public function setPausedUntil(?Timestamp $value): void {
+        $this->getBackingStore()->set('pausedUntil', $value);
     }
 
     /**
@@ -336,6 +403,14 @@ class WebhookResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setUrl(?string $value): void {
         $this->getBackingStore()->set('url', $value);
+    }
+
+    /**
+     * Sets the waitingDeliveries property value. How many deliveries wait: those that have not had their turn, and those a disabled endpointkeeps. A retry after a failure is not counted. Set where the endpoint is answered on its own,absent in a list (ADR 0418)
+     * @param int|null $value Value to set for the waitingDeliveries property.
+    */
+    public function setWaitingDeliveries(?int $value): void {
+        $this->getBackingStore()->set('waitingDeliveries', $value);
     }
 
 }

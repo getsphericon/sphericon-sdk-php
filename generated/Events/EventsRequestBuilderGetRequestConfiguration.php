@@ -33,15 +33,15 @@ class EventsRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
      * @param string|null $automationId Only the Events about this Automation: its Enrollments and its messages
      * @param string|null $broadcastId Only the Events about a message of this Broadcast
      * @param string|null $contactId Only the Events linked to this Contact
-     * @param DateTime|null $createdAfter Only the Events recorded at or after this time (`createdAt`, not when they happened)
-     * @param DateTime|null $createdBefore Only the Events recorded strictly before this time (`createdAt`, not when they happened)
      * @param bool|null $includeMachine true lists the opens and clicks made by software too; the default leaves them out
+     * @param DateTime|null $occurredAfter Only the Events that happened at or after this time (`occurredAt`, not when they were recorded):an Event loaded as history is found at the time it happened. To follow new Events, use Webhookendpoints rather than this filter; history is not delivered to them.
+     * @param DateTime|null $occurredBefore Only the Events that happened strictly before this time (`occurredAt`, not when they wererecorded): an Event loaded as history is found at the time it happened. To follow new Events, useWebhook endpoints rather than this filter; history is not delivered to them.
      * @param int|null $page From 1; a page past the last one is empty
      * @param int|null $pageSize Most items on the page
      * @return EventsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $action = null, ?string $automationId = null, ?string $broadcastId = null, ?string $contactId = null, ?DateTime $createdAfter = null, ?DateTime $createdBefore = null, ?bool $includeMachine = null, ?int $page = null, ?int $pageSize = null): EventsRequestBuilderGetQueryParameters {
-        return new EventsRequestBuilderGetQueryParameters($action, $automationId, $broadcastId, $contactId, $createdAfter, $createdBefore, $includeMachine, $page, $pageSize);
+    public static function createQueryParameters(?string $action = null, ?string $automationId = null, ?string $broadcastId = null, ?string $contactId = null, ?bool $includeMachine = null, ?DateTime $occurredAfter = null, ?DateTime $occurredBefore = null, ?int $page = null, ?int $pageSize = null): EventsRequestBuilderGetQueryParameters {
+        return new EventsRequestBuilderGetQueryParameters($action, $automationId, $broadcastId, $contactId, $includeMachine, $occurredAfter, $occurredBefore, $page, $pageSize);
     }
 
 }

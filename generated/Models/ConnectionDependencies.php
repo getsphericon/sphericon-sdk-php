@@ -39,6 +39,18 @@ class ConnectionDependencies implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
+     * Gets the adAudiences property value. An Ad audience uses the Connection: it must be turned off or left before the Connection can be removed.
+     * @return bool|null
+    */
+    public function getAdAudiences(): ?bool {
+        $val = $this->getBackingStore()->get('adAudiences');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'adAudiences'");
+    }
+
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return array<string, mixed>|null
     */
@@ -66,6 +78,7 @@ class ConnectionDependencies implements AdditionalDataHolder, BackedModel, Parsa
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'adAudiences' => fn(ParseNode $n) => $o->setAdAudiences($n->getBooleanValue()),
             'senders' => fn(ParseNode $n) => $o->setSenders($n->getCollectionOfObjectValues([ConnectionSender::class, 'createFromDiscriminatorValue'])),
             'topicSubscriptions' => fn(ParseNode $n) => $o->setTopicSubscriptions($n->getBooleanValue()),
         ];
@@ -102,9 +115,18 @@ class ConnectionDependencies implements AdditionalDataHolder, BackedModel, Parsa
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeBooleanValue('adAudiences', $this->getAdAudiences());
         $writer->writeCollectionOfObjectValues('senders', $this->getSenders());
         $writer->writeBooleanValue('topicSubscriptions', $this->getTopicSubscriptions());
         $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the adAudiences property value. An Ad audience uses the Connection: it must be turned off or left before the Connection can be removed.
+     * @param bool|null $value Value to set for the adAudiences property.
+    */
+    public function setAdAudiences(?bool $value): void {
+        $this->getBackingStore()->set('adAudiences', $value);
     }
 
     /**

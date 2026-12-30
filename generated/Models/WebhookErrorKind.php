@@ -14,4 +14,5 @@ class WebhookErrorKind extends Enum {
     public const TLS = "tls";
     public const PROTOCOL = "protocol";
     public const NETWORK = "network";
+    public const EXPIRED = "expired";
 }

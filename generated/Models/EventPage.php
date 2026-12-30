@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * A page of the Workspace's Events, the last recorded first, with the exact totals of the list (ADR 0342)
+ * A page of the Workspace's Events, the newest first by `occurredAt`, with the exact totals of the list (ADR 0342)
 */
 class EventPage implements AdditionalDataHolder, BackedModel, Parsable 
 {

@@ -71,6 +71,20 @@ class CreateWebhookInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty by default, which leaves nothing out. Each is an API token of this Workspace that is not revoked: not a Personal token, an Agent connection or an Organization token.
+     * @return array<string>|null
+    */
+    public function getExcludedApiTokenIds(): ?array {
+        $val = $this->getBackingStore()->get('excludedApiTokenIds');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, 'string');
+            /** @var array<string>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'excludedApiTokenIds'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -79,6 +93,14 @@ class CreateWebhookInput implements BackedModel, Parsable
         return  [
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'eventTypes' => fn(ParseNode $n) => $o->setEventTypes($n->getCollectionOfObjectValues([WebhookEventSelectionInput::class, 'createFromDiscriminatorValue'])),
+            'excludedApiTokenIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedApiTokenIds($val);
+            },
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
     }
@@ -102,6 +124,7 @@ class CreateWebhookInput implements BackedModel, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeCollectionOfObjectValues('eventTypes', $this->getEventTypes());
+        $writer->writeCollectionOfPrimitiveValues('excludedApiTokenIds', $this->getExcludedApiTokenIds());
         $writer->writeStringValue('url', $this->getUrl());
     }
 
@@ -127,6 +150,14 @@ class CreateWebhookInput implements BackedModel, Parsable
     */
     public function setEventTypes(?array $value): void {
         $this->getBackingStore()->set('eventTypes', $value);
+    }
+
+    /**
+     * Sets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty by default, which leaves nothing out. Each is an API token of this Workspace that is not revoked: not a Personal token, an Agent connection or an Organization token.
+     * @param array<string>|null $value Value to set for the excludedApiTokenIds property.
+    */
+    public function setExcludedApiTokenIds(?array $value): void {
+        $this->getBackingStore()->set('excludedApiTokenIds', $value);
     }
 
     /**

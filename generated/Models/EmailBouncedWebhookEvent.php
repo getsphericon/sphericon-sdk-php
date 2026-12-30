@@ -60,6 +60,18 @@ class EmailBouncedWebhookEvent implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
+     * Gets the changeSource property value. What made the change; a Redelivery sends the source the first delivery had
+     * @return WebhookChangeSource|null
+    */
+    public function getChangeSource(): ?WebhookChangeSource {
+        $val = $this->getBackingStore()->get('changeSource');
+        if (is_null($val) || $val instanceof WebhookChangeSource) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'changeSource'");
+    }
+
+    /**
      * Gets the contactId property value. The Contact the event is about; null for an anonymous Event and for an event about no Contact
      * @return EntityId|null
     */
@@ -90,6 +102,7 @@ class EmailBouncedWebhookEvent implements AdditionalDataHolder, BackedModel, Par
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'changeSource' => fn(ParseNode $n) => $o->setChangeSource($n->getObjectValue([WebhookChangeSource::class, 'createFromDiscriminatorValue'])),
             'contactId' => fn(ParseNode $n) => $o->setContactId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([EmailDeliveryWebhookData::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -165,6 +178,7 @@ class EmailBouncedWebhookEvent implements AdditionalDataHolder, BackedModel, Par
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('changeSource', $this->getChangeSource());
         $writer->writeObjectValue('contactId', $this->getContactId());
         $writer->writeObjectValue('data', $this->getData());
         $writer->writeStringValue('id', $this->getId());
@@ -189,6 +203,14 @@ class EmailBouncedWebhookEvent implements AdditionalDataHolder, BackedModel, Par
     */
     public function setBackingStore(BackingStore $value): void {
         $this->backingStore = $value;
+    }
+
+    /**
+     * Sets the changeSource property value. What made the change; a Redelivery sends the source the first delivery had
+     * @param WebhookChangeSource|null $value Value to set for the changeSource property.
+    */
+    public function setChangeSource(?WebhookChangeSource $value): void {
+        $this->getBackingStore()->set('changeSource', $value);
     }
 
     /**

@@ -86,7 +86,7 @@ class WithIntegrationItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update an integration; a deleted one is read-only and answers 404
+     * Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
      * @param UpdateIntegrationInput $body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
      * @param WithIntegrationItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<IntegrationResource|null>
@@ -140,7 +140,7 @@ class WithIntegrationItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update an integration; a deleted one is read-only and answers 404
+     * Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
      * @param UpdateIntegrationInput $body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
      * @param WithIntegrationItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

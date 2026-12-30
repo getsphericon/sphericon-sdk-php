@@ -9,4 +9,5 @@ class ConnectionStandingWarning extends Enum {
     public const PROVIDER_STOPPED = "providerStopped";
     public const PROVIDER_PROBATION = "providerProbation";
     public const PROVIDER_SANDBOX = "providerSandbox";
+    public const PROVIDER_SILENT = "providerSilent";
 }
