@@ -71,6 +71,18 @@ class ContactCreatedWebhookData implements AdditionalDataHolder, BackedModel, Pa
     }
 
     /**
+     * Gets the createdVia property value. How the Contact first came to exist.
+     * @return ContactCreatedVia|null
+    */
+    public function getCreatedVia(): ?ContactCreatedVia {
+        $val = $this->getBackingStore()->get('createdVia');
+        if (is_null($val) || $val instanceof ContactCreatedVia) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'createdVia'");
+    }
+
+    /**
      * Gets the email property value. The Contact's email address
      * @return string|null
     */
@@ -90,21 +102,9 @@ class ContactCreatedWebhookData implements AdditionalDataHolder, BackedModel, Pa
         $o = $this;
         return  [
             'contactId' => fn(ParseNode $n) => $o->setContactId($n->getStringValue()),
+            'createdVia' => fn(ParseNode $n) => $o->setCreatedVia($n->getEnumValue(ContactCreatedVia::class)),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
-            'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(ContactExportSource::class)),
         ];
-    }
-
-    /**
-     * Gets the source property value. How the Contact first came to exist.
-     * @return ContactExportSource|null
-    */
-    public function getSource(): ?ContactExportSource {
-        $val = $this->getBackingStore()->get('source');
-        if (is_null($val) || $val instanceof ContactExportSource) {
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'source'");
     }
 
     /**
@@ -113,8 +113,8 @@ class ContactCreatedWebhookData implements AdditionalDataHolder, BackedModel, Pa
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('contactId', $this->getContactId());
+        $writer->writeEnumValue('createdVia', $this->getCreatedVia());
         $writer->writeStringValue('email', $this->getEmail());
-        $writer->writeEnumValue('source', $this->getSource());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -143,19 +143,19 @@ class ContactCreatedWebhookData implements AdditionalDataHolder, BackedModel, Pa
     }
 
     /**
+     * Sets the createdVia property value. How the Contact first came to exist.
+     * @param ContactCreatedVia|null $value Value to set for the createdVia property.
+    */
+    public function setCreatedVia(?ContactCreatedVia $value): void {
+        $this->getBackingStore()->set('createdVia', $value);
+    }
+
+    /**
      * Sets the email property value. The Contact's email address
      * @param string|null $value Value to set for the email property.
     */
     public function setEmail(?string $value): void {
         $this->getBackingStore()->set('email', $value);
-    }
-
-    /**
-     * Sets the source property value. How the Contact first came to exist.
-     * @param ContactExportSource|null $value Value to set for the source property.
-    */
-    public function setSource(?ContactExportSource $value): void {
-        $this->getBackingStore()->set('source', $value);
     }
 
 }

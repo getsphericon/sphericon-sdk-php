@@ -10,5 +10,6 @@ class ConnectionStatus extends Enum {
     public const PROVIDER_STOPPED = "provider_stopped";
     public const PROVIDER_REFUSED = "provider_refused";
     public const NEEDS_ATTENTION = "needs_attention";
+    public const NEEDS_SETUP = "needs_setup";
     public const WORKING = "working";
 }

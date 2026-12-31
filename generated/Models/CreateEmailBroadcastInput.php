@@ -55,8 +55,11 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
             'integrationId' => fn(ParseNode $n) => $o->setIntegrationId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'segmentId' => fn(ParseNode $n) => $o->setSegmentId($n->getStringValue()),
+            'testDuration' => fn(ParseNode $n) => $o->setTestDuration($n->getObjectValue([SplitTestHours::class, 'createFromDiscriminatorValue'])),
+            'testShare' => fn(ParseNode $n) => $o->setTestShare($n->getObjectValue([SplitTestShare::class, 'createFromDiscriminatorValue'])),
             'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'variants' => fn(ParseNode $n) => $o->setVariants($n->getCollectionOfObjectValues([EmailBroadcastVariantInput::class, 'createFromDiscriminatorValue'])),
+            'winnerMetric' => fn(ParseNode $n) => $o->setWinnerMetric($n->getEnumValue(WinnerMetric::class)),
         ];
     }
 
@@ -97,7 +100,7 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0202): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
+     * Gets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0149): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
      * @return string|null
     */
     public function getSegmentId(): ?string {
@@ -106,6 +109,30 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'segmentId'");
+    }
+
+    /**
+     * Gets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @return SplitTestHours|null
+    */
+    public function getTestDuration(): ?SplitTestHours {
+        $val = $this->getBackingStore()->get('testDuration');
+        if (is_null($val) || $val instanceof SplitTestHours) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testDuration'");
+    }
+
+    /**
+     * Gets the testShare property value. Test share %, default 20
+     * @return SplitTestShare|null
+    */
+    public function getTestShare(): ?SplitTestShare {
+        $val = $this->getBackingStore()->get('testShare');
+        if (is_null($val) || $val instanceof SplitTestShare) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testShare'");
     }
 
     /**
@@ -121,7 +148,7 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the variants property value. What the broadcast says, one Variant for now; omitted is an empty subject and body from the integration's default sender
+     * Gets the variants property value. Its content: one Variant, or up to 8 to split test; omitted is an empty subject and body from the integration's default sender
      * @return array<EmailBroadcastVariantInput>|null
     */
     public function getVariants(): ?array {
@@ -135,6 +162,18 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the winnerMetric property value. Default click_rate
+     * @return WinnerMetric|null
+    */
+    public function getWinnerMetric(): ?WinnerMetric {
+        $val = $this->getBackingStore()->get('winnerMetric');
+        if (is_null($val) || $val instanceof WinnerMetric) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'winnerMetric'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -143,8 +182,11 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
         $writer->writeObjectValue('integrationId', $this->getIntegrationId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('segmentId', $this->getSegmentId());
+        $writer->writeObjectValue('testDuration', $this->getTestDuration());
+        $writer->writeObjectValue('testShare', $this->getTestShare());
         $writer->writeObjectValue('topicId', $this->getTopicId());
         $writer->writeCollectionOfObjectValues('variants', $this->getVariants());
+        $writer->writeEnumValue('winnerMetric', $this->getWinnerMetric());
     }
 
     /**
@@ -180,11 +222,27 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0202): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
+     * Sets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0149): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
      * @param string|null $value Value to set for the segmentId property.
     */
     public function setSegmentId(?string $value): void {
         $this->getBackingStore()->set('segmentId', $value);
+    }
+
+    /**
+     * Sets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @param SplitTestHours|null $value Value to set for the testDuration property.
+    */
+    public function setTestDuration(?SplitTestHours $value): void {
+        $this->getBackingStore()->set('testDuration', $value);
+    }
+
+    /**
+     * Sets the testShare property value. Test share %, default 20
+     * @param SplitTestShare|null $value Value to set for the testShare property.
+    */
+    public function setTestShare(?SplitTestShare $value): void {
+        $this->getBackingStore()->set('testShare', $value);
     }
 
     /**
@@ -196,11 +254,19 @@ class CreateEmailBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the variants property value. What the broadcast says, one Variant for now; omitted is an empty subject and body from the integration's default sender
+     * Sets the variants property value. Its content: one Variant, or up to 8 to split test; omitted is an empty subject and body from the integration's default sender
      * @param array<EmailBroadcastVariantInput>|null $value Value to set for the variants property.
     */
     public function setVariants(?array $value): void {
         $this->getBackingStore()->set('variants', $value);
+    }
+
+    /**
+     * Sets the winnerMetric property value. Default click_rate
+     * @param WinnerMetric|null $value Value to set for the winnerMetric property.
+    */
+    public function setWinnerMetric(?WinnerMetric $value): void {
+        $this->getBackingStore()->set('winnerMetric', $value);
     }
 
 }

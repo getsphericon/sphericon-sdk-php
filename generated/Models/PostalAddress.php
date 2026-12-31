@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * A Workspace’s physical mailing address in the layout of its country (ADR 0183).
+ * A Workspace’s physical mailing address in the layout of its country (ADR 0156).
 */
 class PostalAddress implements AdditionalDataHolder, BackedModel, Parsable 
 {

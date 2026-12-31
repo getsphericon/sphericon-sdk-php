@@ -123,7 +123,7 @@ class SyncRun implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the kind property value. What started a Sync run: a Member's import, or the schedule's reconciliation.
+     * Gets the kind property value. What runs: a Member's import, the schedule's reconciliation, or a load of a Warehouse feed.
      * @return SyncRunKind|null
     */
     public function getKind(): ?SyncRunKind {
@@ -235,7 +235,7 @@ class SyncRun implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the kind property value. What started a Sync run: a Member's import, or the schedule's reconciliation.
+     * Sets the kind property value. What runs: a Member's import, the schedule's reconciliation, or a load of a Warehouse feed.
      * @param SyncRunKind|null $value Value to set for the kind property.
     */
     public function setKind(?SyncRunKind $value): void {

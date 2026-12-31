@@ -9,4 +9,5 @@ class ReviewWarningCode extends Enum {
     public const SEND_CAP = "send_cap";
     public const PROVIDER_LIMIT = "provider_limit";
     public const VOLUME_JUMP = "volume_jump";
+    public const SPLIT_TEST_VARIANTS = "split_test_variants";
 }

@@ -13,6 +13,7 @@ use Sphericon\Generated\Models\SmsBroadcastResource;
 use Sphericon\Generated\Models\UpdateSmsBroadcastInput;
 use Sphericon\Generated\SmsBroadcasts\Item\Archive\ArchiveRequestBuilder;
 use Sphericon\Generated\SmsBroadcasts\Item\Cancel\CancelRequestBuilder;
+use Sphericon\Generated\SmsBroadcasts\Item\PickWinner\PickWinnerRequestBuilder;
 use Sphericon\Generated\SmsBroadcasts\Item\Report\ReportRequestBuilder;
 use Sphericon\Generated\SmsBroadcasts\Item\Review\ReviewRequestBuilder;
 use Sphericon\Generated\SmsBroadcasts\Item\Schedule\ScheduleRequestBuilder;
@@ -38,6 +39,13 @@ class WithBroadcastItemRequestBuilder extends BaseRequestBuilder
     */
     public function cancel(): CancelRequestBuilder {
         return new CancelRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The pickWinner property
+    */
+    public function pickWinner(): PickWinnerRequestBuilder {
+        return new PickWinnerRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

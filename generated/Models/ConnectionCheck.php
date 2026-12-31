@@ -84,7 +84,7 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the features property value. The features property
+     * Gets the features property value. `warehouseFeed` is absent for an account with other uses and no feed turned on.
      * @return array<ConnectionFeatureCheck>|null
     */
     public function getFeatures(): ?array {
@@ -110,6 +110,7 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
             'issue' => fn(ParseNode $n) => $o->setIssue($n->getEnumValue(ConnectionCheckIssue::class)),
             'permissions' => fn(ParseNode $n) => $o->setPermissions($n->getCollectionOfObjectValues([ConnectionPermissionCheck::class, 'createFromDiscriminatorValue'])),
             'senders' => fn(ParseNode $n) => $o->setSenders($n->getCollectionOfObjectValues([ConnectionSenderCheck::class, 'createFromDiscriminatorValue'])),
+            'setting' => fn(ParseNode $n) => $o->setSetting($n->getStringValue()),
             'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfObjectValues([SenderWarning::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -155,6 +156,18 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @return string|null
+    */
+    public function getSetting(): ?string {
+        $val = $this->getBackingStore()->get('setting');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'setting'");
+    }
+
+    /**
      * Gets the warnings property value. What the check found wrong with a setting, by code and property.
      * @return array<SenderWarning>|null
     */
@@ -179,6 +192,7 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeEnumValue('issue', $this->getIssue());
         $writer->writeCollectionOfObjectValues('permissions', $this->getPermissions());
         $writer->writeCollectionOfObjectValues('senders', $this->getSenders());
+        $writer->writeStringValue('setting', $this->getSetting());
         $writer->writeCollectionOfObjectValues('warnings', $this->getWarnings());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -216,7 +230,7 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the features property value. The features property
+     * Sets the features property value. `warehouseFeed` is absent for an account with other uses and no feed turned on.
      * @param array<ConnectionFeatureCheck>|null $value Value to set for the features property.
     */
     public function setFeatures(?array $value): void {
@@ -245,6 +259,14 @@ class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setSenders(?array $value): void {
         $this->getBackingStore()->set('senders', $value);
+    }
+
+    /**
+     * Sets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @param string|null $value Value to set for the setting property.
+    */
+    public function setSetting(?string $value): void {
+        $this->getBackingStore()->set('setting', $value);
     }
 
     /**

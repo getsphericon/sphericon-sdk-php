@@ -9,6 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Store\BackedModel;
 use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel, Parsable 
 {
@@ -88,9 +89,33 @@ class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel, Parsa
         return  [
             'availability' => fn(ParseNode $n) => $o->setAvailability($n->getEnumValue(ConnectionCheckState::class)),
             'capability' => fn(ParseNode $n) => $o->setCapability($n->getEnumValue(ProviderCapability::class)),
+            'foreignTables' => fn(ParseNode $n) => $o->setForeignTables($n->getCollectionOfEnumValues(WarehouseFeedTableName::class)),
             'hookState' => fn(ParseNode $n) => $o->setHookState($n->getEnumValue(ConnectionHookState::class)),
             'issue' => fn(ParseNode $n) => $o->setIssue($n->getEnumValue(ConnectionCheckIssue::class)),
+            'missingRights' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setMissingRights($val);
+            },
+            'setting' => fn(ParseNode $n) => $o->setSetting($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the foreignTables property value. The tables of a Warehouse feed whose names are taken in the database by tables the feed did not make: it needs a database of its own. Present for a Warehouse feed only.
+     * @return array<WarehouseFeedTableName>|null
+    */
+    public function getForeignTables(): ?array {
+        $val = $this->getBackingStore()->get('foreignTables');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, WarehouseFeedTableName::class);
+            /** @var array<WarehouseFeedTableName>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'foreignTables'");
     }
 
     /**
@@ -118,14 +143,43 @@ class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
+     * Gets the missingRights property value. The rights the account lacks, as the service names them, such as `CREATE VIEW`; only beside `permissionDenied`, when known.
+     * @return array<string>|null
+    */
+    public function getMissingRights(): ?array {
+        $val = $this->getBackingStore()->get('missingRights');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, 'string');
+            /** @var array<string>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'missingRights'");
+    }
+
+    /**
+     * Gets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @return string|null
+    */
+    public function getSetting(): ?string {
+        $val = $this->getBackingStore()->get('setting');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'setting'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('availability', $this->getAvailability());
         $writer->writeEnumValue('capability', $this->getCapability());
+        $writer->writeCollectionOfEnumValues('foreignTables', $this->getForeignTables());
         $writer->writeEnumValue('hookState', $this->getHookState());
         $writer->writeEnumValue('issue', $this->getIssue());
+        $writer->writeCollectionOfPrimitiveValues('missingRights', $this->getMissingRights());
+        $writer->writeStringValue('setting', $this->getSetting());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -162,6 +216,14 @@ class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
+     * Sets the foreignTables property value. The tables of a Warehouse feed whose names are taken in the database by tables the feed did not make: it needs a database of its own. Present for a Warehouse feed only.
+     * @param array<WarehouseFeedTableName>|null $value Value to set for the foreignTables property.
+    */
+    public function setForeignTables(?array $value): void {
+        $this->getBackingStore()->set('foreignTables', $value);
+    }
+
+    /**
      * Sets the hookState property value. Present for delivery callbacks only.
      * @param ConnectionHookState|null $value Value to set for the hookState property.
     */
@@ -175,6 +237,22 @@ class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel, Parsa
     */
     public function setIssue(?ConnectionCheckIssue $value): void {
         $this->getBackingStore()->set('issue', $value);
+    }
+
+    /**
+     * Sets the missingRights property value. The rights the account lacks, as the service names them, such as `CREATE VIEW`; only beside `permissionDenied`, when known.
+     * @param array<string>|null $value Value to set for the missingRights property.
+    */
+    public function setMissingRights(?array $value): void {
+        $this->getBackingStore()->set('missingRights', $value);
+    }
+
+    /**
+     * Sets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @param string|null $value Value to set for the setting property.
+    */
+    public function setSetting(?string $value): void {
+        $this->getBackingStore()->set('setting', $value);
     }
 
 }

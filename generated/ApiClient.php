@@ -14,6 +14,7 @@ use Microsoft\Kiota\Serialization\Json\JsonSerializationWriterFactory;
 use Microsoft\Kiota\Serialization\Multipart\MultipartSerializationWriterFactory;
 use Microsoft\Kiota\Serialization\Text\TextParseNodeFactory;
 use Microsoft\Kiota\Serialization\Text\TextSerializationWriterFactory;
+use Sphericon\Generated\AdSpend\AdSpendRequestBuilder;
 use Sphericon\Generated\Analytics\AnalyticsRequestBuilder;
 use Sphericon\Generated\Attention\AttentionRequestBuilder;
 use Sphericon\Generated\AuditEntries\AuditEntriesRequestBuilder;
@@ -71,6 +72,13 @@ use Sphericon\Generated\WorkspaceResults\WorkspaceResultsRequestBuilder;
 */
 class ApiClient extends BaseRequestBuilder 
 {
+    /**
+     * The adSpend property
+    */
+    public function adSpend(): AdSpendRequestBuilder {
+        return new AdSpendRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The analytics property
     */

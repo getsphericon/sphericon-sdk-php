@@ -9,6 +9,7 @@ class SyncRunErrorCode extends Enum {
     public const PERMISSION_DENIED = "permission_denied";
     public const SETUP_REQUIRED = "setup_required";
     public const SETTINGS_REJECTED = "settings_rejected";
+    public const FOREIGN_TABLES = "foreign_tables";
     public const RECORDS_REJECTED = "records_rejected";
     public const STREAM_UNSUPPORTED = "stream_unsupported";
     public const SERVICE_UNAVAILABLE = "service_unavailable";

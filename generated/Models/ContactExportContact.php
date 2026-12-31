@@ -120,6 +120,18 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the createdVia property value. The door the contact came through
+     * @return ContactCreatedVia|null
+    */
+    public function getCreatedVia(): ?ContactCreatedVia {
+        $val = $this->getBackingStore()->get('createdVia');
+        if (is_null($val) || $val instanceof ContactCreatedVia) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'createdVia'");
+    }
+
+    /**
      * Gets the customFields property value. Typed custom field values keyed by the field's machine key
      * @return JsonObject|null
     */
@@ -144,6 +156,30 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the emailVerifiedAt property value. When the email address was verified; null while it is not
+     * @return Timestamp|null
+    */
+    public function getEmailVerifiedAt(): ?Timestamp {
+        $val = $this->getBackingStore()->get('emailVerifiedAt');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'emailVerifiedAt'");
+    }
+
+    /**
+     * Gets the emailVerifiedVia property value. How the email address was verified; null while it is not
+     * @return EmailVerifiedVia|null
+    */
+    public function getEmailVerifiedVia(): ?EmailVerifiedVia {
+        $val = $this->getBackingStore()->get('emailVerifiedVia');
+        if (is_null($val) || $val instanceof EmailVerifiedVia) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'emailVerifiedVia'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -155,14 +191,16 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
             'city' => fn(ParseNode $n) => $o->setCity($n->getObjectValue([ContactExportContact_city::class, 'createFromDiscriminatorValue'])),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getObjectValue([ContactExportContact_country::class, 'createFromDiscriminatorValue'])),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
+            'createdVia' => fn(ParseNode $n) => $o->setCreatedVia($n->getEnumValue(ContactCreatedVia::class)),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ContactExportContact_email::class, 'createFromDiscriminatorValue'])),
+            'emailVerifiedAt' => fn(ParseNode $n) => $o->setEmailVerifiedAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
+            'emailVerifiedVia' => fn(ParseNode $n) => $o->setEmailVerifiedVia($n->getEnumValue(EmailVerifiedVia::class)),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getObjectValue([ContactExportContact_firstName::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactExportContact_lastName::class, 'createFromDiscriminatorValue'])),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getObjectValue([ContactExportContact_locale::class, 'createFromDiscriminatorValue'])),
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([ContactExportContact_phone::class, 'createFromDiscriminatorValue'])),
-            'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(ContactExportSource::class)),
             'subjectId' => fn(ParseNode $n) => $o->setSubjectId($n->getObjectValue([ContactExportContact_subjectId::class, 'createFromDiscriminatorValue'])),
             'timeZone' => fn(ParseNode $n) => $o->setTimeZone($n->getObjectValue([ContactExportContact_timeZone::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
@@ -230,18 +268,6 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the source property value. The door the contact came through
-     * @return ContactExportSource|null
-    */
-    public function getSource(): ?ContactExportSource {
-        $val = $this->getBackingStore()->get('source');
-        if (is_null($val) || $val instanceof ContactExportSource) {
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'source'");
-    }
-
-    /**
      * Gets the subjectId property value. Canonical subject identifier
      * @return ContactExportContact_subjectId|null
     */
@@ -287,14 +313,16 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
         $writer->writeObjectValue('city', $this->getCity());
         $writer->writeObjectValue('country', $this->getCountry());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
+        $writer->writeEnumValue('createdVia', $this->getCreatedVia());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeObjectValue('email', $this->getEmail());
+        $writer->writeObjectValue('emailVerifiedAt', $this->getEmailVerifiedAt());
+        $writer->writeEnumValue('emailVerifiedVia', $this->getEmailVerifiedVia());
         $writer->writeObjectValue('firstName', $this->getFirstName());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeObjectValue('lastName', $this->getLastName());
         $writer->writeObjectValue('locale', $this->getLocale());
         $writer->writeObjectValue('phone', $this->getPhone());
-        $writer->writeEnumValue('source', $this->getSource());
         $writer->writeObjectValue('subjectId', $this->getSubjectId());
         $writer->writeObjectValue('timeZone', $this->getTimeZone());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
@@ -358,6 +386,14 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Sets the createdVia property value. The door the contact came through
+     * @param ContactCreatedVia|null $value Value to set for the createdVia property.
+    */
+    public function setCreatedVia(?ContactCreatedVia $value): void {
+        $this->getBackingStore()->set('createdVia', $value);
+    }
+
+    /**
      * Sets the customFields property value. Typed custom field values keyed by the field's machine key
      * @param JsonObject|null $value Value to set for the customFields property.
     */
@@ -371,6 +407,22 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function setEmail(?ContactExportContact_email $value): void {
         $this->getBackingStore()->set('email', $value);
+    }
+
+    /**
+     * Sets the emailVerifiedAt property value. When the email address was verified; null while it is not
+     * @param Timestamp|null $value Value to set for the emailVerifiedAt property.
+    */
+    public function setEmailVerifiedAt(?Timestamp $value): void {
+        $this->getBackingStore()->set('emailVerifiedAt', $value);
+    }
+
+    /**
+     * Sets the emailVerifiedVia property value. How the email address was verified; null while it is not
+     * @param EmailVerifiedVia|null $value Value to set for the emailVerifiedVia property.
+    */
+    public function setEmailVerifiedVia(?EmailVerifiedVia $value): void {
+        $this->getBackingStore()->set('emailVerifiedVia', $value);
     }
 
     /**
@@ -411,14 +463,6 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function setPhone(?ContactExportContact_phone $value): void {
         $this->getBackingStore()->set('phone', $value);
-    }
-
-    /**
-     * Sets the source property value. The door the contact came through
-     * @param ContactExportSource|null $value Value to set for the source property.
-    */
-    public function setSource(?ContactExportSource $value): void {
-        $this->getBackingStore()->set('source', $value);
     }
 
     /**

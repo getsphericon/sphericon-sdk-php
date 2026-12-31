@@ -13,6 +13,7 @@ use Sphericon\Generated\Models\UpdateWhatsAppBroadcastInput;
 use Sphericon\Generated\Models\WhatsAppBroadcastResource;
 use Sphericon\Generated\WhatsappBroadcasts\Item\Archive\ArchiveRequestBuilder;
 use Sphericon\Generated\WhatsappBroadcasts\Item\Cancel\CancelRequestBuilder;
+use Sphericon\Generated\WhatsappBroadcasts\Item\PickWinner\PickWinnerRequestBuilder;
 use Sphericon\Generated\WhatsappBroadcasts\Item\Report\ReportRequestBuilder;
 use Sphericon\Generated\WhatsappBroadcasts\Item\Review\ReviewRequestBuilder;
 use Sphericon\Generated\WhatsappBroadcasts\Item\Schedule\ScheduleRequestBuilder;
@@ -37,6 +38,13 @@ class WithBroadcastItemRequestBuilder extends BaseRequestBuilder
     */
     public function cancel(): CancelRequestBuilder {
         return new CancelRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The pickWinner property
+    */
+    public function pickWinner(): PickWinnerRequestBuilder {
+        return new PickWinnerRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

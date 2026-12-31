@@ -17,6 +17,7 @@ use Sphericon\Generated\Connections\Item\Pause\PauseRequestBuilder;
 use Sphericon\Generated\Connections\Item\Resume\ResumeRequestBuilder;
 use Sphericon\Generated\Connections\Item\SenderOptions\SenderOptionsRequestBuilder;
 use Sphericon\Generated\Connections\Item\TopicSubscriptions\TopicSubscriptionsRequestBuilder;
+use Sphericon\Generated\Connections\Item\WarehouseFeed\WarehouseFeedRequestBuilder;
 use Sphericon\Generated\Models\ConnectionResource;
 use Sphericon\Generated\Models\ProblemDetails;
 use Sphericon\Generated\Models\UpdateConnectionInput;
@@ -87,6 +88,13 @@ class WithConnectionItemRequestBuilder extends BaseRequestBuilder
     */
     public function topicSubscriptions(): TopicSubscriptionsRequestBuilder {
         return new TopicSubscriptionsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The warehouseFeed property
+    */
+    public function warehouseFeed(): WarehouseFeedRequestBuilder {
+        return new WarehouseFeedRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

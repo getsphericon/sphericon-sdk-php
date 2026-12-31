@@ -10,6 +10,7 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Sphericon\Generated\EmailBroadcasts\Item\Archive\ArchiveRequestBuilder;
 use Sphericon\Generated\EmailBroadcasts\Item\Cancel\CancelRequestBuilder;
+use Sphericon\Generated\EmailBroadcasts\Item\PickWinner\PickWinnerRequestBuilder;
 use Sphericon\Generated\EmailBroadcasts\Item\Report\ReportRequestBuilder;
 use Sphericon\Generated\EmailBroadcasts\Item\Review\ReviewRequestBuilder;
 use Sphericon\Generated\EmailBroadcasts\Item\Schedule\ScheduleRequestBuilder;
@@ -38,6 +39,13 @@ class WithBroadcastItemRequestBuilder extends BaseRequestBuilder
     */
     public function cancel(): CancelRequestBuilder {
         return new CancelRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The pickWinner property
+    */
+    public function pickWinner(): PickWinnerRequestBuilder {
+        return new PickWinnerRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

@@ -85,8 +85,10 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
             'recipients' => fn(ParseNode $n) => $o->setRecipients($n->getIntegerValue()),
             'refusals' => fn(ParseNode $n) => $o->setRefusals($n->getCollectionOfObjectValues([ReviewRefusal::class, 'createFromDiscriminatorValue'])),
             'revision' => fn(ParseNode $n) => $o->setRevision($n->getIntegerValue()),
+            'sampleSize' => fn(ParseNode $n) => $o->setSampleSize($n->getObjectValue([SplitTestSampleSize::class, 'createFromDiscriminatorValue'])),
             'segmentAuthor' => fn(ParseNode $n) => $o->setSegmentAuthor($n->getObjectValue([Author::class, 'createFromDiscriminatorValue'])),
             'segmentVersion' => fn(ParseNode $n) => $o->setSegmentVersion($n->getIntegerValue()),
+            'testRecipients' => fn(ParseNode $n) => $o->setTestRecipients($n->getIntegerValue()),
             'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfObjectValues([ReviewWarning::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -144,6 +146,18 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the sampleSize property value. The size of a Split test's groups; absent for a broadcast that is no Split test or has no countable audience
+     * @return SplitTestSampleSize|null
+    */
+    public function getSampleSize(): ?SplitTestSampleSize {
+        $val = $this->getBackingStore()->get('sampleSize');
+        if (is_null($val) || $val instanceof SplitTestSampleSize) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sampleSize'");
+    }
+
+    /**
      * Gets the segmentAuthor property value. Who last changed the segment the broadcast is sent to: its author with the latest write. Absent while no segment is chosen or when nobody wrote the segment
      * @return Author|null
     */
@@ -168,7 +182,19 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain's volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
+     * Gets the testRecipients property value. Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+     * @return int|null
+    */
+    public function getTestRecipients(): ?int {
+        $val = $this->getBackingStore()->get('testRecipients');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testRecipients'");
+    }
+
+    /**
+     * Gets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain's volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap, the Provider limit and the Variants of a Split test
      * @return array<ReviewWarning>|null
     */
     public function getWarnings(): ?array {
@@ -191,8 +217,10 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeIntegerValue('recipients', $this->getRecipients());
         $writer->writeCollectionOfObjectValues('refusals', $this->getRefusals());
         $writer->writeIntegerValue('revision', $this->getRevision());
+        $writer->writeObjectValue('sampleSize', $this->getSampleSize());
         $writer->writeObjectValue('segmentAuthor', $this->getSegmentAuthor());
         $writer->writeIntegerValue('segmentVersion', $this->getSegmentVersion());
+        $writer->writeIntegerValue('testRecipients', $this->getTestRecipients());
         $writer->writeCollectionOfObjectValues('warnings', $this->getWarnings());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -254,6 +282,14 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Sets the sampleSize property value. The size of a Split test's groups; absent for a broadcast that is no Split test or has no countable audience
+     * @param SplitTestSampleSize|null $value Value to set for the sampleSize property.
+    */
+    public function setSampleSize(?SplitTestSampleSize $value): void {
+        $this->getBackingStore()->set('sampleSize', $value);
+    }
+
+    /**
      * Sets the segmentAuthor property value. Who last changed the segment the broadcast is sent to: its author with the latest write. Absent while no segment is chosen or when nobody wrote the segment
      * @param Author|null $value Value to set for the segmentAuthor property.
     */
@@ -270,7 +306,15 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain's volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
+     * Sets the testRecipients property value. Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+     * @param int|null $value Value to set for the testRecipients property.
+    */
+    public function setTestRecipients(?int $value): void {
+        $this->getBackingStore()->set('testRecipients', $value);
+    }
+
+    /**
+     * Sets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain's volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap, the Provider limit and the Variants of a Split test
      * @param array<ReviewWarning>|null $value Value to set for the warnings property.
     */
     public function setWarnings(?array $value): void {

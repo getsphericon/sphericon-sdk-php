@@ -9,6 +9,12 @@ class AuditAction extends Enum {
     public const AD_AUDIENCE_TAKE_VERSION = "ad_audience.take_version";
     public const AD_AUDIENCE_TURN_OFF = "ad_audience.turn_off";
     public const AD_AUDIENCE_LEAVE = "ad_audience.leave";
+    public const WAREHOUSE_FEED_ENABLE = "warehouse_feed.enable";
+    public const WAREHOUSE_FEED_PAUSE = "warehouse_feed.pause";
+    public const WAREHOUSE_FEED_RESUME = "warehouse_feed.resume";
+    public const WAREHOUSE_FEED_UPDATE = "warehouse_feed.update";
+    public const WAREHOUSE_FEED_TURN_OFF = "warehouse_feed.turn_off";
+    public const WAREHOUSE_FEED_START_OVER = "warehouse_feed.start_over";
     public const API_TOKEN_BOOTSTRAP = "api_token.bootstrap";
     public const CONNECTION_CONFIGURE = "connection.configure";
     public const CONNECTION_SETUP_FAILED = "connection.setup_failed";
@@ -154,6 +160,11 @@ class AuditAction extends Enum {
     public const WEBHOOK_ENDPOINT_CREATE = "webhook_endpoint.create";
     public const WEBHOOK_ENDPOINT_UPDATE = "webhook_endpoint.update";
     public const WEBHOOK_ENDPOINT_DELETE = "webhook_endpoint.delete";
+    public const AD_SPEND_IMPORT = "ad_spend.import";
+    public const AD_SPEND_DELETE = "ad_spend.delete";
+    public const AD_SPEND_ENTRY_CREATE = "ad_spend_entry.create";
+    public const AD_SPEND_ENTRY_UPDATE = "ad_spend_entry.update";
+    public const AD_SPEND_ENTRY_DELETE = "ad_spend_entry.delete";
     public const WORKSPACE_RESULT_CREATE = "workspace_result.create";
     public const WORKSPACE_RESULT_UPDATE = "workspace_result.update";
     public const WORKSPACE_RESULT_DELETE = "workspace_result.delete";

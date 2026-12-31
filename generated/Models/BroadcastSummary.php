@@ -129,9 +129,16 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
             'sendState' => fn(ParseNode $n) => $o->setSendState($n->getEnumValue(BroadcastSendState::class)),
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
             'stats' => fn(ParseNode $n) => $o->setStats($n->getObjectValue([BroadcastFigures::class, 'createFromDiscriminatorValue'])),
+            'testDuration' => fn(ParseNode $n) => $o->setTestDuration($n->getObjectValue([BroadcastSummary_testDuration::class, 'createFromDiscriminatorValue'])),
+            'testEndsAt' => fn(ParseNode $n) => $o->setTestEndsAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
+            'testRecipients' => fn(ParseNode $n) => $o->setTestRecipients($n->getIntegerValue()),
+            'testShare' => fn(ParseNode $n) => $o->setTestShare($n->getObjectValue([BroadcastSummary_testShare::class, 'createFromDiscriminatorValue'])),
             'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'unsent' => fn(ParseNode $n) => $o->setUnsent($n->getIntegerValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
+            'winnerMetric' => fn(ParseNode $n) => $o->setWinnerMetric($n->getEnumValue(WinnerMetric::class)),
+            'winnerVariantId' => fn(ParseNode $n) => $o->setWinnerVariantId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
+            'winnerVerdict' => fn(ParseNode $n) => $o->setWinnerVerdict($n->getEnumValue(WinnerVerdict::class)),
         ];
     }
 
@@ -208,7 +215,7 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the segment property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0202). Once the broadcast leaves draft it pins the segment's latest version (`segmentVersion`), which its recipients are resolved from. The name is the segment's own, current one (ADR 0316): a rename shows at once.
+     * Gets the segment property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0149). Once the broadcast leaves draft it pins the segment's latest version (`segmentVersion`), which its recipients are resolved from. The name is the segment's own, current one (ADR 0316): a rename shows at once.
      * @return SegmentRef|null
     */
     public function getSegment(): ?SegmentRef {
@@ -268,6 +275,54 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the testDuration property value. How many hours the test window stays open; null for a broadcast that was never a Split test
+     * @return BroadcastSummary_testDuration|null
+    */
+    public function getTestDuration(): ?BroadcastSummary_testDuration {
+        $val = $this->getBackingStore()->get('testDuration');
+        if (is_null($val) || $val instanceof BroadcastSummary_testDuration) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testDuration'");
+    }
+
+    /**
+     * Gets the testEndsAt property value. When the Split test's window ends: the test duration after the last message of the test share went out. Null until it did, and for a broadcast that is no Split test
+     * @return Timestamp|null
+    */
+    public function getTestEndsAt(): ?Timestamp {
+        $val = $this->getBackingStore()->get('testEndsAt');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testEndsAt'");
+    }
+
+    /**
+     * Gets the testRecipients property value. Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+     * @return int|null
+    */
+    public function getTestRecipients(): ?int {
+        $val = $this->getBackingStore()->get('testRecipients');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testRecipients'");
+    }
+
+    /**
+     * Gets the testShare property value. The percent of the audience that receives the test share; null for a broadcast that was never a Split test
+     * @return BroadcastSummary_testShare|null
+    */
+    public function getTestShare(): ?BroadcastSummary_testShare {
+        $val = $this->getBackingStore()->get('testShare');
+        if (is_null($val) || $val instanceof BroadcastSummary_testShare) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testShare'");
+    }
+
+    /**
      * Gets the topicId property value. The topic the broadcast belongs to (ADR 0276); null for none. An opt-out of it stops the broadcast's email with an opt-out of all broadcasts, and the broadcast's unsubscribe link leaves the topic. It is chosen while the broadcast is a draft and fixed with its content.
      * @return EntityId|null
     */
@@ -304,6 +359,42 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the winnerMetric property value. What the Split test's Winner is picked by; null for a broadcast that was never a Split test
+     * @return WinnerMetric|null
+    */
+    public function getWinnerMetric(): ?WinnerMetric {
+        $val = $this->getBackingStore()->get('winnerMetric');
+        if (is_null($val) || $val instanceof WinnerMetric) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'winnerMetric'");
+    }
+
+    /**
+     * Gets the winnerVariantId property value. The Variant picked as the Winner of the Split test; null while none is
+     * @return EntityId|null
+    */
+    public function getWinnerVariantId(): ?EntityId {
+        $val = $this->getBackingStore()->get('winnerVariantId');
+        if (is_null($val) || $val instanceof EntityId) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'winnerVariantId'");
+    }
+
+    /**
+     * Gets the winnerVerdict property value. How it was picked, read once; null while no Winner is
+     * @return WinnerVerdict|null
+    */
+    public function getWinnerVerdict(): ?WinnerVerdict {
+        $val = $this->getBackingStore()->get('winnerVerdict');
+        if (is_null($val) || $val instanceof WinnerVerdict) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'winnerVerdict'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -323,9 +414,16 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeEnumValue('sendState', $this->getSendState());
         $writer->writeObjectValue('sentAt', $this->getSentAt());
         $writer->writeObjectValue('stats', $this->getStats());
+        $writer->writeObjectValue('testDuration', $this->getTestDuration());
+        $writer->writeObjectValue('testEndsAt', $this->getTestEndsAt());
+        $writer->writeIntegerValue('testRecipients', $this->getTestRecipients());
+        $writer->writeObjectValue('testShare', $this->getTestShare());
         $writer->writeObjectValue('topicId', $this->getTopicId());
         $writer->writeIntegerValue('unsent', $this->getUnsent());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeEnumValue('winnerMetric', $this->getWinnerMetric());
+        $writer->writeObjectValue('winnerVariantId', $this->getWinnerVariantId());
+        $writer->writeEnumValue('winnerVerdict', $this->getWinnerVerdict());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -426,7 +524,7 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the segment property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0202). Once the broadcast leaves draft it pins the segment's latest version (`segmentVersion`), which its recipients are resolved from. The name is the segment's own, current one (ADR 0316): a rename shows at once.
+     * Sets the segment property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0149). Once the broadcast leaves draft it pins the segment's latest version (`segmentVersion`), which its recipients are resolved from. The name is the segment's own, current one (ADR 0316): a rename shows at once.
      * @param SegmentRef|null $value Value to set for the segment property.
     */
     public function setSegment(?SegmentRef $value): void {
@@ -466,6 +564,38 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Sets the testDuration property value. How many hours the test window stays open; null for a broadcast that was never a Split test
+     * @param BroadcastSummary_testDuration|null $value Value to set for the testDuration property.
+    */
+    public function setTestDuration(?BroadcastSummary_testDuration $value): void {
+        $this->getBackingStore()->set('testDuration', $value);
+    }
+
+    /**
+     * Sets the testEndsAt property value. When the Split test's window ends: the test duration after the last message of the test share went out. Null until it did, and for a broadcast that is no Split test
+     * @param Timestamp|null $value Value to set for the testEndsAt property.
+    */
+    public function setTestEndsAt(?Timestamp $value): void {
+        $this->getBackingStore()->set('testEndsAt', $value);
+    }
+
+    /**
+     * Sets the testRecipients property value. Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+     * @param int|null $value Value to set for the testRecipients property.
+    */
+    public function setTestRecipients(?int $value): void {
+        $this->getBackingStore()->set('testRecipients', $value);
+    }
+
+    /**
+     * Sets the testShare property value. The percent of the audience that receives the test share; null for a broadcast that was never a Split test
+     * @param BroadcastSummary_testShare|null $value Value to set for the testShare property.
+    */
+    public function setTestShare(?BroadcastSummary_testShare $value): void {
+        $this->getBackingStore()->set('testShare', $value);
+    }
+
+    /**
      * Sets the topicId property value. The topic the broadcast belongs to (ADR 0276); null for none. An opt-out of it stops the broadcast's email with an opt-out of all broadcasts, and the broadcast's unsubscribe link leaves the topic. It is chosen while the broadcast is a draft and fixed with its content.
      * @param EntityId|null $value Value to set for the topicId property.
     */
@@ -487,6 +617,30 @@ class BroadcastSummary implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setUpdatedAt(?DateTime $value): void {
         $this->getBackingStore()->set('updatedAt', $value);
+    }
+
+    /**
+     * Sets the winnerMetric property value. What the Split test's Winner is picked by; null for a broadcast that was never a Split test
+     * @param WinnerMetric|null $value Value to set for the winnerMetric property.
+    */
+    public function setWinnerMetric(?WinnerMetric $value): void {
+        $this->getBackingStore()->set('winnerMetric', $value);
+    }
+
+    /**
+     * Sets the winnerVariantId property value. The Variant picked as the Winner of the Split test; null while none is
+     * @param EntityId|null $value Value to set for the winnerVariantId property.
+    */
+    public function setWinnerVariantId(?EntityId $value): void {
+        $this->getBackingStore()->set('winnerVariantId', $value);
+    }
+
+    /**
+     * Sets the winnerVerdict property value. How it was picked, read once; null while no Winner is
+     * @param WinnerVerdict|null $value Value to set for the winnerVerdict property.
+    */
+    public function setWinnerVerdict(?WinnerVerdict $value): void {
+        $this->getBackingStore()->set('winnerVerdict', $value);
     }
 
 }

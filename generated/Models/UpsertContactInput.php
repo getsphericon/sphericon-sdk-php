@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`: a new address or phone another contact holds is left out,the rest of the item is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact's, and nullclears it.
+ * One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`. In either case, an email or phone another contact holdsis left out. The rest is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact's, and nullclears it.
 */
 class UpsertContactInput implements BackedModel, Parsable 
 {
@@ -129,6 +129,18 @@ class UpsertContactInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the emailVerified property value. Whether your site verified the address as the person's: `true` verifies the item's `email`,refused without one, `false` takes it back. A new address starts unverified. Ignored whenthe contact keeps another address; `false` is refused when the contact has none. No consent isrecorded
+     * @return bool|null
+    */
+    public function getEmailVerified(): ?bool {
+        $val = $this->getBackingStore()->get('emailVerified');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'emailVerified'");
+    }
+
+    /**
      * Gets the engagementTracking property value. The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
      * @return ContactEngagementTrackingInput|null
     */
@@ -154,6 +166,7 @@ class UpsertContactInput implements BackedModel, Parsable
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
             'emailConsent' => fn(ParseNode $n) => $o->setEmailConsent($n->getObjectValue([ImportedConsentEvidence::class, 'createFromDiscriminatorValue'])),
+            'emailVerified' => fn(ParseNode $n) => $o->setEmailVerified($n->getBooleanValue()),
             'engagementTracking' => fn(ParseNode $n) => $o->setEngagementTracking($n->getObjectValue([ContactEngagementTrackingInput::class, 'createFromDiscriminatorValue'])),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
@@ -296,6 +309,7 @@ class UpsertContactInput implements BackedModel, Parsable
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeObjectValue('emailConsent', $this->getEmailConsent());
+        $writer->writeBooleanValue('emailVerified', $this->getEmailVerified());
         $writer->writeObjectValue('engagementTracking', $this->getEngagementTracking());
         $writer->writeObjectValue('firstName', $this->getFirstName());
         $writer->writeObjectValue('lastName', $this->getLastName());
@@ -370,6 +384,14 @@ class UpsertContactInput implements BackedModel, Parsable
     */
     public function setEmailConsent(?ImportedConsentEvidence $value): void {
         $this->getBackingStore()->set('emailConsent', $value);
+    }
+
+    /**
+     * Sets the emailVerified property value. Whether your site verified the address as the person's: `true` verifies the item's `email`,refused without one, `false` takes it back. A new address starts unverified. Ignored whenthe contact keeps another address; `false` is refused when the contact has none. No consent isrecorded
+     * @param bool|null $value Value to set for the emailVerified property.
+    */
+    public function setEmailVerified(?bool $value): void {
+        $this->getBackingStore()->set('emailVerified', $value);
     }
 
     /**

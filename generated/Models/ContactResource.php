@@ -144,6 +144,18 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the emailVerified property value. Whether the email address is known to be the person's. It says nothing about consent
+     * @return bool|null
+    */
+    public function getEmailVerified(): ?bool {
+        $val = $this->getBackingStore()->get('emailVerified');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'emailVerified'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -157,6 +169,7 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
+            'emailVerified' => fn(ParseNode $n) => $o->setEmailVerified($n->getBooleanValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
@@ -289,6 +302,7 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeObjectValue('email', $this->getEmail());
+        $writer->writeBooleanValue('emailVerified', $this->getEmailVerified());
         $writer->writeObjectValue('firstName', $this->getFirstName());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeObjectValue('lastName', $this->getLastName());
@@ -371,6 +385,14 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setEmail(?EmailAddress $value): void {
         $this->getBackingStore()->set('email', $value);
+    }
+
+    /**
+     * Sets the emailVerified property value. Whether the email address is known to be the person's. It says nothing about consent
+     * @param bool|null $value Value to set for the emailVerified property.
+    */
+    public function setEmailVerified(?bool $value): void {
+        $this->getBackingStore()->set('emailVerified', $value);
     }
 
     /**

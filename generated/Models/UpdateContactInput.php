@@ -36,7 +36,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the avatar property value. https URL of the contact's photo
+     * Gets the avatar property value. https URL of the photo
      * @return ImageUrl|null
     */
     public function getAvatar(): ?ImageUrl {
@@ -92,7 +92,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the customFields property value. Typed custom field values keyed by the field's machine key. A new key's first value sets thefield's type: a boolean, a number, a date (an ISO string: `2026-01-15T10:00:00Z`,`2026-01-15T10:00:00` or `2026-01-15`, the last two read in the Workspace time zone) or text.Send a date without time as a `YYYY-MM-DD` string, not a JavaScript `Date`: that serializesas UTC and lands on the previous day east of UTC
+     * Gets the customFields property value. Custom field values by machine key. A new key's first value sets its type: a boolean,a number, a date (`2026-01-15T10:00:00Z`, or `2026-01-15T10:00:00` and `2026-01-15` in theWorkspace time zone) or text. Send a date without time as `YYYY-MM-DD`, not a JavaScript`Date`, which may shift the day
      * @return JsonObject|null
     */
     public function getCustomFields(): ?JsonObject {
@@ -116,6 +116,18 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the emailVerified property value. `true`: your site verified that the `email` beside it is the person's, not a consent;refused without one. `false` takes it back, refused when the contact has none. A new `email`starts unverified
+     * @return bool|null
+    */
+    public function getEmailVerified(): ?bool {
+        $val = $this->getBackingStore()->get('emailVerified');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'emailVerified'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -128,6 +140,7 @@ class UpdateContactInput implements BackedModel, Parsable
             'country' => fn(ParseNode $n) => $o->setCountry($n->getObjectValue([CountryCode::class, 'createFromDiscriminatorValue'])),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
+            'emailVerified' => fn(ParseNode $n) => $o->setEmailVerified($n->getBooleanValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getObjectValue([LocaleTag::class, 'createFromDiscriminatorValue'])),
@@ -162,7 +175,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the locale property value. BCP 47 language tag of the language the contact reads in
+     * Gets the locale property value. BCP 47 tag of the contact's language
      * @return LocaleTag|null
     */
     public function getLocale(): ?LocaleTag {
@@ -174,7 +187,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the phone property value. Phone number — an alias key, stored in E.164 (`+14155550100`). A number without a country codeis read with the contact's `country`; one that does not parse is refused on `phone`
+     * Gets the phone property value. Phone number — an alias key, stored in E.164 (`+14155550100`). Without a country code it isread with the contact's `country`; refused on `phone` if it does not parse
      * @return UpdateContactInput_phone|null
     */
     public function getPhone(): ?UpdateContactInput_phone {
@@ -198,7 +211,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the timeZone property value. IANA time zone identifier
+     * Gets the timeZone property value. IANA time zone
      * @return TimeZoneName|null
     */
     public function getTimeZone(): ?TimeZoneName {
@@ -220,6 +233,7 @@ class UpdateContactInput implements BackedModel, Parsable
         $writer->writeObjectValue('country', $this->getCountry());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeObjectValue('email', $this->getEmail());
+        $writer->writeBooleanValue('emailVerified', $this->getEmailVerified());
         $writer->writeObjectValue('firstName', $this->getFirstName());
         $writer->writeObjectValue('lastName', $this->getLastName());
         $writer->writeObjectValue('locale', $this->getLocale());
@@ -229,7 +243,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the avatar property value. https URL of the contact's photo
+     * Sets the avatar property value. https URL of the photo
      * @param ImageUrl|null $value Value to set for the avatar property.
     */
     public function setAvatar(?ImageUrl $value): void {
@@ -269,7 +283,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the customFields property value. Typed custom field values keyed by the field's machine key. A new key's first value sets thefield's type: a boolean, a number, a date (an ISO string: `2026-01-15T10:00:00Z`,`2026-01-15T10:00:00` or `2026-01-15`, the last two read in the Workspace time zone) or text.Send a date without time as a `YYYY-MM-DD` string, not a JavaScript `Date`: that serializesas UTC and lands on the previous day east of UTC
+     * Sets the customFields property value. Custom field values by machine key. A new key's first value sets its type: a boolean,a number, a date (`2026-01-15T10:00:00Z`, or `2026-01-15T10:00:00` and `2026-01-15` in theWorkspace time zone) or text. Send a date without time as `YYYY-MM-DD`, not a JavaScript`Date`, which may shift the day
      * @param JsonObject|null $value Value to set for the customFields property.
     */
     public function setCustomFields(?JsonObject $value): void {
@@ -282,6 +296,14 @@ class UpdateContactInput implements BackedModel, Parsable
     */
     public function setEmail(?EmailAddress $value): void {
         $this->getBackingStore()->set('email', $value);
+    }
+
+    /**
+     * Sets the emailVerified property value. `true`: your site verified that the `email` beside it is the person's, not a consent;refused without one. `false` takes it back, refused when the contact has none. A new `email`starts unverified
+     * @param bool|null $value Value to set for the emailVerified property.
+    */
+    public function setEmailVerified(?bool $value): void {
+        $this->getBackingStore()->set('emailVerified', $value);
     }
 
     /**
@@ -301,7 +323,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the locale property value. BCP 47 language tag of the language the contact reads in
+     * Sets the locale property value. BCP 47 tag of the contact's language
      * @param LocaleTag|null $value Value to set for the locale property.
     */
     public function setLocale(?LocaleTag $value): void {
@@ -309,7 +331,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the phone property value. Phone number — an alias key, stored in E.164 (`+14155550100`). A number without a country codeis read with the contact's `country`; one that does not parse is refused on `phone`
+     * Sets the phone property value. Phone number — an alias key, stored in E.164 (`+14155550100`). Without a country code it isread with the contact's `country`; refused on `phone` if it does not parse
      * @param UpdateContactInput_phone|null $value Value to set for the phone property.
     */
     public function setPhone(?UpdateContactInput_phone $value): void {
@@ -325,7 +347,7 @@ class UpdateContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the timeZone property value. IANA time zone identifier
+     * Sets the timeZone property value. IANA time zone
      * @param TimeZoneName|null $value Value to set for the timeZone property.
     */
     public function setTimeZone(?TimeZoneName $value): void {

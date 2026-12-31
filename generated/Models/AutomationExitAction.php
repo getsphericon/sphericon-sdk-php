@@ -14,6 +14,7 @@ class AutomationExitAction extends Enum {
     public const EMAIL_OPENED = "email.opened";
     public const EMAIL_UNSUBSCRIBED = "email.unsubscribed";
     public const EMAIL_CONFIRMED = "email.confirmed";
+    public const EMAIL_VERIFIED = "email.verified";
     public const CONTACT_TAGGED = "contact.tagged";
     public const CONTACT_UNTAGGED = "contact.untagged";
     public const CONTACT_FIELD_CHANGED = "contact.field_changed";

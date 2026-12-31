@@ -9,6 +9,7 @@ class WorkspaceResultAction extends Enum {
     public const ONSITE_FORM_SUBMITTED = "onsite_form.submitted";
     public const CONTACT_CREATED = "contact.created";
     public const EMAIL_CONFIRMED = "email.confirmed";
+    public const EMAIL_VERIFIED = "email.verified";
     public const CONTACT_TAGGED = "contact.tagged";
     public const CONTACT_UNTAGGED = "contact.untagged";
     public const CONTACT_FIELD_CHANGED = "contact.field_changed";

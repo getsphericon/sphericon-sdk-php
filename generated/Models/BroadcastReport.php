@@ -194,6 +194,7 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
             'undeliveredCount' => fn(ParseNode $n) => $o->setUndeliveredCount($n->getObjectValue([BroadcastReport_undeliveredCount::class, 'createFromDiscriminatorValue'])),
             'unsubscribedCount' => fn(ParseNode $n) => $o->setUnsubscribedCount($n->getIntegerValue()),
             'untrackedCount' => fn(ParseNode $n) => $o->setUntrackedCount($n->getIntegerValue()),
+            'variants' => fn(ParseNode $n) => $o->setVariants($n->getCollectionOfObjectValues([BroadcastVariantFigures::class, 'createFromDiscriminatorValue'])),
             'waitingByCause' => fn(ParseNode $n) => $o->setWaitingByCause($n->getCollectionOfObjectValues([DeferralCauseCount::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -493,6 +494,20 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the variants property value. The figures of each Variant of a Split test, in the Variants' order; empty for a broadcast that is no Split test
+     * @return array<BroadcastVariantFigures>|null
+    */
+    public function getVariants(): ?array {
+        $val = $this->getBackingStore()->get('variants');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, BroadcastVariantFigures::class);
+            /** @var array<BroadcastVariantFigures>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'variants'");
+    }
+
+    /**
      * Gets the waitingByCause property value. The pending recipients whose send waits now, by the cause of its latest Deferral (ADR 0178): every cause of the closed list in its order, one none waits for at zero; all zero once the broadcast is no longer sending
      * @return array<DeferralCauseCount>|null
     */
@@ -543,6 +558,7 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeObjectValue('undeliveredCount', $this->getUndeliveredCount());
         $writer->writeIntegerValue('unsubscribedCount', $this->getUnsubscribedCount());
         $writer->writeIntegerValue('untrackedCount', $this->getUntrackedCount());
+        $writer->writeCollectionOfObjectValues('variants', $this->getVariants());
         $writer->writeCollectionOfObjectValues('waitingByCause', $this->getWaitingByCause());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -817,6 +833,14 @@ class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setUntrackedCount(?int $value): void {
         $this->getBackingStore()->set('untrackedCount', $value);
+    }
+
+    /**
+     * Sets the variants property value. The figures of each Variant of a Split test, in the Variants' order; empty for a broadcast that is no Split test
+     * @param array<BroadcastVariantFigures>|null $value Value to set for the variants property.
+    */
+    public function setVariants(?array $value): void {
+        $this->getBackingStore()->set('variants', $value);
     }
 
     /**

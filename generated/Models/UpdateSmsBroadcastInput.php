@@ -54,8 +54,11 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
             'integrationId' => fn(ParseNode $n) => $o->setIntegrationId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'segmentId' => fn(ParseNode $n) => $o->setSegmentId($n->getStringValue()),
+            'testDuration' => fn(ParseNode $n) => $o->setTestDuration($n->getObjectValue([SplitTestHours::class, 'createFromDiscriminatorValue'])),
+            'testShare' => fn(ParseNode $n) => $o->setTestShare($n->getObjectValue([SplitTestShare::class, 'createFromDiscriminatorValue'])),
             'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'variants' => fn(ParseNode $n) => $o->setVariants($n->getCollectionOfObjectValues([UpdateSmsBroadcastVariantInput::class, 'createFromDiscriminatorValue'])),
+            'winnerMetric' => fn(ParseNode $n) => $o->setWinnerMetric($n->getEnumValue(WinnerMetric::class)),
         ];
     }
 
@@ -96,6 +99,30 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @return SplitTestHours|null
+    */
+    public function getTestDuration(): ?SplitTestHours {
+        $val = $this->getBackingStore()->get('testDuration');
+        if (is_null($val) || $val instanceof SplitTestHours) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testDuration'");
+    }
+
+    /**
+     * Gets the testShare property value. Test share %, default 20
+     * @return SplitTestShare|null
+    */
+    public function getTestShare(): ?SplitTestShare {
+        $val = $this->getBackingStore()->get('testShare');
+        if (is_null($val) || $val instanceof SplitTestShare) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'testShare'");
+    }
+
+    /**
      * Gets the topicId property value. The topic the broadcast belongs to (ADR 0276), chosen while it is a draft; null removes it, omitted keeps it. An unknown or archived topic is refused with 400; the stored one written again is kept.
      * @return EntityId|null
     */
@@ -108,7 +135,7 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the variants property value. What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+     * Gets the variants property value. Its content: one Variant, or up to 8 to split test; an omitted field of it keeps its value. Omitted keeps the content.
      * @return array<UpdateSmsBroadcastVariantInput>|null
     */
     public function getVariants(): ?array {
@@ -122,6 +149,18 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the winnerMetric property value. Default click_rate
+     * @return WinnerMetric|null
+    */
+    public function getWinnerMetric(): ?WinnerMetric {
+        $val = $this->getBackingStore()->get('winnerMetric');
+        if (is_null($val) || $val instanceof WinnerMetric) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'winnerMetric'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -129,8 +168,11 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
         $writer->writeObjectValue('integrationId', $this->getIntegrationId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('segmentId', $this->getSegmentId());
+        $writer->writeObjectValue('testDuration', $this->getTestDuration());
+        $writer->writeObjectValue('testShare', $this->getTestShare());
         $writer->writeObjectValue('topicId', $this->getTopicId());
         $writer->writeCollectionOfObjectValues('variants', $this->getVariants());
+        $writer->writeEnumValue('winnerMetric', $this->getWinnerMetric());
     }
 
     /**
@@ -166,6 +208,22 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
+     * Sets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @param SplitTestHours|null $value Value to set for the testDuration property.
+    */
+    public function setTestDuration(?SplitTestHours $value): void {
+        $this->getBackingStore()->set('testDuration', $value);
+    }
+
+    /**
+     * Sets the testShare property value. Test share %, default 20
+     * @param SplitTestShare|null $value Value to set for the testShare property.
+    */
+    public function setTestShare(?SplitTestShare $value): void {
+        $this->getBackingStore()->set('testShare', $value);
+    }
+
+    /**
      * Sets the topicId property value. The topic the broadcast belongs to (ADR 0276), chosen while it is a draft; null removes it, omitted keeps it. An unknown or archived topic is refused with 400; the stored one written again is kept.
      * @param EntityId|null $value Value to set for the topicId property.
     */
@@ -174,11 +232,19 @@ class UpdateSmsBroadcastInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the variants property value. What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+     * Sets the variants property value. Its content: one Variant, or up to 8 to split test; an omitted field of it keeps its value. Omitted keeps the content.
      * @param array<UpdateSmsBroadcastVariantInput>|null $value Value to set for the variants property.
     */
     public function setVariants(?array $value): void {
         $this->getBackingStore()->set('variants', $value);
+    }
+
+    /**
+     * Sets the winnerMetric property value. Default click_rate
+     * @param WinnerMetric|null $value Value to set for the winnerMetric property.
+    */
+    public function setWinnerMetric(?WinnerMetric $value): void {
+        $this->getBackingStore()->set('winnerMetric', $value);
     }
 
 }

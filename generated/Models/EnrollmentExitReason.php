@@ -9,6 +9,5 @@ class EnrollmentExitReason extends Enum {
     public const DEACTIVATED = "deactivated";
     public const DIRECT = "direct";
     public const TELEGRAM_LINK = "telegram_link";
-    public const REPLY = "reply";
     public const MERGED = "merged";
 }

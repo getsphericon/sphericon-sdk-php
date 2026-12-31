@@ -70,7 +70,7 @@ class UpdateSmsBroadcastVariantInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the id property value. The id of the Variant to write; omitted is the Broadcast's one Variant. An id the Broadcast has no Variant of is refused with 400.
+     * Gets the id property value. The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one. An id the Broadcast has no Variant of is refused with 400.
      * @return string|null
     */
     public function getId(): ?string {
@@ -133,7 +133,7 @@ class UpdateSmsBroadcastVariantInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the id property value. The id of the Variant to write; omitted is the Broadcast's one Variant. An id the Broadcast has no Variant of is refused with 400.
+     * Sets the id property value. The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one. An id the Broadcast has no Variant of is refused with 400.
      * @param string|null $value Value to set for the id property.
     */
     public function setId(?string $value): void {

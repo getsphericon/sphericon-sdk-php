@@ -96,6 +96,8 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
             'perDay' => fn(ParseNode $n) => $o->setPerDay($n->getIntegerValue()),
             'recipients' => fn(ParseNode $n) => $o->setRecipients($n->getIntegerValue()),
             'sendingDomain' => fn(ParseNode $n) => $o->setSendingDomain($n->getStringValue()),
+            'smallAudience' => fn(ParseNode $n) => $o->setSmallAudience($n->getIntegerValue()),
+            'variants' => fn(ParseNode $n) => $o->setVariants($n->getIntegerValue()),
         ];
     }
 
@@ -124,7 +126,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
+     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`, `split_test_variants`)
      * @return int|null
     */
     public function getRecipients(): ?int {
@@ -148,6 +150,30 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the smallAudience property value. The recipients under which so many Variants are warned of (`split_test_variants`)
+     * @return int|null
+    */
+    public function getSmallAudience(): ?int {
+        $val = $this->getBackingStore()->get('smallAudience');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'smallAudience'");
+    }
+
+    /**
+     * Gets the variants property value. How many Variants the broadcast has (`split_test_variants`)
+     * @return int|null
+    */
+    public function getVariants(): ?int {
+        $val = $this->getBackingStore()->get('variants');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'variants'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -158,6 +184,8 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
         $writer->writeIntegerValue('perDay', $this->getPerDay());
         $writer->writeIntegerValue('recipients', $this->getRecipients());
         $writer->writeStringValue('sendingDomain', $this->getSendingDomain());
+        $writer->writeIntegerValue('smallAudience', $this->getSmallAudience());
+        $writer->writeIntegerValue('variants', $this->getVariants());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -210,7 +238,7 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
+     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`, `split_test_variants`)
      * @param int|null $value Value to set for the recipients property.
     */
     public function setRecipients(?int $value): void {
@@ -223,6 +251,22 @@ class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function setSendingDomain(?string $value): void {
         $this->getBackingStore()->set('sendingDomain', $value);
+    }
+
+    /**
+     * Sets the smallAudience property value. The recipients under which so many Variants are warned of (`split_test_variants`)
+     * @param int|null $value Value to set for the smallAudience property.
+    */
+    public function setSmallAudience(?int $value): void {
+        $this->getBackingStore()->set('smallAudience', $value);
+    }
+
+    /**
+     * Sets the variants property value. How many Variants the broadcast has (`split_test_variants`)
+     * @param int|null $value Value to set for the variants property.
+    */
+    public function setVariants(?int $value): void {
+        $this->getBackingStore()->set('variants', $value);
     }
 
 }

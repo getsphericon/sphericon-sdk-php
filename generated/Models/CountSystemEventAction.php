@@ -9,6 +9,7 @@ class CountSystemEventAction extends Enum {
     public const ONSITE_FORM_CLOSED = "onsite_form.closed";
     public const ONSITE_FORM_CLICKED = "onsite_form.clicked";
     public const ONSITE_FORM_SUBMITTED = "onsite_form.submitted";
+    public const VISIT_STARTED = "visit.started";
     public const CONTACT_CREATED = "contact.created";
     public const MESSAGE_CLICKED = "message.clicked";
     public const MESSAGE_SENT = "message.sent";
@@ -24,6 +25,7 @@ class CountSystemEventAction extends Enum {
     public const EMAIL_BOUNCED = "email.bounced";
     public const EMAIL_COMPLAINED = "email.complained";
     public const EMAIL_CONFIRMED = "email.confirmed";
+    public const EMAIL_VERIFIED = "email.verified";
     public const CONTACT_TAGGED = "contact.tagged";
     public const CONTACT_UNTAGGED = "contact.untagged";
     public const CONTACT_FIELD_CHANGED = "contact.field_changed";

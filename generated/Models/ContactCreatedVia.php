@@ -4,7 +4,7 @@ namespace Sphericon\Generated\Models;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class ContactExportSource extends Enum {
+class ContactCreatedVia extends Enum {
     public const MANUAL = "manual";
     public const API = "api";
     public const TRACKER = "tracker";

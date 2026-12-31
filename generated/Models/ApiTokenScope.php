@@ -5,6 +5,8 @@ namespace Sphericon\Generated\Models;
 use Microsoft\Kiota\Abstractions\Enum;
 
 class ApiTokenScope extends Enum {
+    public const AD_SPEND_READ = "ad_spend:read";
+    public const AD_SPEND_WRITE = "ad_spend:write";
     public const ANALYTICS_READ = "analytics:read";
     public const ATTENTION_READ = "attention:read";
     public const CONTACTS_READ = "contacts:read";
