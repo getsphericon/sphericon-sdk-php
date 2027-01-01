@@ -1,7 +1,7 @@
 min_version = "2026.12.23"
 
 [tools]
-arbitre = "3.2.0"
+arbitre = "3.3.0"
 
 [tasks.test]
 description = "Check the workflows, build the package and run the tests"
