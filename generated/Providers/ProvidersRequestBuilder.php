@@ -31,7 +31,7 @@ class ProvidersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the console.
+     * Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the app.
      * @param ProvidersRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ProviderCatalogList|null>
      * @throws Exception
@@ -46,7 +46,7 @@ class ProvidersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the console.
+     * Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the app.
      * @param ProvidersRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

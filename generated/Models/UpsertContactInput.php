@@ -117,7 +117,7 @@ class UpsertContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Gets the emailConsent property value. The evidence of the email consent the contact's address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does, which a workspacerequiring confirmed opt-in needs to mail it. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
+     * Gets the emailConsent property value. The evidence of the email consent the contact's address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does. It verifiesno address: that is `emailVerified`. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
      * @return ImportedConsentEvidence|null
     */
     public function getEmailConsent(): ?ImportedConsentEvidence {
@@ -379,7 +379,7 @@ class UpsertContactInput implements BackedModel, Parsable
     }
 
     /**
-     * Sets the emailConsent property value. The evidence of the email consent the contact's address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does, which a workspacerequiring confirmed opt-in needs to mail it. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
+     * Sets the emailConsent property value. The evidence of the email consent the contact's address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does. It verifiesno address: that is `emailVerified`. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
      * @param ImportedConsentEvidence|null $value Value to set for the emailConsent property.
     */
     public function setEmailConsent(?ImportedConsentEvidence $value): void {

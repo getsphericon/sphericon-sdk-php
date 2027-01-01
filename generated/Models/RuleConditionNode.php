@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes AttributeLeaf, BirthdayLeaf, ChannelStateLeaf, CustomFieldLeaf, EngagementTrackingLeaf, EventLeaf, OrderLeaf, RuleCondition, RulePropertyLeaf, TagLeaf
+ * Composed type wrapper for classes AttributeLeaf, BirthdayLeaf, ChannelStateLeaf, CustomFieldLeaf, EngagementTrackingLeaf, EventLeaf, OrderLeaf, RuleCondition, RulePropertyLeaf, SourceDetailLeaf, SourceLeaf, TagLeaf
 */
 class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -55,6 +55,10 @@ class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
                 $result->setRuleCondition(new RuleCondition());
             } else if ('property' === $mappingValue) {
                 $result->setRulePropertyLeaf(new RulePropertyLeaf());
+            } else if ('sourceDetail' === $mappingValue) {
+                $result->setSourceDetailLeaf(new SourceDetailLeaf());
+            } else if ('source' === $mappingValue) {
+                $result->setSourceLeaf(new SourceLeaf());
             } else if ('tag' === $mappingValue) {
                 $result->setTagLeaf(new TagLeaf());
             }
@@ -165,6 +169,10 @@ class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
             return $this->getRuleCondition()->getFieldDeserializers();
         } else if ($this->getRulePropertyLeaf() !== null) {
             return $this->getRulePropertyLeaf()->getFieldDeserializers();
+        } else if ($this->getSourceDetailLeaf() !== null) {
+            return $this->getSourceDetailLeaf()->getFieldDeserializers();
+        } else if ($this->getSourceLeaf() !== null) {
+            return $this->getSourceLeaf()->getFieldDeserializers();
         } else if ($this->getTagLeaf() !== null) {
             return $this->getTagLeaf()->getFieldDeserializers();
         }
@@ -208,6 +216,30 @@ class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
     }
 
     /**
+     * Gets the SourceDetailLeaf property value. Composed type representation for type SourceDetailLeaf
+     * @return SourceDetailLeaf|null
+    */
+    public function getSourceDetailLeaf(): ?SourceDetailLeaf {
+        $val = $this->getBackingStore()->get('sourceDetailLeaf');
+        if (is_null($val) || $val instanceof SourceDetailLeaf) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceDetailLeaf'");
+    }
+
+    /**
+     * Gets the SourceLeaf property value. Composed type representation for type SourceLeaf
+     * @return SourceLeaf|null
+    */
+    public function getSourceLeaf(): ?SourceLeaf {
+        $val = $this->getBackingStore()->get('sourceLeaf');
+        if (is_null($val) || $val instanceof SourceLeaf) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceLeaf'");
+    }
+
+    /**
      * Gets the TagLeaf property value. Composed type representation for type TagLeaf
      * @return TagLeaf|null
     */
@@ -242,6 +274,10 @@ class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
             $writer->writeObjectValue(null, $this->getRuleCondition());
         } else if ($this->getRulePropertyLeaf() !== null) {
             $writer->writeObjectValue(null, $this->getRulePropertyLeaf());
+        } else if ($this->getSourceDetailLeaf() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceDetailLeaf());
+        } else if ($this->getSourceLeaf() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceLeaf());
         } else if ($this->getTagLeaf() !== null) {
             $writer->writeObjectValue(null, $this->getTagLeaf());
         }
@@ -325,6 +361,22 @@ class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
     */
     public function setRulePropertyLeaf(?RulePropertyLeaf $value): void {
         $this->getBackingStore()->set('rulePropertyLeaf', $value);
+    }
+
+    /**
+     * Sets the SourceDetailLeaf property value. Composed type representation for type SourceDetailLeaf
+     * @param SourceDetailLeaf|null $value Value to set for the SourceDetailLeaf property.
+    */
+    public function setSourceDetailLeaf(?SourceDetailLeaf $value): void {
+        $this->getBackingStore()->set('sourceDetailLeaf', $value);
+    }
+
+    /**
+     * Sets the SourceLeaf property value. Composed type representation for type SourceLeaf
+     * @param SourceLeaf|null $value Value to set for the SourceLeaf property.
+    */
+    public function setSourceLeaf(?SourceLeaf $value): void {
+        $this->getBackingStore()->set('sourceLeaf', $value);
     }
 
     /**

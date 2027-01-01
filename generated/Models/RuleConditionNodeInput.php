@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes AttributeLeafInput, BirthdayLeafInput, ChannelStateLeafInput, CustomFieldLeafInput, EngagementTrackingLeafInput, EventLeafInput, OrderLeafInput, RuleConditionInput, RulePropertyLeafInput, TagLeafInput
+ * Composed type wrapper for classes AttributeLeafInput, BirthdayLeafInput, ChannelStateLeafInput, CustomFieldLeafInput, EngagementTrackingLeafInput, EventLeafInput, OrderLeafInput, RuleConditionInput, RulePropertyLeafInput, SourceDetailLeafInput, SourceLeafInput, TagLeafInput
 */
 class RuleConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -55,6 +55,10 @@ class RuleConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsab
                 $result->setRuleConditionInput(new RuleConditionInput());
             } else if ('property' === $mappingValue) {
                 $result->setRulePropertyLeafInput(new RulePropertyLeafInput());
+            } else if ('sourceDetail' === $mappingValue) {
+                $result->setSourceDetailLeafInput(new SourceDetailLeafInput());
+            } else if ('source' === $mappingValue) {
+                $result->setSourceLeafInput(new SourceLeafInput());
             } else if ('tag' === $mappingValue) {
                 $result->setTagLeafInput(new TagLeafInput());
             }
@@ -165,6 +169,10 @@ class RuleConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsab
             return $this->getRuleConditionInput()->getFieldDeserializers();
         } else if ($this->getRulePropertyLeafInput() !== null) {
             return $this->getRulePropertyLeafInput()->getFieldDeserializers();
+        } else if ($this->getSourceDetailLeafInput() !== null) {
+            return $this->getSourceDetailLeafInput()->getFieldDeserializers();
+        } else if ($this->getSourceLeafInput() !== null) {
+            return $this->getSourceLeafInput()->getFieldDeserializers();
         } else if ($this->getTagLeafInput() !== null) {
             return $this->getTagLeafInput()->getFieldDeserializers();
         }
@@ -208,6 +216,30 @@ class RuleConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsab
     }
 
     /**
+     * Gets the SourceDetailLeafInput property value. Composed type representation for type SourceDetailLeafInput
+     * @return SourceDetailLeafInput|null
+    */
+    public function getSourceDetailLeafInput(): ?SourceDetailLeafInput {
+        $val = $this->getBackingStore()->get('sourceDetailLeafInput');
+        if (is_null($val) || $val instanceof SourceDetailLeafInput) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceDetailLeafInput'");
+    }
+
+    /**
+     * Gets the SourceLeafInput property value. Composed type representation for type SourceLeafInput
+     * @return SourceLeafInput|null
+    */
+    public function getSourceLeafInput(): ?SourceLeafInput {
+        $val = $this->getBackingStore()->get('sourceLeafInput');
+        if (is_null($val) || $val instanceof SourceLeafInput) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceLeafInput'");
+    }
+
+    /**
      * Gets the TagLeafInput property value. Composed type representation for type TagLeafInput
      * @return TagLeafInput|null
     */
@@ -242,6 +274,10 @@ class RuleConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsab
             $writer->writeObjectValue(null, $this->getRuleConditionInput());
         } else if ($this->getRulePropertyLeafInput() !== null) {
             $writer->writeObjectValue(null, $this->getRulePropertyLeafInput());
+        } else if ($this->getSourceDetailLeafInput() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceDetailLeafInput());
+        } else if ($this->getSourceLeafInput() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceLeafInput());
         } else if ($this->getTagLeafInput() !== null) {
             $writer->writeObjectValue(null, $this->getTagLeafInput());
         }
@@ -325,6 +361,22 @@ class RuleConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsab
     */
     public function setRulePropertyLeafInput(?RulePropertyLeafInput $value): void {
         $this->getBackingStore()->set('rulePropertyLeafInput', $value);
+    }
+
+    /**
+     * Sets the SourceDetailLeafInput property value. Composed type representation for type SourceDetailLeafInput
+     * @param SourceDetailLeafInput|null $value Value to set for the SourceDetailLeafInput property.
+    */
+    public function setSourceDetailLeafInput(?SourceDetailLeafInput $value): void {
+        $this->getBackingStore()->set('sourceDetailLeafInput', $value);
+    }
+
+    /**
+     * Sets the SourceLeafInput property value. Composed type representation for type SourceLeafInput
+     * @param SourceLeafInput|null $value Value to set for the SourceLeafInput property.
+    */
+    public function setSourceLeafInput(?SourceLeafInput $value): void {
+        $this->getBackingStore()->set('sourceLeafInput', $value);
     }
 
     /**

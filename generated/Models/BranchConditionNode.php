@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes AttributeLeaf, BirthdayLeaf, BranchCondition, BranchPropertyLeaf, ChannelStateLeaf, CustomFieldLeaf, EngagementTrackingLeaf, EventLeaf, OrderLeaf, StepMessageLeaf, TagLeaf
+ * Composed type wrapper for classes AttributeLeaf, BirthdayLeaf, BranchCondition, BranchPropertyLeaf, ChannelStateLeaf, CustomFieldLeaf, EngagementTrackingLeaf, EventLeaf, OrderLeaf, SourceDetailLeaf, SourceLeaf, StepMessageLeaf, TagLeaf
 */
 class BranchConditionNode implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -55,6 +55,10 @@ class BranchConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
                 $result->setEventLeaf(new EventLeaf());
             } else if ('order' === $mappingValue) {
                 $result->setOrderLeaf(new OrderLeaf());
+            } else if ('sourceDetail' === $mappingValue) {
+                $result->setSourceDetailLeaf(new SourceDetailLeaf());
+            } else if ('source' === $mappingValue) {
+                $result->setSourceLeaf(new SourceLeaf());
             } else if ('stepMessage' === $mappingValue) {
                 $result->setStepMessageLeaf(new StepMessageLeaf());
             } else if ('tag' === $mappingValue) {
@@ -191,6 +195,10 @@ class BranchConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
             return $this->getEventLeaf()->getFieldDeserializers();
         } else if ($this->getOrderLeaf() !== null) {
             return $this->getOrderLeaf()->getFieldDeserializers();
+        } else if ($this->getSourceDetailLeaf() !== null) {
+            return $this->getSourceDetailLeaf()->getFieldDeserializers();
+        } else if ($this->getSourceLeaf() !== null) {
+            return $this->getSourceLeaf()->getFieldDeserializers();
         } else if ($this->getStepMessageLeaf() !== null) {
             return $this->getStepMessageLeaf()->getFieldDeserializers();
         } else if ($this->getTagLeaf() !== null) {
@@ -209,6 +217,30 @@ class BranchConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'orderLeaf'");
+    }
+
+    /**
+     * Gets the SourceDetailLeaf property value. Composed type representation for type SourceDetailLeaf
+     * @return SourceDetailLeaf|null
+    */
+    public function getSourceDetailLeaf(): ?SourceDetailLeaf {
+        $val = $this->getBackingStore()->get('sourceDetailLeaf');
+        if (is_null($val) || $val instanceof SourceDetailLeaf) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceDetailLeaf'");
+    }
+
+    /**
+     * Gets the SourceLeaf property value. Composed type representation for type SourceLeaf
+     * @return SourceLeaf|null
+    */
+    public function getSourceLeaf(): ?SourceLeaf {
+        $val = $this->getBackingStore()->get('sourceLeaf');
+        if (is_null($val) || $val instanceof SourceLeaf) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceLeaf'");
     }
 
     /**
@@ -258,6 +290,10 @@ class BranchConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
             $writer->writeObjectValue(null, $this->getEventLeaf());
         } else if ($this->getOrderLeaf() !== null) {
             $writer->writeObjectValue(null, $this->getOrderLeaf());
+        } else if ($this->getSourceDetailLeaf() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceDetailLeaf());
+        } else if ($this->getSourceLeaf() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceLeaf());
         } else if ($this->getStepMessageLeaf() !== null) {
             $writer->writeObjectValue(null, $this->getStepMessageLeaf());
         } else if ($this->getTagLeaf() !== null) {
@@ -343,6 +379,22 @@ class BranchConditionNode implements BackedModel, ComposedTypeWrapper, Parsable
     */
     public function setOrderLeaf(?OrderLeaf $value): void {
         $this->getBackingStore()->set('orderLeaf', $value);
+    }
+
+    /**
+     * Sets the SourceDetailLeaf property value. Composed type representation for type SourceDetailLeaf
+     * @param SourceDetailLeaf|null $value Value to set for the SourceDetailLeaf property.
+    */
+    public function setSourceDetailLeaf(?SourceDetailLeaf $value): void {
+        $this->getBackingStore()->set('sourceDetailLeaf', $value);
+    }
+
+    /**
+     * Sets the SourceLeaf property value. Composed type representation for type SourceLeaf
+     * @param SourceLeaf|null $value Value to set for the SourceLeaf property.
+    */
+    public function setSourceLeaf(?SourceLeaf $value): void {
+        $this->getBackingStore()->set('sourceLeaf', $value);
     }
 
     /**

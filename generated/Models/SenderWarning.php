@@ -59,7 +59,7 @@ class SenderWarning implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the code property value. What a check or a sender's setting found wrong, from a closed set the console words itself from the code and the title of the property.
+     * Gets the code property value. What a check or a sender's setting found wrong, from a closed set the app's page words itself from the code and the title of the property.
      * @return SenderWarningCode|null
     */
     public function getCode(): ?SenderWarningCode {
@@ -121,7 +121,7 @@ class SenderWarning implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the code property value. What a check or a sender's setting found wrong, from a closed set the console words itself from the code and the title of the property.
+     * Sets the code property value. What a check or a sender's setting found wrong, from a closed set the app's page words itself from the code and the title of the property.
      * @param SenderWarningCode|null $value Value to set for the code property.
     */
     public function setCode(?SenderWarningCode $value): void {

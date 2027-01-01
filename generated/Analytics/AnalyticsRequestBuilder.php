@@ -4,6 +4,8 @@ namespace Sphericon\Generated\Analytics;
 
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
+use Sphericon\Generated\Analytics\AdLinks\AdLinksRequestBuilder;
+use Sphericon\Generated\Analytics\Campaigns\CampaignsRequestBuilder;
 use Sphericon\Generated\Analytics\Overview\OverviewRequestBuilder;
 
 /**
@@ -11,6 +13,20 @@ use Sphericon\Generated\Analytics\Overview\OverviewRequestBuilder;
 */
 class AnalyticsRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The adLinks property
+    */
+    public function adLinks(): AdLinksRequestBuilder {
+        return new AdLinksRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The campaigns property
+    */
+    public function campaigns(): CampaignsRequestBuilder {
+        return new CampaignsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The overview property
     */

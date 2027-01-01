@@ -124,6 +124,8 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
             'confirmations' => fn(ParseNode $n) => $o->setConfirmations($n->getCollectionOfObjectValues([ContactExportConfirmation::class, 'createFromDiscriminatorValue'])),
             'contact' => fn(ParseNode $n) => $o->setContact($n->getObjectValue([ContactExportContact::class, 'createFromDiscriminatorValue'])),
             'events' => fn(ParseNode $n) => $o->setEvents($n->getCollectionOfObjectValues([ContactExportEvent::class, 'createFromDiscriminatorValue'])),
+            'firstSource' => fn(ParseNode $n) => $o->setFirstSource($n->getObjectValue([ContactSource::class, 'createFromDiscriminatorValue'])),
+            'lastSource' => fn(ParseNode $n) => $o->setLastSource($n->getObjectValue([ContactSource::class, 'createFromDiscriminatorValue'])),
             'outboundMessages' => fn(ParseNode $n) => $o->setOutboundMessages($n->getCollectionOfObjectValues([ContactExportOutboundMessage::class, 'createFromDiscriminatorValue'])),
             'suppressions' => fn(ParseNode $n) => $o->setSuppressions($n->getCollectionOfObjectValues([ContactExportSuppression::class, 'createFromDiscriminatorValue'])),
             'tags' => fn(ParseNode $n) => $o->setTags($n->getCollectionOfObjectValues([ContactExportTag::class, 'createFromDiscriminatorValue'])),
@@ -131,6 +133,30 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
             'visitors' => fn(ParseNode $n) => $o->setVisitors($n->getCollectionOfObjectValues([ContactExportVisitor::class, 'createFromDiscriminatorValue'])),
             'whatsappUserIds' => fn(ParseNode $n) => $o->setWhatsappUserIds($n->getCollectionOfObjectValues([ContactExportWhatsappUserId::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the firstSource property value. What brought the person first; `null` when it is unknown
+     * @return ContactSource|null
+    */
+    public function getFirstSource(): ?ContactSource {
+        $val = $this->getBackingStore()->get('firstSource');
+        if (is_null($val) || $val instanceof ContactSource) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'firstSource'");
+    }
+
+    /**
+     * Gets the lastSource property value. What brought the person last, a direct visit only when there is nothing else; `null` when it is unknown
+     * @return ContactSource|null
+    */
+    public function getLastSource(): ?ContactSource {
+        $val = $this->getBackingStore()->get('lastSource');
+        if (is_null($val) || $val instanceof ContactSource) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastSource'");
     }
 
     /**
@@ -226,6 +252,8 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
         $writer->writeCollectionOfObjectValues('confirmations', $this->getConfirmations());
         $writer->writeObjectValue('contact', $this->getContact());
         $writer->writeCollectionOfObjectValues('events', $this->getEvents());
+        $writer->writeObjectValue('firstSource', $this->getFirstSource());
+        $writer->writeObjectValue('lastSource', $this->getLastSource());
         $writer->writeCollectionOfObjectValues('outboundMessages', $this->getOutboundMessages());
         $writer->writeCollectionOfObjectValues('suppressions', $this->getSuppressions());
         $writer->writeCollectionOfObjectValues('tags', $this->getTags());
@@ -281,6 +309,22 @@ class ContactExportDocument implements AdditionalDataHolder, BackedModel, Parsab
     */
     public function setEvents(?array $value): void {
         $this->getBackingStore()->set('events', $value);
+    }
+
+    /**
+     * Sets the firstSource property value. What brought the person first; `null` when it is unknown
+     * @param ContactSource|null $value Value to set for the firstSource property.
+    */
+    public function setFirstSource(?ContactSource $value): void {
+        $this->getBackingStore()->set('firstSource', $value);
+    }
+
+    /**
+     * Sets the lastSource property value. What brought the person last, a direct visit only when there is nothing else; `null` when it is unknown
+     * @param ContactSource|null $value Value to set for the lastSource property.
+    */
+    public function setLastSource(?ContactSource $value): void {
+        $this->getBackingStore()->set('lastSource', $value);
     }
 
     /**

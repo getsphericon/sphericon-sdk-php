@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * One person of the Organization: everything they have in it, and nothing of another. A row with no`userId`, `organizationRole`, `memberships` or `invitations` is an address invited as a Billingmember, a role the console alone gives
+ * One person of the Organization: everything they have in it, and nothing of another. A row with no`userId`, `organizationRole`, `memberships` or `invitations` is an address invited as a Billingmember, a role the app alone gives
 */
 class OrganizationPersonResource implements AdditionalDataHolder, BackedModel, Parsable 
 {

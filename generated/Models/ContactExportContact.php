@@ -168,6 +168,18 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the emailVerifiedCaptured property value. Whether the person confirmed it through a link of a Captured message: it then counts only for sends that a Test inbox captures
+     * @return bool|null
+    */
+    public function getEmailVerifiedCaptured(): ?bool {
+        $val = $this->getBackingStore()->get('emailVerifiedCaptured');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'emailVerifiedCaptured'");
+    }
+
+    /**
      * Gets the emailVerifiedVia property value. How the email address was verified; null while it is not
      * @return EmailVerifiedVia|null
     */
@@ -195,6 +207,7 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([JsonObject::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ContactExportContact_email::class, 'createFromDiscriminatorValue'])),
             'emailVerifiedAt' => fn(ParseNode $n) => $o->setEmailVerifiedAt($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
+            'emailVerifiedCaptured' => fn(ParseNode $n) => $o->setEmailVerifiedCaptured($n->getBooleanValue()),
             'emailVerifiedVia' => fn(ParseNode $n) => $o->setEmailVerifiedVia($n->getEnumValue(EmailVerifiedVia::class)),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getObjectValue([ContactExportContact_firstName::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -317,6 +330,7 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeObjectValue('emailVerifiedAt', $this->getEmailVerifiedAt());
+        $writer->writeBooleanValue('emailVerifiedCaptured', $this->getEmailVerifiedCaptured());
         $writer->writeEnumValue('emailVerifiedVia', $this->getEmailVerifiedVia());
         $writer->writeObjectValue('firstName', $this->getFirstName());
         $writer->writeStringValue('id', $this->getId());
@@ -415,6 +429,14 @@ class ContactExportContact implements AdditionalDataHolder, BackedModel, Parsabl
     */
     public function setEmailVerifiedAt(?Timestamp $value): void {
         $this->getBackingStore()->set('emailVerifiedAt', $value);
+    }
+
+    /**
+     * Sets the emailVerifiedCaptured property value. Whether the person confirmed it through a link of a Captured message: it then counts only for sends that a Test inbox captures
+     * @param bool|null $value Value to set for the emailVerifiedCaptured property.
+    */
+    public function setEmailVerifiedCaptured(?bool $value): void {
+        $this->getBackingStore()->set('emailVerifiedCaptured', $value);
     }
 
     /**

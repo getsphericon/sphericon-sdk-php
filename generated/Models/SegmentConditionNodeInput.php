@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Store\BackingStore;
 use Microsoft\Kiota\Abstractions\Store\BackingStoreFactorySingleton;
 
 /**
- * Composed type wrapper for classes AttributeLeafInput, BirthdayLeafInput, ChannelStateLeafInput, CustomFieldLeafInput, EngagementTrackingLeafInput, EventLeafInput, OrderLeafInput, SegmentConditionInput, TagLeafInput
+ * Composed type wrapper for classes AttributeLeafInput, BirthdayLeafInput, ChannelStateLeafInput, CustomFieldLeafInput, EngagementTrackingLeafInput, EventLeafInput, OrderLeafInput, SegmentConditionInput, SourceDetailLeafInput, SourceLeafInput, TagLeafInput
 */
 class SegmentConditionNodeInput implements BackedModel, ComposedTypeWrapper, Parsable 
 {
@@ -53,6 +53,10 @@ class SegmentConditionNodeInput implements BackedModel, ComposedTypeWrapper, Par
                 $result->setOrderLeafInput(new OrderLeafInput());
             } else if ('group' === $mappingValue) {
                 $result->setSegmentConditionInput(new SegmentConditionInput());
+            } else if ('sourceDetail' === $mappingValue) {
+                $result->setSourceDetailLeafInput(new SourceDetailLeafInput());
+            } else if ('source' === $mappingValue) {
+                $result->setSourceLeafInput(new SourceLeafInput());
             } else if ('tag' === $mappingValue) {
                 $result->setTagLeafInput(new TagLeafInput());
             }
@@ -161,6 +165,10 @@ class SegmentConditionNodeInput implements BackedModel, ComposedTypeWrapper, Par
             return $this->getOrderLeafInput()->getFieldDeserializers();
         } else if ($this->getSegmentConditionInput() !== null) {
             return $this->getSegmentConditionInput()->getFieldDeserializers();
+        } else if ($this->getSourceDetailLeafInput() !== null) {
+            return $this->getSourceDetailLeafInput()->getFieldDeserializers();
+        } else if ($this->getSourceLeafInput() !== null) {
+            return $this->getSourceLeafInput()->getFieldDeserializers();
         } else if ($this->getTagLeafInput() !== null) {
             return $this->getTagLeafInput()->getFieldDeserializers();
         }
@@ -189,6 +197,30 @@ class SegmentConditionNodeInput implements BackedModel, ComposedTypeWrapper, Par
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'segmentConditionInput'");
+    }
+
+    /**
+     * Gets the SourceDetailLeafInput property value. Composed type representation for type SourceDetailLeafInput
+     * @return SourceDetailLeafInput|null
+    */
+    public function getSourceDetailLeafInput(): ?SourceDetailLeafInput {
+        $val = $this->getBackingStore()->get('sourceDetailLeafInput');
+        if (is_null($val) || $val instanceof SourceDetailLeafInput) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceDetailLeafInput'");
+    }
+
+    /**
+     * Gets the SourceLeafInput property value. Composed type representation for type SourceLeafInput
+     * @return SourceLeafInput|null
+    */
+    public function getSourceLeafInput(): ?SourceLeafInput {
+        $val = $this->getBackingStore()->get('sourceLeafInput');
+        if (is_null($val) || $val instanceof SourceLeafInput) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sourceLeafInput'");
     }
 
     /**
@@ -224,6 +256,10 @@ class SegmentConditionNodeInput implements BackedModel, ComposedTypeWrapper, Par
             $writer->writeObjectValue(null, $this->getOrderLeafInput());
         } else if ($this->getSegmentConditionInput() !== null) {
             $writer->writeObjectValue(null, $this->getSegmentConditionInput());
+        } else if ($this->getSourceDetailLeafInput() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceDetailLeafInput());
+        } else if ($this->getSourceLeafInput() !== null) {
+            $writer->writeObjectValue(null, $this->getSourceLeafInput());
         } else if ($this->getTagLeafInput() !== null) {
             $writer->writeObjectValue(null, $this->getTagLeafInput());
         }
@@ -299,6 +335,22 @@ class SegmentConditionNodeInput implements BackedModel, ComposedTypeWrapper, Par
     */
     public function setSegmentConditionInput(?SegmentConditionInput $value): void {
         $this->getBackingStore()->set('segmentConditionInput', $value);
+    }
+
+    /**
+     * Sets the SourceDetailLeafInput property value. Composed type representation for type SourceDetailLeafInput
+     * @param SourceDetailLeafInput|null $value Value to set for the SourceDetailLeafInput property.
+    */
+    public function setSourceDetailLeafInput(?SourceDetailLeafInput $value): void {
+        $this->getBackingStore()->set('sourceDetailLeafInput', $value);
+    }
+
+    /**
+     * Sets the SourceLeafInput property value. Composed type representation for type SourceLeafInput
+     * @param SourceLeafInput|null $value Value to set for the SourceLeafInput property.
+    */
+    public function setSourceLeafInput(?SourceLeafInput $value): void {
+        $this->getBackingStore()->set('sourceLeafInput', $value);
     }
 
     /**

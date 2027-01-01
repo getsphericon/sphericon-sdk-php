@@ -52,6 +52,18 @@ class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedMod
     }
 
     /**
+     * Gets the automationId property value. The automationId property
+     * @return EntityId|null
+    */
+    public function getAutomationId(): ?EntityId {
+        $val = $this->getBackingStore()->get('automationId');
+        if (is_null($val) || $val instanceof EntityId) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'automationId'");
+    }
+
+    /**
      * Gets the BackingStore property value. Stores model information.
      * @return BackingStore
     */
@@ -90,10 +102,13 @@ class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedMod
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'automationId' => fn(ParseNode $n) => $o->setAutomationId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'contactId' => fn(ParseNode $n) => $o->setContactId($n->getStringValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([WhatsappResubscribedWebhookData_email::class, 'createFromDiscriminatorValue'])),
             'observedAt' => fn(ParseNode $n) => $o->setObservedAt($n->getDateTimeValue()),
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
+            'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(SendingSourceKind::class)),
+            'topicId' => fn(ParseNode $n) => $o->setTopicId($n->getObjectValue([EntityId::class, 'createFromDiscriminatorValue'])),
             'via' => fn(ParseNode $n) => $o->setVia($n->getStringValue()),
         ];
     }
@@ -123,6 +138,30 @@ class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedMod
     }
 
     /**
+     * Gets the source property value. The Sending source the person returned to
+     * @return SendingSourceKind|null
+    */
+    public function getSource(): ?SendingSourceKind {
+        $val = $this->getBackingStore()->get('source');
+        if (is_null($val) || $val instanceof SendingSourceKind) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'source'");
+    }
+
+    /**
+     * Gets the topicId property value. The topicId property
+     * @return EntityId|null
+    */
+    public function getTopicId(): ?EntityId {
+        $val = $this->getBackingStore()->get('topicId');
+        if (is_null($val) || $val instanceof EntityId) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'topicId'");
+    }
+
+    /**
      * Gets the via property value. How the person returned
      * @return string|null
     */
@@ -139,10 +178,13 @@ class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedMod
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('automationId', $this->getAutomationId());
         $writer->writeStringValue('contactId', $this->getContactId());
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeDateTimeValue('observedAt', $this->getObservedAt());
         $writer->writeStringValue('phone', $this->getPhone());
+        $writer->writeEnumValue('source', $this->getSource());
+        $writer->writeObjectValue('topicId', $this->getTopicId());
         $writer->writeStringValue('via', $this->getVia());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -153,6 +195,14 @@ class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedMod
     */
     public function setAdditionalData(?array $value): void {
         $this->getBackingStore()->set('additionalData', $value);
+    }
+
+    /**
+     * Sets the automationId property value. The automationId property
+     * @param EntityId|null $value Value to set for the automationId property.
+    */
+    public function setAutomationId(?EntityId $value): void {
+        $this->getBackingStore()->set('automationId', $value);
     }
 
     /**
@@ -193,6 +243,22 @@ class WhatsappResubscribedWebhookData implements AdditionalDataHolder, BackedMod
     */
     public function setPhone(?string $value): void {
         $this->getBackingStore()->set('phone', $value);
+    }
+
+    /**
+     * Sets the source property value. The Sending source the person returned to
+     * @param SendingSourceKind|null $value Value to set for the source property.
+    */
+    public function setSource(?SendingSourceKind $value): void {
+        $this->getBackingStore()->set('source', $value);
+    }
+
+    /**
+     * Sets the topicId property value. The topicId property
+     * @param EntityId|null $value Value to set for the topicId property.
+    */
+    public function setTopicId(?EntityId $value): void {
+        $this->getBackingStore()->set('topicId', $value);
     }
 
     /**

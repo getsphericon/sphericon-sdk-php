@@ -30,7 +30,7 @@ class WithAdSpendItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
      * @param WithAdSpendItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
@@ -45,7 +45,7 @@ class WithAdSpendItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
      * @param WithAdSpendItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

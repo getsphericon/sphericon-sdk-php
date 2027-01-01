@@ -10,4 +10,5 @@ class SyncRunSkipReason extends Enum {
     public const DATA_INVALID = "data_invalid";
     public const RECORD_UNREADABLE = "record_unreadable";
     public const RECORD_UNSUPPORTED = "record_unsupported";
+    public const ORDER_CONFLICT = "order_conflict";
 }

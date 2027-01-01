@@ -123,7 +123,7 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the object property value. The affected object, null when the console's item has no individual object.
+     * Gets the object property value. The affected object, null when the app's item has no individual object.
      * @return AttentionObject|null
     */
     public function getEscapedObject(): ?AttentionObject {
@@ -389,7 +389,7 @@ class AttentionItem implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the object property value. The affected object, null when the console's item has no individual object.
+     * Sets the object property value. The affected object, null when the app's item has no individual object.
      * @param AttentionObject|null $value Value to set for the object property.
     */
     public function setEscapedObject(?AttentionObject $value): void {

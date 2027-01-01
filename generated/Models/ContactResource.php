@@ -171,8 +171,10 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
             'emailVerified' => fn(ParseNode $n) => $o->setEmailVerified($n->getBooleanValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
+            'firstSource' => fn(ParseNode $n) => $o->setFirstSource($n->getObjectValue([ContactSource::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactName::class, 'createFromDiscriminatorValue'])),
+            'lastSource' => fn(ParseNode $n) => $o->setLastSource($n->getObjectValue([ContactSource::class, 'createFromDiscriminatorValue'])),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getObjectValue([LocaleTag::class, 'createFromDiscriminatorValue'])),
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([ContactResource_phone::class, 'createFromDiscriminatorValue'])),
             'revision' => fn(ParseNode $n) => $o->setRevision($n->getIntegerValue()),
@@ -192,6 +194,18 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'firstName'");
+    }
+
+    /**
+     * Gets the firstSource property value. What brought the contact first: its earliest visit seen or ad lead, a direct visit included. Nullwhen unknown: no visit or lead was seen, as of an imported contact or one that refused tracking, which is not `direct`
+     * @return ContactSource|null
+    */
+    public function getFirstSource(): ?ContactSource {
+        $val = $this->getBackingStore()->get('firstSource');
+        if (is_null($val) || $val instanceof ContactSource) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'firstSource'");
     }
 
     /**
@@ -216,6 +230,18 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'lastName'");
+    }
+
+    /**
+     * Gets the lastSource property value. What brought the contact last: its latest visit or ad lead that was not direct, and a direct one onlywhen there is no other. Null when unknown. A change of the sources alone does not move `updatedAt` or `revision`
+     * @return ContactSource|null
+    */
+    public function getLastSource(): ?ContactSource {
+        $val = $this->getBackingStore()->get('lastSource');
+        if (is_null($val) || $val instanceof ContactSource) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastSource'");
     }
 
     /**
@@ -304,8 +330,10 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeBooleanValue('emailVerified', $this->getEmailVerified());
         $writer->writeObjectValue('firstName', $this->getFirstName());
+        $writer->writeObjectValue('firstSource', $this->getFirstSource());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeObjectValue('lastName', $this->getLastName());
+        $writer->writeObjectValue('lastSource', $this->getLastSource());
         $writer->writeObjectValue('locale', $this->getLocale());
         $writer->writeObjectValue('phone', $this->getPhone());
         $writer->writeIntegerValue('revision', $this->getRevision());
@@ -404,6 +432,14 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Sets the firstSource property value. What brought the contact first: its earliest visit seen or ad lead, a direct visit included. Nullwhen unknown: no visit or lead was seen, as of an imported contact or one that refused tracking, which is not `direct`
+     * @param ContactSource|null $value Value to set for the firstSource property.
+    */
+    public function setFirstSource(?ContactSource $value): void {
+        $this->getBackingStore()->set('firstSource', $value);
+    }
+
+    /**
      * Sets the id property value. Unique identifier
      * @param string|null $value Value to set for the id property.
     */
@@ -417,6 +453,14 @@ class ContactResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setLastName(?ContactName $value): void {
         $this->getBackingStore()->set('lastName', $value);
+    }
+
+    /**
+     * Sets the lastSource property value. What brought the contact last: its latest visit or ad lead that was not direct, and a direct one onlywhen there is no other. Null when unknown. A change of the sources alone does not move `updatedAt` or `revision`
+     * @param ContactSource|null $value Value to set for the lastSource property.
+    */
+    public function setLastSource(?ContactSource $value): void {
+        $this->getBackingStore()->set('lastSource', $value);
     }
 
     /**

@@ -8,4 +8,5 @@ class AdSpendOrigin extends Enum {
     public const FILE = "file";
     public const API = "api";
     public const MANUAL = "manual";
+    public const CONNECTION = "connection";
 }

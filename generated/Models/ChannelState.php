@@ -8,6 +8,7 @@ class ChannelState extends Enum {
     public const NONE = "none";
     public const MAY_RECEIVE = "may_receive";
     public const NEEDS_CONFIRMATION = "needs_confirmation";
+    public const NOT_VERIFIED = "not_verified";
     public const OPTED_OUT = "opted_out";
     public const SUPPRESSED = "suppressed";
 }

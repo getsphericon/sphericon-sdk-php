@@ -82,6 +82,7 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
         return  [
             'authors' => fn(ParseNode $n) => $o->setAuthors($n->getCollectionOfObjectValues([Author::class, 'createFromDiscriminatorValue'])),
             'hosts' => fn(ParseNode $n) => $o->setHosts($n->getCollectionOfObjectValues([ReviewHost::class, 'createFromDiscriminatorValue'])),
+            'leftOutUnverified' => fn(ParseNode $n) => $o->setLeftOutUnverified($n->getIntegerValue()),
             'recipients' => fn(ParseNode $n) => $o->setRecipients($n->getIntegerValue()),
             'refusals' => fn(ParseNode $n) => $o->setRefusals($n->getCollectionOfObjectValues([ReviewRefusal::class, 'createFromDiscriminatorValue'])),
             'revision' => fn(ParseNode $n) => $o->setRevision($n->getIntegerValue()),
@@ -105,6 +106,18 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'hosts'");
+    }
+
+    /**
+     * Gets the leftOutUnverified property value. How many contacts of the segment are left out of `recipients` for one reason alone: their email address is not a Verified address (ADR 0428). A contact left out for an earlier reason, such as an opt-out, is not in it. Absent when nobody is, and on a channel other than email
+     * @return int|null
+    */
+    public function getLeftOutUnverified(): ?int {
+        $val = $this->getBackingStore()->get('leftOutUnverified');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'leftOutUnverified'");
     }
 
     /**
@@ -214,6 +227,7 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('authors', $this->getAuthors());
         $writer->writeCollectionOfObjectValues('hosts', $this->getHosts());
+        $writer->writeIntegerValue('leftOutUnverified', $this->getLeftOutUnverified());
         $writer->writeIntegerValue('recipients', $this->getRecipients());
         $writer->writeCollectionOfObjectValues('refusals', $this->getRefusals());
         $writer->writeIntegerValue('revision', $this->getRevision());
@@ -255,6 +269,14 @@ class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setHosts(?array $value): void {
         $this->getBackingStore()->set('hosts', $value);
+    }
+
+    /**
+     * Sets the leftOutUnverified property value. How many contacts of the segment are left out of `recipients` for one reason alone: their email address is not a Verified address (ADR 0428). A contact left out for an earlier reason, such as an opt-out, is not in it. Absent when nobody is, and on a channel other than email
+     * @param int|null $value Value to set for the leftOutUnverified property.
+    */
+    public function setLeftOutUnverified(?int $value): void {
+        $this->getBackingStore()->set('leftOutUnverified', $value);
     }
 
     /**

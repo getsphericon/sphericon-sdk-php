@@ -31,7 +31,7 @@ class SendingRulesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the console's Workspace settings.
+     * Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the app's Workspace settings.
      * @param SendingRulesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SendingRules|null>
      * @throws Exception
@@ -46,7 +46,7 @@ class SendingRulesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the console's Workspace settings.
+     * Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the app's Workspace settings.
      * @param SendingRulesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

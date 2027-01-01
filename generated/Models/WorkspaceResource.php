@@ -60,7 +60,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the consentStatementRequired property value. Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one, the Workspace does not require confirmed opt-in and noperson has stated, in the console's Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.
+     * Gets the consentStatementRequired property value. Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one and no person has stated, in the app's Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.
      * @return bool|null
     */
     public function getConsentStatementRequired(): ?bool {
@@ -72,7 +72,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the engagementTrackingDefault property value. The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theconsole's Workspace settings.
+     * Gets the engagementTrackingDefault property value. The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theapp's Workspace settings.
      * @return EngagementTrackingDecision|null
     */
     public function getEngagementTrackingDefault(): ?EngagementTrackingDecision {
@@ -84,6 +84,20 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the excludedReferrers property value. The hostnames that are never a source of a contact, each with its subdomains, beside the commonpayment and sign-in pages, the visited site's own domain and `linkIdentityHosts` (ADR 0425).Read-only: only a person changes them, in the app's tracking settings.
+     * @return array<string>|null
+    */
+    public function getExcludedReferrers(): ?array {
+        $val = $this->getBackingStore()->get('excludedReferrers');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, 'string');
+            /** @var array<string>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'excludedReferrers'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -92,6 +106,14 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
         return  [
             'consentStatementRequired' => fn(ParseNode $n) => $o->setConsentStatementRequired($n->getBooleanValue()),
             'engagementTrackingDefault' => fn(ParseNode $n) => $o->setEngagementTrackingDefault($n->getEnumValue(EngagementTrackingDecision::class)),
+            'excludedReferrers' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedReferrers($val);
+            },
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'linkIdentityEnabled' => fn(ParseNode $n) => $o->setLinkIdentityEnabled($n->getBooleanValue()),
             'linkIdentityHosts' => function (ParseNode $n) {
@@ -104,7 +126,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
             },
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'postalAddress' => fn(ParseNode $n) => $o->setPostalAddress($n->getObjectValue([PostalAddress::class, 'createFromDiscriminatorValue'])),
-            'requireConfirmedOptIn' => fn(ParseNode $n) => $o->setRequireConfirmedOptIn($n->getBooleanValue()),
+            'requireVerifiedAddress' => fn(ParseNode $n) => $o->setRequireVerifiedAddress($n->getBooleanValue()),
             'revision' => fn(ParseNode $n) => $o->setRevision($n->getIntegerValue()),
             'sendCap' => fn(ParseNode $n) => $o->setSendCap($n->getObjectValue([SendCap::class, 'createFromDiscriminatorValue'])),
             'timezone' => fn(ParseNode $n) => $o->setTimezone($n->getStringValue()),
@@ -124,7 +146,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the linkIdentityEnabled property value. Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient's contact. Read-only: only a person changes it, in the console's tracking settings.
+     * Gets the linkIdentityEnabled property value. Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient's contact. Read-only: only a person changes it, in the app's tracking settings.
      * @return bool|null
     */
     public function getLinkIdentityEnabled(): ?bool {
@@ -162,7 +184,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the postalAddress property value. The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the console's Workspace settings.
+     * Gets the postalAddress property value. The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the app's Workspace settings.
      * @return PostalAddress|null
     */
     public function getPostalAddress(): ?PostalAddress {
@@ -174,15 +196,15 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the requireConfirmedOptIn property value. Whether email reaches an address only once it holds a Confirmation (confirmed opt-in, ADR0013); off, email is single opt-in by the Workspace's choice. Read-only: only a person turns iton, in the console's Workspace settings, affirming that the current mailable list consented.
+     * Gets the requireVerifiedAddress property value. Whether marketing email goes only to a Verified address (`emailVerified` of the contact, ADR0428): an address that is not is skipped with `address_not_verified`. Off, no address is held backfor being unverified. On in a new Workspace. Read-only: only a person changes it, in the app's Workspace settings.
      * @return bool|null
     */
-    public function getRequireConfirmedOptIn(): ?bool {
-        $val = $this->getBackingStore()->get('requireConfirmedOptIn');
+    public function getRequireVerifiedAddress(): ?bool {
+        $val = $this->getBackingStore()->get('requireVerifiedAddress');
         if (is_null($val) || is_bool($val)) {
             return $val;
         }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'requireConfirmedOptIn'");
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'requireVerifiedAddress'");
     }
 
     /**
@@ -228,12 +250,13 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('consentStatementRequired', $this->getConsentStatementRequired());
         $writer->writeEnumValue('engagementTrackingDefault', $this->getEngagementTrackingDefault());
+        $writer->writeCollectionOfPrimitiveValues('excludedReferrers', $this->getExcludedReferrers());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('linkIdentityEnabled', $this->getLinkIdentityEnabled());
         $writer->writeCollectionOfPrimitiveValues('linkIdentityHosts', $this->getLinkIdentityHosts());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeObjectValue('postalAddress', $this->getPostalAddress());
-        $writer->writeBooleanValue('requireConfirmedOptIn', $this->getRequireConfirmedOptIn());
+        $writer->writeBooleanValue('requireVerifiedAddress', $this->getRequireVerifiedAddress());
         $writer->writeIntegerValue('revision', $this->getRevision());
         $writer->writeObjectValue('sendCap', $this->getSendCap());
         $writer->writeStringValue('timezone', $this->getTimezone());
@@ -257,7 +280,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the consentStatementRequired property value. Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one, the Workspace does not require confirmed opt-in and noperson has stated, in the console's Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.
+     * Sets the consentStatementRequired property value. Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one and no person has stated, in the app's Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.
      * @param bool|null $value Value to set for the consentStatementRequired property.
     */
     public function setConsentStatementRequired(?bool $value): void {
@@ -265,11 +288,19 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the engagementTrackingDefault property value. The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theconsole's Workspace settings.
+     * Sets the engagementTrackingDefault property value. The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theapp's Workspace settings.
      * @param EngagementTrackingDecision|null $value Value to set for the engagementTrackingDefault property.
     */
     public function setEngagementTrackingDefault(?EngagementTrackingDecision $value): void {
         $this->getBackingStore()->set('engagementTrackingDefault', $value);
+    }
+
+    /**
+     * Sets the excludedReferrers property value. The hostnames that are never a source of a contact, each with its subdomains, beside the commonpayment and sign-in pages, the visited site's own domain and `linkIdentityHosts` (ADR 0425).Read-only: only a person changes them, in the app's tracking settings.
+     * @param array<string>|null $value Value to set for the excludedReferrers property.
+    */
+    public function setExcludedReferrers(?array $value): void {
+        $this->getBackingStore()->set('excludedReferrers', $value);
     }
 
     /**
@@ -281,7 +312,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the linkIdentityEnabled property value. Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient's contact. Read-only: only a person changes it, in the console's tracking settings.
+     * Sets the linkIdentityEnabled property value. Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient's contact. Read-only: only a person changes it, in the app's tracking settings.
      * @param bool|null $value Value to set for the linkIdentityEnabled property.
     */
     public function setLinkIdentityEnabled(?bool $value): void {
@@ -305,7 +336,7 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the postalAddress property value. The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the console's Workspace settings.
+     * Sets the postalAddress property value. The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the app's Workspace settings.
      * @param PostalAddress|null $value Value to set for the postalAddress property.
     */
     public function setPostalAddress(?PostalAddress $value): void {
@@ -313,11 +344,11 @@ class WorkspaceResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the requireConfirmedOptIn property value. Whether email reaches an address only once it holds a Confirmation (confirmed opt-in, ADR0013); off, email is single opt-in by the Workspace's choice. Read-only: only a person turns iton, in the console's Workspace settings, affirming that the current mailable list consented.
-     * @param bool|null $value Value to set for the requireConfirmedOptIn property.
+     * Sets the requireVerifiedAddress property value. Whether marketing email goes only to a Verified address (`emailVerified` of the contact, ADR0428): an address that is not is skipped with `address_not_verified`. Off, no address is held backfor being unverified. On in a new Workspace. Read-only: only a person changes it, in the app's Workspace settings.
+     * @param bool|null $value Value to set for the requireVerifiedAddress property.
     */
-    public function setRequireConfirmedOptIn(?bool $value): void {
-        $this->getBackingStore()->set('requireConfirmedOptIn', $value);
+    public function setRequireVerifiedAddress(?bool $value): void {
+        $this->getBackingStore()->set('requireVerifiedAddress', $value);
     }
 
     /**

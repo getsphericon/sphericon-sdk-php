@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
+use Sphericon\Generated\Connections\Item\AdSpendReading\AdSpendReadingRequestBuilder;
 use Sphericon\Generated\Connections\Item\Authorization\AuthorizationRequestBuilder;
 use Sphericon\Generated\Connections\Item\BusinessEventDeliveries\BusinessEventDeliveriesRequestBuilder;
 use Sphericon\Generated\Connections\Item\Checks\ChecksRequestBuilder;
@@ -27,6 +28,13 @@ use Sphericon\Generated\Models\UpdateConnectionInput;
 */
 class WithConnectionItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The adSpendReading property
+    */
+    public function adSpendReading(): AdSpendReadingRequestBuilder {
+        return new AdSpendReadingRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The authorization property
     */

@@ -71,7 +71,7 @@ class ProviderUnsupported implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the problem property value. Why the app cannot take a Provider's setup schema; the console words each itself.
+     * Gets the problem property value. Why the app cannot take a Provider's setup schema; its page words each itself.
      * @return ProviderSchemaProblem|null
     */
     public function getProblem(): ?ProviderSchemaProblem {
@@ -121,7 +121,7 @@ class ProviderUnsupported implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the problem property value. Why the app cannot take a Provider's setup schema; the console words each itself.
+     * Sets the problem property value. Why the app cannot take a Provider's setup schema; its page words each itself.
      * @param ProviderSchemaProblem|null $value Value to set for the problem property.
     */
     public function setProblem(?ProviderSchemaProblem $value): void {

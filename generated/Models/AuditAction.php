@@ -15,6 +15,9 @@ class AuditAction extends Enum {
     public const WAREHOUSE_FEED_UPDATE = "warehouse_feed.update";
     public const WAREHOUSE_FEED_TURN_OFF = "warehouse_feed.turn_off";
     public const WAREHOUSE_FEED_START_OVER = "warehouse_feed.start_over";
+    public const AD_SPEND_READING_ENABLE = "ad_spend_reading.enable";
+    public const AD_SPEND_READING_SETTLE_OVERLAP = "ad_spend_reading.settle_overlap";
+    public const AD_SPEND_READING_TURN_OFF = "ad_spend_reading.turn_off";
     public const API_TOKEN_BOOTSTRAP = "api_token.bootstrap";
     public const CONNECTION_CONFIGURE = "connection.configure";
     public const CONNECTION_SETUP_FAILED = "connection.setup_failed";

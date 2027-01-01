@@ -28,12 +28,15 @@ class AttentionKind extends Enum {
     public const WEBHOOK_DISABLED = "webhookDisabled";
     public const WEBHOOK_DELIVERIES_LATE = "webhookDeliveriesLate";
     public const WAREHOUSE_FEED_FAILING = "warehouseFeedFailing";
+    public const AD_SPEND_READING_FAILING = "adSpendReadingFailing";
+    public const AD_SPEND_OVERLAP = "adSpendOverlap";
     public const SENDING_DOMAIN_NOT_BULK_READY = "sendingDomainNotBulkReady";
     public const INTEGRATION_NO_INBOUND_ADAPTER = "integrationNoInboundAdapter";
     public const INTEGRATION_SILENT_INGEST_HOOK = "integrationSilentIngestHook";
     public const INTEGRATION_NUMBERLESS_MESSAGES = "integrationNumberlessMessages";
     public const POSTAL_ADDRESS_MISSING = "postalAddressMissing";
     public const CONSENT_STATEMENT_MISSING = "consentStatementMissing";
+    public const VERIFIED_ADDRESS_RULE_HELD_BACK = "verifiedAddressRuleHeldBack";
     public const NOTIFY_CAP_REACHED = "notifyCapReached";
     public const MAILBOX_PROVIDER_REJECTS_SENDING_DOMAIN = "mailboxProviderRejectsSendingDomain";
     public const EVENT_SOURCE_QUIET = "eventSourceQuiet";

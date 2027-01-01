@@ -12,8 +12,8 @@ use Sphericon\Generated\Contacts\Batch\BatchRequestBuilder;
 use Sphericon\Generated\Contacts\Item\WithContactItemRequestBuilder;
 use Sphericon\Generated\Contacts\Lookups\LookupsRequestBuilder;
 use Sphericon\Generated\Models\ContactPage;
-use Sphericon\Generated\Models\ContactResource;
 use Sphericon\Generated\Models\CreateContactInput;
+use Sphericon\Generated\Models\CreatedContact;
 use Sphericon\Generated\Models\ProblemDetails;
 
 /**
@@ -79,7 +79,7 @@ class ContactsRequestBuilder extends BaseRequestBuilder
      * Create a Contact
      * @param CreateContactInput $body Request body for creating a contact
      * @param ContactsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<ContactResource|null>
+     * @return Promise<CreatedContact|null>
      * @throws Exception
     */
     public function post(CreateContactInput $body, ?ContactsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -88,7 +88,7 @@ class ContactsRequestBuilder extends BaseRequestBuilder
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 'XXX' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [ContactResource::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [CreatedContact::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

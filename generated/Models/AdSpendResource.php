@@ -191,7 +191,7 @@ class AdSpendResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the origin property value. Where the row came from. Rows of two origins stand side by side
+     * Gets the origin property value. Where the row came from. Rows of two origins stand side by side, unless a Connection replaces the others
      * @return AdSpendOrigin|null
     */
     public function getOrigin(): ?AdSpendOrigin {
@@ -335,7 +335,7 @@ class AdSpendResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the origin property value. Where the row came from. Rows of two origins stand side by side
+     * Sets the origin property value. Where the row came from. Rows of two origins stand side by side, unless a Connection replaces the others
      * @param AdSpendOrigin|null $value Value to set for the origin property.
     */
     public function setOrigin(?AdSpendOrigin $value): void {

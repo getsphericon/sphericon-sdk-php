@@ -56,6 +56,18 @@ class UpdateConnectionInput implements BackedModel, Parsable
     }
 
     /**
+     * Gets the countWonDeals property value. Count the deals won in this CRM from now on as Orders, which messages may then be credited with; one that leaves Won cancels its Order. False makes no more of them and removes none; omit to keep. True is refused for a Provider that reports no won deals
+     * @return bool|null
+    */
+    public function getCountWonDeals(): ?bool {
+        $val = $this->getBackingStore()->get('countWonDeals');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'countWonDeals'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -63,6 +75,7 @@ class UpdateConnectionInput implements BackedModel, Parsable
         $o = $this;
         return  [
             'authorization' => fn(ParseNode $n) => $o->setAuthorization($n->getObjectValue([ConnectionSettings::class, 'createFromDiscriminatorValue'])),
+            'countWonDeals' => fn(ParseNode $n) => $o->setCountWonDeals($n->getBooleanValue()),
             'maxPerDay' => fn(ParseNode $n) => $o->setMaxPerDay($n->getObjectValue([MaxPerDay::class, 'createFromDiscriminatorValue'])),
             'maxPerSecond' => fn(ParseNode $n) => $o->setMaxPerSecond($n->getObjectValue([MaxPerSecond::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -111,6 +124,7 @@ class UpdateConnectionInput implements BackedModel, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('authorization', $this->getAuthorization());
+        $writer->writeBooleanValue('countWonDeals', $this->getCountWonDeals());
         $writer->writeObjectValue('maxPerDay', $this->getMaxPerDay());
         $writer->writeObjectValue('maxPerSecond', $this->getMaxPerSecond());
         $writer->writeStringValue('name', $this->getName());
@@ -130,6 +144,14 @@ class UpdateConnectionInput implements BackedModel, Parsable
     */
     public function setBackingStore(BackingStore $value): void {
         $this->backingStore = $value;
+    }
+
+    /**
+     * Sets the countWonDeals property value. Count the deals won in this CRM from now on as Orders, which messages may then be credited with; one that leaves Won cancels its Order. False makes no more of them and removes none; omit to keep. True is refused for a Provider that reports no won deals
+     * @param bool|null $value Value to set for the countWonDeals property.
+    */
+    public function setCountWonDeals(?bool $value): void {
+        $this->getBackingStore()->set('countWonDeals', $value);
     }
 
     /**

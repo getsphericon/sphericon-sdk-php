@@ -116,6 +116,8 @@ class ConnectionResource implements AdditionalDataHolder, BackedModel, Parsable
             'settingsVersion' => fn(ParseNode $n) => $o->setSettingsVersion($n->getIntegerValue()),
             'standing' => fn(ParseNode $n) => $o->setStanding($n->getObjectValue([ConnectionStanding::class, 'createFromDiscriminatorValue'])),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(ConnectionStatus::class)),
+            'subscribersVouchedSince' => fn(ParseNode $n) => $o->setSubscribersVouchedSince($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
+            'wonDealsCountedSince' => fn(ParseNode $n) => $o->setWonDealsCountedSince($n->getObjectValue([Timestamp::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -264,6 +266,30 @@ class ConnectionResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the subscribersVouchedSince property value. Since when an Owner or Admin vouches for the subscribers of this service (ADR 0428): their email addresses count as verified, of those whose consent is recorded. Null while nobody does. Set in the app
+     * @return Timestamp|null
+    */
+    public function getSubscribersVouchedSince(): ?Timestamp {
+        $val = $this->getBackingStore()->get('subscribersVouchedSince');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'subscribersVouchedSince'");
+    }
+
+    /**
+     * Gets the wonDealsCountedSince property value. Since when the deals won in this CRM are counted as Orders (ADR 0426): one won earlier makes none, whenever it is reported. Null while they are not counted
+     * @return Timestamp|null
+    */
+    public function getWonDealsCountedSince(): ?Timestamp {
+        $val = $this->getBackingStore()->get('wonDealsCountedSince');
+        if (is_null($val) || $val instanceof Timestamp) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'wonDealsCountedSince'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -283,6 +309,8 @@ class ConnectionResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeIntegerValue('settingsVersion', $this->getSettingsVersion());
         $writer->writeObjectValue('standing', $this->getStanding());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeObjectValue('subscribersVouchedSince', $this->getSubscribersVouchedSince());
+        $writer->writeObjectValue('wonDealsCountedSince', $this->getWonDealsCountedSince());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -420,6 +448,22 @@ class ConnectionResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setStatus(?ConnectionStatus $value): void {
         $this->getBackingStore()->set('status', $value);
+    }
+
+    /**
+     * Sets the subscribersVouchedSince property value. Since when an Owner or Admin vouches for the subscribers of this service (ADR 0428): their email addresses count as verified, of those whose consent is recorded. Null while nobody does. Set in the app
+     * @param Timestamp|null $value Value to set for the subscribersVouchedSince property.
+    */
+    public function setSubscribersVouchedSince(?Timestamp $value): void {
+        $this->getBackingStore()->set('subscribersVouchedSince', $value);
+    }
+
+    /**
+     * Sets the wonDealsCountedSince property value. Since when the deals won in this CRM are counted as Orders (ADR 0426): one won earlier makes none, whenever it is reported. Null while they are not counted
+     * @param Timestamp|null $value Value to set for the wonDealsCountedSince property.
+    */
+    public function setWonDealsCountedSince(?Timestamp $value): void {
+        $this->getBackingStore()->set('wonDealsCountedSince', $value);
     }
 
 }

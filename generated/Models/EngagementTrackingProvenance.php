@@ -9,4 +9,5 @@ class EngagementTrackingProvenance extends Enum {
     public const MANUAL = "manual";
     public const IMPORTED = "imported";
     public const ONSITE_FORM = "onsite_form";
+    public const MERGE = "merge";
 }

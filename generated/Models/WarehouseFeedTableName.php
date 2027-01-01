@@ -12,4 +12,5 @@ class WarehouseFeedTableName extends Enum {
     public const ORDER_MOVEMENTS = "order_movements";
     public const BROADCASTS = "broadcasts";
     public const AUTOMATIONS = "automations";
+    public const AD_SPEND = "ad_spend";
 }

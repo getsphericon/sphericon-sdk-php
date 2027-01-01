@@ -57,6 +57,7 @@ class SystemEventAction extends Enum {
     public const TELEGRAM_ENGAGEMENT_TRACKING_GRANTED = "telegram.engagement_tracking_granted";
     public const TELEGRAM_ENGAGEMENT_TRACKING_DENIED = "telegram.engagement_tracking_denied";
     public const EMAIL_RESUBSCRIBED = "email.resubscribed";
+    public const CONTACT_MERGED = "contact.merged";
     public const CONTACT_ERASED = "contact.erased";
     public const CONTACT_CONSENT_SUPERSEDED = "contact.consent_superseded";
     public const CONTACT_OPT_OUTS_CARRIED = "contact.opt_outs_carried";
