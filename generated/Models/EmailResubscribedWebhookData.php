@@ -149,7 +149,7 @@ class EmailResubscribedWebhookData implements AdditionalDataHolder, BackedModel,
     }
 
     /**
-     * Gets the via property value. How it returned: `confirmation`, `page` for the Preference page, or `api` where the customer's server lifted an opt-out it recorded (ADR 0270)
+     * Gets the via property value. How it returned: `confirmation`, `page` for the Preference page, `api` where the customer's server lifted an opt-out it recorded (ADR 0270), or `account` where a User of the Instance agreed to the operator's mailings again in their account settings (ADR 0231)
      * @return ConsentReturnVia|null
     */
     public function getVia(): ?ConsentReturnVia {
@@ -240,7 +240,7 @@ class EmailResubscribedWebhookData implements AdditionalDataHolder, BackedModel,
     }
 
     /**
-     * Sets the via property value. How it returned: `confirmation`, `page` for the Preference page, or `api` where the customer's server lifted an opt-out it recorded (ADR 0270)
+     * Sets the via property value. How it returned: `confirmation`, `page` for the Preference page, `api` where the customer's server lifted an opt-out it recorded (ADR 0270), or `account` where a User of the Instance agreed to the operator's mailings again in their account settings (ADR 0231)
      * @param ConsentReturnVia|null $value Value to set for the via property.
     */
     public function setVia(?ConsentReturnVia $value): void {

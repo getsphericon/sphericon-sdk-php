@@ -164,6 +164,7 @@ class AuditAction extends Enum {
     public const WEBHOOK_ENDPOINT_UPDATE = "webhook_endpoint.update";
     public const WEBHOOK_ENDPOINT_DELETE = "webhook_endpoint.delete";
     public const AD_SPEND_IMPORT = "ad_spend.import";
+    public const AD_SPEND_UNDO_IMPORT = "ad_spend.undo_import";
     public const AD_SPEND_DELETE = "ad_spend.delete";
     public const AD_SPEND_ENTRY_CREATE = "ad_spend_entry.create";
     public const AD_SPEND_ENTRY_UPDATE = "ad_spend_entry.update";

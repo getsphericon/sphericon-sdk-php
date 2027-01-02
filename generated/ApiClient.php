@@ -15,6 +15,7 @@ use Microsoft\Kiota\Serialization\Multipart\MultipartSerializationWriterFactory;
 use Microsoft\Kiota\Serialization\Text\TextParseNodeFactory;
 use Microsoft\Kiota\Serialization\Text\TextSerializationWriterFactory;
 use Sphericon\Generated\AdSpend\AdSpendRequestBuilder;
+use Sphericon\Generated\AdSpendLoads\AdSpendLoadsRequestBuilder;
 use Sphericon\Generated\Analytics\AnalyticsRequestBuilder;
 use Sphericon\Generated\Attention\AttentionRequestBuilder;
 use Sphericon\Generated\AuditEntries\AuditEntriesRequestBuilder;
@@ -77,6 +78,13 @@ class ApiClient extends BaseRequestBuilder
     */
     public function adSpend(): AdSpendRequestBuilder {
         return new AdSpendRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The adSpendLoads property
+    */
+    public function adSpendLoads(): AdSpendLoadsRequestBuilder {
+        return new AdSpendLoadsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
