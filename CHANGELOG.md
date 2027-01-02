@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/getsphericon/sphericon-sdk-php/compare/v0.4.0...v0.5.0) (2027-01-02)
+
+
+### Features
+
+* generate from Sphericon v0.34.0 ([22c8c9b](https://github.com/getsphericon/sphericon-sdk-php/commit/22c8c9bc64408157bb201e347d6739e3d8013b1d))
+* generate from Sphericon v0.35.0 ([74d7f9e](https://github.com/getsphericon/sphericon-sdk-php/commit/74d7f9e0d8368df787bd5fa53da8b8d437f91d12))
+
 ## [0.4.0](https://github.com/getsphericon/sphericon-sdk-php/compare/v0.3.0...v0.4.0) (2026-12-31)
 
 
